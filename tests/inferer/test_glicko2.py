@@ -6,9 +6,11 @@ from rstt.ranking.inferer import Glicko2
 
 # Input
 rating = Glicko2Rating(1500, 200, 0.06)
-opponents = [Glicko2Rating(1400, 30, None),
-             Glicko2Rating(1550, 100, None),
-             Glicko2Rating(1700, 300, None)]
+opponents = [
+    Glicko2Rating(1400, 30, None),
+    Glicko2Rating(1550, 100, None),
+    Glicko2Rating(1700, 300, None),
+]
 scores = [1, 0, 0]
 glicko2 = Glicko2(tau=0.5)
 
@@ -73,8 +75,7 @@ def test_step5():
 
 
 def test_step6():
-    assert glicko2._step6(1.1513, 0.05999) == pytest.approx(
-        1.152863, abs=0.00001)
+    assert glicko2._step6(1.1513, 0.05999) == pytest.approx(1.152863, abs=0.00001)
 
 
 def test_step7():

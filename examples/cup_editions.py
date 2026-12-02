@@ -5,13 +5,13 @@ from rstt import Snake, SwissBracket, RoundRobin, SwissRound
 
 
 # competitiors
-players = [Player(name=f"Player_{i}", level=i*100) for i in range(16)]
+players = [Player(name=f"Player_{i}", level=i * 100) for i in range(16)]
 ranking = BTRanking(name="Consensus Ranking", players=players)
 
 for cup in [Snake, SEB, DEB, SwissBracket, RoundRobin, SwissRound]:
     event = cup(name=f"{cup.__name__}", seeding=ranking)
     print(event.name())
-    
+
     event.registration(players)
     event.run()
 
@@ -22,5 +22,5 @@ for cup in [Snake, SEB, DEB, SwissBracket, RoundRobin, SwissRound]:
     print("Standing")
     for k, v in event.standing().items():
         print(k, v)
-        
-    print('-------------\n')
+
+    print("-------------\n")

@@ -5,13 +5,16 @@ from rstt.ranking.observer import GameByGame
 from rstt.stypes import SPlayer
 
 
-
 class BasicElo(Ranking):
-    def __init__(self, name: str, default: float = 1500,
-                 k: float = 20.0,
-                 lc: float = 400.0,
-                 base: float = 10.0,
-                 players: list[SPlayer] | None = None):
+    def __init__(
+        self,
+        name: str,
+        default: float = 1500,
+        k: float = 20.0,
+        lc: float = 400.0,
+        base: float = 10.0,
+        players: list[SPlayer] | None = None,
+    ):
         """Simple Elo System
 
 
@@ -35,8 +38,10 @@ class BasicElo(Ranking):
         players : Optional[List[SPlayer]], optional
             Players to register in the ranking, by default None
         """
-        super().__init__(name=name,
-                         datamodel=KeyModel(default=default),
-                         backend=Elo(k=k, lc=lc, base=base),
-                         handler=GameByGame(),
-                         players=players)
+        super().__init__(
+            name=name,
+            datamodel=KeyModel(default=default),
+            backend=Elo(k=k, lc=lc, base=base),
+            handler=GameByGame(),
+            players=players,
+        )

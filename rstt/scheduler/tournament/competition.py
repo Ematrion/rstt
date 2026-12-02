@@ -14,19 +14,23 @@ import warnings
 
 
 class Competition(metaclass=abc.ABCMeta):
-    '''
-        NOTE: In the future the competition class could evolve.
-            - inherit from a Scheduler class
-            - composition over inheritance:
-                * PlayerManager -> dealing with seedings or ratings
-                * GameManager -> dealing with Match types and matching
-                * EventManager -> dealing with the event id, achivements of players, final standing
-    '''
+    """
+    NOTE: In the future the competition class could evolve.
+        - inherit from a Scheduler class
+        - composition over inheritance:
+            * PlayerManager -> dealing with seedings or ratings
+            * GameManager -> dealing with Match types and matching
+            * EventManager -> dealing with the event id, achivements of players, final standing
+    """
+
     @typechecked
-    def __init__(self, name: str,
-                 seeding: Ranking,
-                 solver: Solver = BetterWin(),
-                 cashprize: Optional[dict[int, float]] = None):
+    def __init__(
+        self,
+        name: str,
+        seeding: Ranking,
+        solver: Solver = BetterWin(),
+        cashprize: Optional[dict[int, float]] = None,
+    ):
         """Tournament General Template & Workflow.
 
         Abstract class handling specificity related to Competition.
@@ -167,7 +171,9 @@ class Competition(metaclass=abc.ABCMeta):
         return self.played_matches if by_rounds else uu.flatten(self.played_matches)
 
     @typechecked
-    def top(self, place: Optional[int] = None) -> Union[Dict[int, List[SPlayer]], List[SPlayer]]:
+    def top(
+        self, place: Optional[int] = None
+    ) -> Union[Dict[int, List[SPlayer]], List[SPlayer]]:
         """Getter for players by their final placement
 
         Sugar method to access a player by his placement rather than dealing with a the standing.
@@ -187,7 +193,10 @@ class Competition(metaclass=abc.ABCMeta):
         if place:
             return [key for key, value in self.__standing.items() if value == place]
         else:
-            return {v: [key for key, value in self.__standing.items() if value == place] for v in self.__standing.values()}
+            return {
+                v: [key for key, value in self.__standing.items() if value == place]
+                for v in self.__standing.values()
+            }
 
     # --- general mechanism --- #
     @typechecked
@@ -311,7 +320,10 @@ class Competition(metaclass=abc.ABCMeta):
         for player in self._participants:
             try:
                 result = Achievement(
-                    self.__name, self.__standing[player], self.cashprize[self.__standing[player]])
+                    self.__name,
+                    self.__standing[player],
+                    self.cashprize[self.__standing[player]],
+                )
                 player.collect(result)
             except AttributeError:
                 continue
@@ -319,19 +331,19 @@ class Competition(metaclass=abc.ABCMeta):
 
     # --- subclass specificity --- #
     def _initialise(self) -> None:
-        '''Function called once, after seedings computation but before any game is played.'''
+        """Function called once, after seedings computation but before any game is played."""
 
     def _update(self) -> None:
-        '''This function is called at the end of every 'rounds', after the game have been stored, but before checking the competition end condition.'''
+        """This function is called at the end of every 'rounds', after the game have been stored, but before checking the competition end condition."""
 
     @abc.abstractmethod
     def _end_of_stage(self) -> bool:
-        '''Test if the competition should stop.'''
+        """Test if the competition should stop."""
 
     @abc.abstractmethod
     def _standing(self) -> Dict[SPlayer, int]:
-        '''Function called once after every game is played. Builds the final standing of the event'''
+        """Function called once after every game is played. Builds the final standing of the event"""
 
     @abc.abstractmethod
     def generate_games(self) -> List[Duel]:
-        '''Function called every 'round' to generate games. Should return games WITHOUT scores assigned'''
+        """Function called every 'round' to generate games. Should return games WITHOUT scores assigned"""

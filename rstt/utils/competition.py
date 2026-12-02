@@ -9,7 +9,7 @@ import warnings
 
 @typechecked
 def playersToDuel(players: List[SPlayer]) -> List[Duel]:
-    return [Duel(players[2*i], players[2*i+1]) for i in range(len(players)//2)]
+    return [Duel(players[2 * i], players[2 * i + 1]) for i in range(len(players) // 2)]
 
 
 @typechecked
@@ -24,7 +24,9 @@ def new_matchup(game: Duel, games: List[Duel], symetric: bool = True) -> bool:
 
 
 @typechecked
-def find_valid_draw(draws: List[List[Duel]], games: List[Duel], symetric: bool = True) -> List[Duel]:
+def find_valid_draw(
+    draws: List[List[Duel]], games: List[Duel], symetric: bool = True
+) -> List[Duel]:
     # !!! symetric -> valid_draw(...) -> new_matchup(...)
     # avoid side-effect (usage of .pop)
     draws = [option for option in draws]

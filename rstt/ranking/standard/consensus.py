@@ -9,7 +9,7 @@ import numpy as np
 
 
 class BTRanking(Ranking):
-    def __init__(self, name: str = '', players: list[SPlayer] | None = None):
+    def __init__(self, name: str = "", players: list[SPlayer] | None = None):
         """Consensus Ranking For the Bradley-Terry Model
 
         Ranking based on the player's level() method.
@@ -34,18 +34,23 @@ class BTRanking(Ranking):
         .. warning::
             BTRanking validity is limited to Bradley-Terry like models and is not suited for simulation using 'None-transitive' level.
         """
-        super().__init__(name=name,
-                         datamodel=KeyModel(factory=lambda x: x.level()),
-                         backend=PlayerLevel(),
-                         handler=PlayerChecker(),
-                         players=players)
+        super().__init__(
+            name=name,
+            datamodel=KeyModel(factory=lambda x: x.level()),
+            backend=PlayerLevel(),
+            handler=PlayerChecker(),
+            players=players,
+        )
 
 
 class WinRate(Ranking):
-    def __init__(self, name: str,
-                 default: float = -1.0,
-                 scope: int = np.iinfo(np.int32).max,
-                 players: list[SPlayer] | None = None):
+    def __init__(
+        self,
+        name: str,
+        default: float = -1.0,
+        scope: int = np.iinfo(np.int32).max,
+        players: list[SPlayer] | None = None,
+    ):
         """Ranking based on Win rate
 
 
@@ -68,14 +73,17 @@ class WinRate(Ranking):
         players : Optional[List[SPlayer]], optional
             Players to register in the ranking, by default None
         """
-        super().__init__(name,
-                         datamodel=KeyModel(default=default),
-                         backend=PlayerWinPRC(default=default, scope=scope),
-                         handler=PlayerChecker(),
-                         players=players)
+        super().__init__(
+            name,
+            datamodel=KeyModel(default=default),
+            backend=PlayerWinPRC(default=default, scope=scope),
+            handler=PlayerChecker(),
+            players=players,
+        )
         # incase player already played games
         self.update()
 
     def forward(self, *args, **kwargs):
         self.handler.handle_observations(
-            datamodel=self.datamodel, infer=self.backend, players=self.players())
+            datamodel=self.datamodel, infer=self.backend, players=self.players()
+        )

@@ -6,17 +6,17 @@ from rstt.solver.solvers import WIN, LOSE, DRAW
 
 @pytest.fixture
 def p1():
-    return Player('p1', 2000)
+    return Player("p1", 2000)
 
 
 @pytest.fixture
 def p2():
-    return Player('p2', 1500)
+    return Player("p2", 1500)
 
 
 @pytest.fixture
 def p3():
-    return Player('p3', 1500)
+    return Player("p3", 1500)
 
 
 @pytest.fixture
@@ -60,13 +60,11 @@ def test_teams(p1, p2, p1_versus_p2):
 
 
 def test_opponent_player1(p1_versus_p2):
-    assert p1_versus_p2.opponent(
-        p1_versus_p2.player1()) == p1_versus_p2.player2()
+    assert p1_versus_p2.opponent(p1_versus_p2.player1()) == p1_versus_p2.player2()
 
 
 def test_opponent_player2(p1_versus_p2):
-    assert p1_versus_p2.opponent(
-        p1_versus_p2.player1()) == p1_versus_p2.player2()
+    assert p1_versus_p2.opponent(p1_versus_p2.player1()) == p1_versus_p2.player2()
 
 
 def test_opponent_error(p1_versus_p2, p3):
@@ -85,13 +83,15 @@ def test_played_not_live(p1_versus_p2, result):
     assert not p1_versus_p2.live()
 
 
-@pytest.mark.parametrize("result", [1, 1.0, 'win', True, {}, (1, 1)])
+@pytest.mark.parametrize("result", [1, 1.0, "win", True, {}, (1, 1)])
 def test_set_result_must_be_list(p1_versus_p2, result):
     with pytest.raises(TypeError):
         p1_versus_p2._Match__set_result(result)
 
 
-@pytest.mark.parametrize("result", [['win', 'lose'], [True, False], {'a': 1, 'b': 2}, (1, 1)])
+@pytest.mark.parametrize(
+    "result", [["win", "lose"], [True, False], {"a": 1, "b": 2}, (1, 1)]
+)
 def test_set_result_must_be_list_of_float(p1_versus_p2, result):
     with pytest.raises(TypeError):
         p1_versus_p2._Match__set_result(result)

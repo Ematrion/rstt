@@ -8,27 +8,29 @@ from typing import Optional, Any, Callable
 import inspect
 
 # --- Observation's Data --- #
-PLAYER = 'player'
-PLAYERS = 'players'
-TEAM = 'team'
-TEAMS = 'teams'
-RATINGS_GROUPS = 'rating_groups'
-RATINGS_OPPONENTS = 'ratings_opponents'
-RATING = 'rating'
-RATING1 = 'rating1'
-RATING2 = 'rating2'
-RANKS = 'ranks'
-SCORES = 'scores'
-WEIGTS = 'weights'
-NEW_RATINGS = 'new_ratings'
+PLAYER = "player"
+PLAYERS = "players"
+TEAM = "team"
+TEAMS = "teams"
+RATINGS_GROUPS = "rating_groups"
+RATINGS_OPPONENTS = "ratings_opponents"
+RATING = "rating"
+RATING1 = "rating1"
+RATING2 = "rating2"
+RANKS = "ranks"
+SCORES = "scores"
+WEIGTS = "weights"
+NEW_RATINGS = "new_ratings"
 
 
 # --- CONVERTOR --- #
 @typechecked
-def to_list_of_games(game: Optional[SMatch] = None,
-                     games: Optional[list[SMatch]] = None,
-                     event: Optional[Event] = None,
-                     events: Optional[list[Event]] = None):
+def to_list_of_games(
+    game: Optional[SMatch] = None,
+    games: Optional[list[SMatch]] = None,
+    event: Optional[Event] = None,
+    events: Optional[list[Event]] = None,
+):
     observations = []
     if game:
         observations.append(game)
@@ -44,17 +46,18 @@ def to_list_of_games(game: Optional[SMatch] = None,
 
 
 @typechecked
-def to_list_of_players(player: Optional[SPlayer] = None,
-                       players: Optional[list[SPlayer]] = None,
-                       team: Optional[SPlayer] = None,
-                       teams: Optional[list[SPlayer]] = None,
-                       game: Optional[SMatch] = None,
-                       games: Optional[list[SMatch]] = None,
-                       event: Optional[Event] = None,
-                       events: Optional[list[Event]] = None
-                       # standing: Optional[Standing] = None,
-                       # ranking: Optional[Ranking] = None
-                       ) -> list[SPlayer]:
+def to_list_of_players(
+    player: Optional[SPlayer] = None,
+    players: Optional[list[SPlayer]] = None,
+    team: Optional[SPlayer] = None,
+    teams: Optional[list[SPlayer]] = None,
+    game: Optional[SMatch] = None,
+    games: Optional[list[SMatch]] = None,
+    event: Optional[Event] = None,
+    events: Optional[list[Event]] = None,
+    # standing: Optional[Standing] = None,
+    # ranking: Optional[Ranking] = None
+) -> list[SPlayer]:
     observations = []
     if player:
         observations.append(player)
@@ -103,8 +106,7 @@ def players_records(duels: list[Duel]) -> list[dict[str, Any]]:
 
         # data_points as player 'performance summary'
         data_point = {}
-        data_point[TEAMS] = [[player], [
-            duel.opponent(player) for duel in targets]]
+        data_point[TEAMS] = [[player], [duel.opponent(player) for duel in targets]]
         data_point[SCORES] = [duel.score(player) for duel in targets]
 
         datas.append(data_point)
@@ -112,10 +114,13 @@ def players_records(duels: list[Duel]) -> list[dict[str, Any]]:
 
 
 # --- QUERY --- #
-def get_ratings_groups_of_teams_from_datamodel(prior: RatingSystem, data: dict[str, Any]) -> None:
+def get_ratings_groups_of_teams_from_datamodel(
+    prior: RatingSystem, data: dict[str, Any]
+) -> None:
     # inplace data editing
-    data[RATINGS_GROUPS] = [[prior.get(player) for player in team]
-                            for team in data[TEAMS]]
+    data[RATINGS_GROUPS] = [
+        [prior.get(player) for player in team] for team in data[TEAMS]
+    ]
 
 
 def get_rating_of_player(prior: RatingSystem, data: dict[str, Any]):
@@ -158,7 +163,15 @@ def call_function_with_args(func: Callable, **kwargs):
 
 # --- Others --- #
 def active_players(games: list[SMatch]) -> list[SPlayer]:
-    return list(set([player for players in [game.players() for game in games] for player in players]))
+    return list(
+        set(
+            [
+                player
+                for players in [game.players() for game in games]
+                for player in players
+            ]
+        )
+    )
 
 
 # --- no processing --- #

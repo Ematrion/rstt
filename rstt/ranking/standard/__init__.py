@@ -1,5 +1,4 @@
-"""Implement classic and usefull Ranking System
-"""
+"""Implement classic and usefull Ranking System"""
 
 from .consensus import BTRanking, WinRate
 from .basicOS import BasicOS
@@ -15,5 +14,5 @@ __all__ = [
     "BasicElo",
     "BasicGlicko",
     "BasicGlicko2",
-    "SuccessRanking"
+    "SuccessRanking",
 ]

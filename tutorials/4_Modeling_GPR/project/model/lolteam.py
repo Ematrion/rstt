@@ -16,7 +16,12 @@ class LoLTeam(PlayerTVS):
 
     def level(self, weights: dict[Role, float] | None = None) -> float:
         if weights:
-            return sum([self._players_by_roles[role].level()*weight for role, weight in weights.items()])
+            return sum(
+                [
+                    self._players_by_roles[role].level() * weight
+                    for role, weight in weights.items()
+                ]
+            )
         else:
             return mean([player.level() for player in self._players])
 

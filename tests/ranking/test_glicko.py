@@ -7,7 +7,7 @@ from rstt.ranking.rating import GlickoRating
 from rstt.solver import WIN, LOSE
 
 
-GlickoParam = namedtuple('GlickoParam', 'player, prior, posteriori')
+GlickoParam = namedtuple("GlickoParam", "player, prior, posteriori")
 
 
 def decide_outcome(game, score):
@@ -16,30 +16,24 @@ def decide_outcome(game, score):
 
 @pytest.fixture
 def player():
-    return GlickoParam(Player('player'),
-                       GlickoRating(1500, 200),
-                       GlickoRating(1464, 151.4))
+    return GlickoParam(
+        Player("player"), GlickoRating(1500, 200), GlickoRating(1464, 151.4)
+    )
 
 
 @pytest.fixture
 def p1():
-    return GlickoParam(Player('p1'),
-                       GlickoRating(1400, 30),
-                       None)
+    return GlickoParam(Player("p1"), GlickoRating(1400, 30), None)
 
 
 @pytest.fixture
 def p2():
-    return GlickoParam(Player('p2'),
-                       GlickoRating(1550, 100),
-                       None)
+    return GlickoParam(Player("p2"), GlickoRating(1550, 100), None)
 
 
 @pytest.fixture
 def p3():
-    return GlickoParam(Player('p3'),
-                       GlickoRating(1700, 300),
-                       None)
+    return GlickoParam(Player("p3"), GlickoRating(1700, 300), None)
 
 
 @pytest.fixture
@@ -55,7 +49,7 @@ def games(player, p1, p2, p3):
 
 @pytest.fixture
 def glicko():
-    return BasicGlicko(name='test-glicko')
+    return BasicGlicko(name="test-glicko")
 
 
 def test_glicko_with_paper_example(glicko, player, p1, p2, p3, games):

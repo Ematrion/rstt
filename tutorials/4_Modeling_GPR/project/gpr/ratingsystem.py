@@ -5,13 +5,16 @@ from .utils import LeagueSystem, Modes
 
 
 class RegionalRatings(KeyModel):
-    def __init__(self,
-                 ecosystem: LeagueSystem,
-                 ratings: dict[Modes, RatingSystem] = {
-                     Modes.League: KeyModel(default=1500),
-                     Modes.Team: KeyModel(default=1500)
-                 },
-                 x: float = 0.8, y: float = 0.2) -> None:
+    def __init__(
+        self,
+        ecosystem: LeagueSystem,
+        ratings: dict[Modes, RatingSystem] = {
+            Modes.League: KeyModel(default=1500),
+            Modes.Team: KeyModel(default=1500),
+        },
+        x: float = 0.8,
+        y: float = 0.2,
+    ) -> None:
         super().__init__(factory=lambda x: x)
 
         # ratings storage

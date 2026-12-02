@@ -5,11 +5,11 @@ import pytest
 from rstt.ranking.inferer import Elo
 
 
-'''
+"""
 Test based on:
 https://www.geeksforgeeks.org/dsa/elo-rating-algorithm/
 
-'''
+"""
 
 
 @pytest.fixture
@@ -28,13 +28,15 @@ def rating2():
 
 
 def test_P1(rating1, rating2, elo_gfg):
-    assert elo_gfg.expectedScore(
-        rating1=rating1, rating2=rating2) == pytest.approx(0.76, 0.01)
+    assert elo_gfg.expectedScore(rating1=rating1, rating2=rating2) == pytest.approx(
+        0.76, 0.01
+    )
 
 
 def test_P2(rating1, rating2, elo_gfg):
-    assert elo_gfg.expectedScore(
-        rating1=rating2, rating2=rating1) == pytest.approx(0.24, 0.01)
+    assert elo_gfg.expectedScore(rating1=rating2, rating2=rating1) == pytest.approx(
+        0.24, 0.01
+    )
 
 
 def test_case1(rating1, rating2, elo_gfg):

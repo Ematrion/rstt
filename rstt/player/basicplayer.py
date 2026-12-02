@@ -5,10 +5,11 @@ import rstt.config as cfg
 import names
 
 
-class BasicPlayer():
+class BasicPlayer:
     @typechecked
-    def __init__(self, name: Optional[str] = None,
-                 level: Optional[float] = None) -> None:
+    def __init__(
+        self, name: Optional[str] = None, level: Optional[float] = None
+    ) -> None:
         """Basic Player
 
         BasicPlayer have a level and a name, that is it. The bare minimum for simulation to run.
@@ -24,8 +25,9 @@ class BasicPlayer():
             with default parameters :class:`rstt.config.PLAYER_DIST_ARGS`
         """
         self.__name = name if name else names.get_full_name()
-        self.__level = level if level is not None else cfg.PLAYER_DIST(
-            **cfg.PLAYER_DIST_ARGS)
+        self.__level = (
+            level if level is not None else cfg.PLAYER_DIST(**cfg.PLAYER_DIST_ARGS)
+        )
 
     # --- getter --- #
     def name(self) -> str:
@@ -57,11 +59,14 @@ class BasicPlayer():
 
     @classmethod
     @typechecked
-    def create(cls, nb: int,
-               name_gen: Optional[Callable[..., str]] = None,
-               name_params: Optional[Dict[str, Any]] = None,
-               level_dist: Optional[Callable[..., float]] = None,
-               level_params: Optional[Dict] = None):  # -> List[SPlayer]
+    def create(
+        cls,
+        nb: int,
+        name_gen: Optional[Callable[..., str]] = None,
+        name_params: Optional[Dict[str, Any]] = None,
+        level_dist: Optional[Callable[..., float]] = None,
+        level_params: Optional[Dict] = None,
+    ):  # -> List[SPlayer]
         """Class method to generate multiple player at once.
 
         Customizable method to generate a bunch of players with your favorite settings.
@@ -91,8 +96,11 @@ class BasicPlayer():
         level_params = level_params if level_params else cfg.PLAYER_DIST_ARGS
 
         # !!! hack due to several PlayerTVS not having level args (Gauss/Exp/Log-Player, which have a start/mu instead)
-        if cls.__name__ == 'BasicPlayer':
-            return [cls(name=name_gen(**name_params), level=level_dist(**level_params)) for i in range(nb)]
+        if cls.__name__ == "BasicPlayer":
+            return [
+                cls(name=name_gen(**name_params), level=level_dist(**level_params))
+                for i in range(nb)
+            ]
         else:
             return [cls(name=name_gen(**name_params)) for i in range(nb)]
 

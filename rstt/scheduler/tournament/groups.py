@@ -4,7 +4,6 @@ Such tournament do not have a direct elimination process, but allows participant
 Groups usually have tables that track points to determine each participant achievements.
 """
 
-
 from typing import Dict
 
 from rstt import BetterWin
@@ -19,8 +18,13 @@ import math
 
 
 class RoundRobin(Competition):
-    def __init__(self, name: str, seeding: Ranking, solver: Solver = BetterWin(),
-                 cashprize: Dict[int, float] = {}):
+    def __init__(
+        self,
+        name: str,
+        seeding: Ranking,
+        solver: Solver = BetterWin(),
+        cashprize: Dict[int, float] = {},
+    ):
         """Round-Robin Tournament
 
         Implements the famous tournament system. The matching technique used to generate matches is
@@ -75,11 +79,13 @@ class RoundRobin(Competition):
     # --- init stuff --- #
     def _init_table(self):
         self.table = np.zeros(
-            shape=(len(self.participants()), len(self.participants())))
+            shape=(len(self.participants()), len(self.participants()))
+        )
 
     def _init_future_rounds(self):
         self.future_rounds = um.ruban(
-            [p for p in self.seeding if p in self.participants()])
+            [p for p in self.seeding if p in self.participants()]
+        )
 
     # --- round mechanisme --- #
     def next_round(self):
@@ -89,8 +95,13 @@ class RoundRobin(Competition):
 
 
 class SwissRound(RoundRobin):
-    def __init__(self, name: str, seeding: Ranking, solver: Solver = BetterWin(),
-                 cashprize: Dict[int, float] = {}):
+    def __init__(
+        self,
+        name: str,
+        seeding: Ranking,
+        solver: Solver = BetterWin(),
+        cashprize: Dict[int, float] = {},
+    ):
         """Swiss Round
 
         Also known as `Swiss System <https://en.wikipedia.org/wiki/Swiss-system_tournament>`_.
@@ -100,7 +111,7 @@ class SwissRound(RoundRobin):
             - each rounds every participants play exactly one opponent with the same score. Which creates more interesting and balance game overall.
             - every players should face at most once other players (not always possible).
 
-        .. warning:: 
+        .. warning::
             - Undefined behaviour when the number of registered player is not a power of 2.
             - The current matching strategy (greedy) has some issues and may lead to errors, this has been observed for number of participants above 256.
         """
@@ -120,8 +131,10 @@ class SwissRound(RoundRobin):
             self.make_groups()
 
     def next_round(self):
-        games = [uc.find_valid_draw(draws=self.draws(
-            group), games=self.games()) for group in self.future_rounds]
+        games = [
+            uc.find_valid_draw(draws=self.draws(group), games=self.games())
+            for group in self.future_rounds
+        ]
         return uu.flatten(games)
 
     # --- round mechanisme --- #

@@ -54,9 +54,11 @@ def test_d2():
 
 def test_rate_mu():
     assert glicko.rate(test_player, opponents, scores).mu == pytest.approx(
-        updated_player_rating.mu, 0.1)
+        updated_player_rating.mu, 0.1
+    )
 
 
 def test_rate_sigmae():
     assert glicko.rate(test_player, opponents, scores).sigma == pytest.approx(
-        updated_player_rating.sigma, 0.1)
+        updated_player_rating.sigma, 0.1
+    )

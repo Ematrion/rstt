@@ -7,15 +7,15 @@ Glossary
 --------
 
     1. Container Equivalence (Union = Intersection):
-    
+
         - (key in self.datamodel.ratings) <=> (key in self.standing).
         - In the code we refer to 'equivalence'
 
     2. Rank Disambiguity (point '=' rating):
-    
+
         - self.datamodel.ordinal(key) == self.standing.value(key) for all keys.
         - In the code we refer to 'disambiguity'
-    
+
 """
 
 from typeguard import typechecked
@@ -47,6 +47,7 @@ def set_equi(func: Callable[..., Any]) -> Callable[..., Any]:
         if self._Ranking__maintain_equivalence:
             self._Ranking__ContainerEquivalence()
         return set_action
+
     return wrapper_set
 
 
@@ -71,6 +72,7 @@ def get_equi(func: Callable[..., Any]) -> Callable[..., Any]:
         if self._Ranking__maintain_equivalence:
             self._Ranking__ContainerEquivalence()
         return func(self, *args, **kwars)
+
     return wrapper_get
 
 
@@ -95,6 +97,7 @@ def get_disamb(func: Callable[..., Any]) -> Callable[..., Any]:
         if self._Ranking__maintain_disambiguity:
             self._Ranking__RankDisambiguity()
         return func(self, *args, **kwars)
+
     return wrapper_get
 
 
@@ -120,16 +123,20 @@ def set_disamb(func: Callable[..., Any]) -> Callable[..., Any]:
         if self._Ranking__maintain_disambiguity:
             self._Ranking__RankDisambiguity()
         return set_action
+
     return wrapper_set
 
 
-class Ranking():
+class Ranking:
     @typechecked
-    def __init__(self, name: str,
-                 datamodel: RatingSystem,
-                 backend: Inference,
-                 handler: Observer,
-                 players: Optional[List[SPlayer]] = None):
+    def __init__(
+        self,
+        name: str,
+        datamodel: RatingSystem,
+        backend: Inference,
+        handler: Observer,
+        players: Optional[List[SPlayer]] = None,
+    ):
         """Ranking for players
 
         The rstt package implements its own definition of a ranking.
@@ -208,7 +215,7 @@ class Ranking():
 
     def __add(self, key: SPlayer):
         if key in self:
-            msg = f'Can not add a key already present in the Ranking, {key}'
+            msg = f"Can not add a key already present in the Ranking, {key}"
             raise ValueError(msg)
         # default dict get operator for missing key
         self.datamodel.get(key)
@@ -217,18 +224,20 @@ class Ranking():
         self.__equivalence = False
 
     # --- magic methods --- #
-    def __getitem__(self, *args, **kwargs) -> Union[SPlayer, List[SPlayer], int, List[int]]:
-        ''' get item based on a rank or a key
+    def __getitem__(
+        self, *args, **kwargs
+    ) -> Union[SPlayer, List[SPlayer], int, List[int]]:
+        """get item based on a rank or a key
 
         NOBUG:
             - sorting is handled by the Standing itself
             - so is typechecking
-        '''
+        """
 
         return self.standing.__getitem__(*args, **kwargs)
 
     def __delitem__(self, key: SPlayer):
-        ''' delete element from the Ranking
+        """delete element from the Ranking
 
         REQ:
             - element needs to be remove both from the standing and the RatingSystem
@@ -241,17 +250,17 @@ class Ranking():
             This would potentialy lead to an invalid ranking state because __delitem__ is not decorated.
             A ranking invalid state can exactly be the reason why this scenario happens.
             What is the best approach to this situation ?
-        '''
+        """
         del self.standing[key]
         del self.datamodel[key]
 
     def __contains__(self, key: SPlayer):
-        '''
+        """
         NOTE:
             - it does match standing behavior as specified but
             depending on the choices, 'p in self' can be slower than
             'p in self.standing' / 'p in self.datamodel'
-        '''
+        """
         return key in self.standing
 
     def __len__(self):
@@ -383,10 +392,12 @@ class Ranking():
 
         :meta private:
         """
-        return {'equivalence': self.__equivalence,
-                'disambiguity': self.__disambiguity,
-                'maintain_equivalence': self.__maintain_equivalence,
-                'm_disambanbiguity': self.__maintain_disambiguity}
+        return {
+            "equivalence": self.__equivalence,
+            "disambiguity": self.__disambiguity,
+            "maintain_equivalence": self.__maintain_equivalence,
+            "m_disambanbiguity": self.__maintain_disambiguity,
+        }
 
     # ??? items() -> List[(rank, player, ratings)]
     # ??? item(key) -> (rank, player, ratings)
@@ -455,9 +466,9 @@ class Ranking():
             However, sometimes it is relevant to do some ranking preprocessing before any rating updates.
             This would not always be possible to do inside the handle_observations method as the observer do not have access to all ranking attributes.
         """
-        self.handler.handle_observations(infer=self.backend,
-                                         datamodel=self.datamodel,
-                                         *args, **kwargs)
+        self.handler.handle_observations(
+            infer=self.backend, datamodel=self.datamodel, *args, **kwargs
+        )
 
     @set_equi
     @set_disamb
@@ -491,7 +502,7 @@ class Ranking():
             msg = f"permutation must be a list of len {len(self)}"
             raise ValueError(msg)
         if not (set(permutation) == set(list(range(len(self))))):
-            msg = f"permutation must contain each value from 0 to {len(self)-1} exactly once"
+            msg = f"permutation must contain each value from 0 to {len(self) - 1} exactly once"
             raise ValueError(msg)
 
         # rename the ranking:
@@ -511,19 +522,20 @@ class Ranking():
     @get_disamb
     @get_equi
     def fit(self, players: List[SPlayer]) -> Standing:
-        seeding = Standing(default=self.standing._Standing__default,  # ??? lower instead of default
-                           lower=self.standing._Standing__min,
-                           upper=self.standing._Standing__max,
-                           protocol=self.standing._Standing__protocol)  # Optimize
-        points = [self.point(
-            player) if player in self else None for player in players]
+        seeding = Standing(
+            default=self.standing._Standing__default,  # ??? lower instead of default
+            lower=self.standing._Standing__min,
+            upper=self.standing._Standing__max,
+            protocol=self.standing._Standing__protocol,
+        )  # Optimize
+        points = [self.point(player) if player in self else None for player in players]
         seeding.add(players, points)
         return seeding
 
     # --- internal mechanism --- #
 
     def __ContainerEquivalence(self):
-        ''' property checker'''
+        """property checker"""
 
         # get keys
         standing_keys = set(self.standing.keys())
@@ -537,18 +549,17 @@ class Ranking():
             new_points = []
             for player in not_ranked_players:
                 # NOBUG: player is in the RatingSystem. 'get()' is safe to perform.
-                new_points.append(self.datamodel.ordinal(
-                    self.datamodel.get(player)))
+                new_points.append(self.datamodel.ordinal(self.datamodel.get(player)))
             # NOBUG: no ambiguity is introduce this way
             self.standing.add(keys=not_ranked_players, values=new_points)
             self.__equivalence = True
         else:
             # TODO: write a good error message
-            msg = ''
+            msg = ""
             raise RuntimeError(msg)
 
     def __RankDisambiguity(self):
-        ''' property checker'''
+        """property checker"""
         for player in self.standing:
             # TODO: performance check (a) assign only if needed (b) assign always
             # ??? (a / b) as user options ?

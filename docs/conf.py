@@ -11,37 +11,40 @@ sys.path.insert(0, os.path.abspath(".."))
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
-project = 'RSTT'
-copyright = '2025, David Bucher'
-author = 'David Bucher'
-release = '0.6.7.1'
+project = "RSTT"
+copyright = "2025, David Bucher"
+author = "David Bucher"
+release = "0.6.7.1"
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
 
-extensions = ["sphinx.ext.todo",
-              "sphinx.ext.viewcode",
-              "sphinx.ext.autodoc",
-              "myst_parser",
-              "sphinx_copybutton",
-              ]
+extensions = [
+    "sphinx.ext.todo",
+    "sphinx.ext.viewcode",
+    "sphinx.ext.autodoc",
+    "myst_parser",
+    "sphinx_copybutton",
+]
 
 source_suffix = {
-    '.rst': 'restructuredtext',
-    '.txt': 'markdown',
-    '.md': 'markdown',
+    ".rst": "restructuredtext",
+    ".txt": "markdown",
+    ".md": "markdown",
 }
 
-templates_path = ['_templates']
-exclude_patterns = ['_build',
-                    'Thumbs.db',
-                    '.DS_Store',]
+templates_path = ["_templates"]
+exclude_patterns = [
+    "_build",
+    "Thumbs.db",
+    ".DS_Store",
+]
 
-autoclass_content = 'both'
+autoclass_content = "both"
 
 
 # -- Options for HTML output -------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
 
-html_theme = 'sphinx_rtd_theme'
-html_static_path = ['_static', 'tutorials/3_Elo_Convergence']
+html_theme = "sphinx_rtd_theme"
+html_static_path = ["_static", "tutorials/3_Elo_Convergence"]

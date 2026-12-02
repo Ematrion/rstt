@@ -1,9 +1,9 @@
 from rstt import Player, Duel, BetterWin
 from rstt.solver.solvers import WIN, LOSE, DRAW
 
-p1 = Player('p1', 2000)
-p2 = Player('p2', 1000)
-p3 = Player('p3', 1000)
+p1 = Player("p1", 2000)
+p2 = Player("p2", 1000)
+p3 = Player("p3", 1000)
 
 
 def test_BetterWin_win():

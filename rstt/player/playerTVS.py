@@ -13,7 +13,9 @@ import random
 
 
 class PlayerTVS(Player, metaclass=abc.ABCMeta):
-    def __init__(self, name: Optional[str] = None, level: Optional[float] = None) -> None:
+    def __init__(
+        self, name: Optional[str] = None, level: Optional[float] = None
+    ) -> None:
         """Player with time varying level.
 
         The class introduce a mechanism for Player to change their level during simulation while maintaining the ability to track their match properly.
@@ -72,8 +74,7 @@ class PlayerTVS(Player, metaclass=abc.ABCMeta):
 
     # --- setter --- #
     def update_level(self, *args, **kwars) -> None:
-        """Method to update the player's level
-        """
+        """Method to update the player's level"""
         self._update_level(*args, **kwars)
         self.__level_history.append(self.__current_level)
         self._Player__add_game(None)
@@ -128,15 +129,18 @@ class PlayerTVS(Player, metaclass=abc.ABCMeta):
 
     @abc.abstractmethod
     def _update_level(self) -> None:
-        '''change the self.__current_level value'''
+        """change the self.__current_level value"""
 
 
 class ExponentialPlayer(PlayerTVS):
     @typechecked
-    def __init__(self, name: Optional[str] = None,
-                 start: Optional[float] = None,
-                 final: Optional[float] = None,
-                 tau: Optional[float] = None):
+    def __init__(
+        self,
+        name: Optional[str] = None,
+        start: Optional[float] = None,
+        final: Optional[float] = None,
+        tau: Optional[float] = None,
+    ):
         """Player with a level that tends to a final value.
 
         The transition to the final level is controlled by an exponential decay function.
@@ -161,16 +165,24 @@ class ExponentialPlayer(PlayerTVS):
 
         """
 
-        start = start if start is not None else cfg.EXPONENTIAL_START_DIST(
-            **cfg.EXPONENTIAL_START_ARGS)
+        start = (
+            start
+            if start is not None
+            else cfg.EXPONENTIAL_START_DIST(**cfg.EXPONENTIAL_START_ARGS)
+        )
         super().__init__(name=name, level=start)
 
-        self.__final = final if final is not None else self.original_level(
-        ) + cfg.EXPONENTIAL_DIFF_DIST(**cfg.EXPONENTIAL_DIFF_ARGS)
+        self.__final = (
+            final
+            if final is not None
+            else self.original_level()
+            + cfg.EXPONENTIAL_DIFF_DIST(**cfg.EXPONENTIAL_DIFF_ARGS)
+        )
 
         # parameters of the relaxation
-        self.__tau = tau if tau else cfg.EXPONENTIAL_TAU_DIST(
-            **cfg.EXPONENTIAL_TAU_ARGS)
+        self.__tau = (
+            tau if tau else cfg.EXPONENTIAL_TAU_DIST(**cfg.EXPONENTIAL_TAU_ARGS)
+        )
         # relaxation
         self._relax = uf.exponential_decay
 
@@ -178,18 +190,21 @@ class ExponentialPlayer(PlayerTVS):
 
     def _update_level(self, *args, **kwars) -> float:
         self.__time += 1
-        self._PlayerTVS__current_level = self.__final - \
-            (self.__final - self._PlayerTVS__current_level) * \
-            self._relax(time=self.__time, tau=self.__tau)
+        self._PlayerTVS__current_level = self.__final - (
+            self.__final - self._PlayerTVS__current_level
+        ) * self._relax(time=self.__time, tau=self.__tau)
 
 
 class LogisticPlayer(PlayerTVS):
     @typechecked
-    def __init__(self, name: Optional[str] = None,
-                 start: Optional[float] = None,
-                 final: Optional[float] = None,
-                 center_x: Optional[float] = None,
-                 r: Optional[float] = None):
+    def __init__(
+        self,
+        name: Optional[str] = None,
+        start: Optional[float] = None,
+        final: Optional[float] = None,
+        center_x: Optional[float] = None,
+        r: Optional[float] = None,
+    ):
         """Player with a level that tends to a final value.
 
         The transition to the final level is controlled by a logistic function.
@@ -215,32 +230,50 @@ class LogisticPlayer(PlayerTVS):
             :width: 800
         """
 
-        start = start if start is not None else cfg.LOGISTIC_START_DIST(
-            **cfg.LOGISTIC_START_ARGS)
+        start = (
+            start
+            if start is not None
+            else cfg.LOGISTIC_START_DIST(**cfg.LOGISTIC_START_ARGS)
+        )
         super().__init__(name=name, level=start)
-        self.__final = final if final is not None else self.original_level(
-        ) + cfg.LOGISTIC_DIFF_DIST(**cfg.LOGISTIC_DIFF_ARGS)
+        self.__final = (
+            final
+            if final is not None
+            else self.original_level()
+            + cfg.LOGISTIC_DIFF_DIST(**cfg.LOGISTIC_DIFF_ARGS)
+        )
         self.__time = 0
         self._relax = uf.verhulst
 
         # parameters of the relaxation
-        center_x = center_x if center_x else cfg.LOGISTIC_CENTER_DIST(
-            **cfg.LOGISTIC_CENTER_ARGS)
+        center_x = (
+            center_x
+            if center_x
+            else cfg.LOGISTIC_CENTER_DIST(**cfg.LOGISTIC_CENTER_ARGS)
+        )
         self.__r = r if r else cfg.LOGISTIC_R_DIST(**cfg.LOGISTIC_R_ARGS)
         self.__tau = uf.a_from_logistic_center(center_x, self.__r)
 
     def _update_level(self, *args, **kwars) -> float:
         self.__time += 1
-        self._PlayerTVS__current_level += self._relax(K=self.__final - self._PlayerTVS__current_level,
-                                                      a=self.__tau, r=self.__r, t=self.__time, shift=0)
+        self._PlayerTVS__current_level += self._relax(
+            K=self.__final - self._PlayerTVS__current_level,
+            a=self.__tau,
+            r=self.__r,
+            t=self.__time,
+            shift=0,
+        )
 
 
 class CyclePlayer(PlayerTVS):
     @typechecked
-    def __init__(self, name: Optional[str] = None,
-                 level: Optional[float] = None,
-                 sigma: Optional[float] = None,
-                 tau: Optional[int] = None):
+    def __init__(
+        self,
+        name: Optional[str] = None,
+        level: Optional[float] = None,
+        sigma: Optional[float] = None,
+        tau: Optional[int] = None,
+    ):
         """Cycle Player
 
         Implement the 'Cycle Model' descirbed by
@@ -272,30 +305,32 @@ class CyclePlayer(PlayerTVS):
         super().__init__(name, level)
         self.__time = 0
         # controls the 'variance'
-        self.__sigma = sigma if sigma else cfg.CYCLE_SIGMA_DIST(
-            **cfg.CYCLE_SIGMA_ARGS)
+        self.__sigma = sigma if sigma else cfg.CYCLE_SIGMA_DIST(**cfg.CYCLE_SIGMA_ARGS)
         # controls the cycle duration
         self.__tau = tau if tau else cfg.CYCLE_TAU_DIST(**cfg.CYCLE_TAU_ARGS)
 
     def _update_level(self, *args, **kwars):
         X0 = self._BasicPlayer__level
         self.__time += 1
-        self._PlayerTVS__current_level = X0 + \
-            uf.deterministic_cycle(
-                mu=X0, sigma=self.__sigma, tau=self.__tau, time=self.__time)
+        self._PlayerTVS__current_level = X0 + uf.deterministic_cycle(
+            mu=X0, sigma=self.__sigma, tau=self.__tau, time=self.__time
+        )
 
 
 class JumpPlayer(PlayerTVS):
     @typechecked
-    def __init__(self, name: Optional[str] = None,
-                 level: Optional[float] = None,
-                 sigma: Optional[float] = None,
-                 tau: Optional[int] = None):
+    def __init__(
+        self,
+        name: Optional[str] = None,
+        level: Optional[float] = None,
+        sigma: Optional[float] = None,
+        tau: Optional[int] = None,
+    ):
         """Jump Player
 
         Implement a 'Jump Model' adapted from
         Aldous D. in 'Elo ratings and the Sports Model' [section 4.3]
-        The implementation differs from the source document by allowing a player to 'jumpe' mulitple times as simulation progress, and not just once. 
+        The implementation differs from the source document by allowing a player to 'jumpe' mulitple times as simulation progress, and not just once.
 
         A JumpPlayer level remains constant for an amount of time given by a geometric distribution
         before 'jumping' to a new level given by a Normal distribution.
@@ -324,10 +359,9 @@ class JumpPlayer(PlayerTVS):
             :width: 800
         """
         super().__init__(name, level)
-        self.__sigma = sigma if sigma else cfg.JUMP_SIGMA_DIST(
-            **cfg.JUMP_SIGMA_ARGS)
+        self.__sigma = sigma if sigma else cfg.JUMP_SIGMA_DIST(**cfg.JUMP_SIGMA_ARGS)
         self.__tau = tau if tau else cfg.JUMP_TAU_DIST(**cfg.JUMP_TAU_ARGS)
-        self.__timer = np.random.geometric(1/self.__tau)
+        self.__timer = np.random.geometric(1 / self.__tau)
 
     def _update_level(self, *args, **kwars):
         self.__tictac()
@@ -339,7 +373,7 @@ class JumpPlayer(PlayerTVS):
     def __jump(self):
         if self.__timer == 0:
             # new timer
-            self.__timer = np.random.geometric(1/self.__tau)
+            self.__timer = np.random.geometric(1 / self.__tau)
             # new level
             self._PlayerTVS__current_level += random.gauss(0, self.__sigma)
 

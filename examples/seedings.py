@@ -3,10 +3,10 @@ from rstt import Player, LogSolver, BTRanking, SingleEliminationBracket
 
 pop = Player.create(nb=16)
 pop = Player.seeded_players(16)
-gt = BTRanking('Consensus', pop)
+gt = BTRanking("Consensus", pop)
 
 # RSTT Matching Implementation
-cup1 = SingleEliminationBracket('Default Matching', gt, LogSolver())
+cup1 = SingleEliminationBracket("Default Matching", gt, LogSolver())
 cup1.registration(pop)
 cup1.run()
 
@@ -20,15 +20,15 @@ for i, round in enumerate(cup1.games(by_rounds=True)):
 
 
 # RSTT Accelerated Matching
-top = list(range(len(pop)//2))
+top = list(range(len(pop) // 2))
 bottom = list(range(len(top), len(pop)))
-seeds = BTRanking('ReSeeded', pop)
-seeds.rerank(top+bottom[::-1])
+seeds = BTRanking("ReSeeded", pop)
+seeds.rerank(top + bottom[::-1])
 
 seeds.plot()
 
 
-cup2 = SingleEliminationBracket('Accelerated Matching', seeds, LogSolver())
+cup2 = SingleEliminationBracket("Accelerated Matching", seeds, LogSolver())
 cup2.registration(pop)
 cup2.run()
 

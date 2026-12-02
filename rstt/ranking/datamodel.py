@@ -40,7 +40,13 @@ class keydefaultdict(defaultdict[SPlayer, Any]):
 
 class KeyModel:
     @typechecked
-    def __init__(self, default: Optional[Any] = None, template: Optional[Callable] = None, factory: Optional[Callable] = None, **kwargs):
+    def __init__(
+        self,
+        default: Optional[Any] = None,
+        template: Optional[Callable] = None,
+        factory: Optional[Callable] = None,
+        **kwargs,
+    ):
         r"""Basic Rating system
 
         The KeyModel is a intuitive implementation of :class:`rstt.stypes.RatingSystem` that strores ratings of player in a defauldict.
@@ -68,8 +74,7 @@ class KeyModel:
             KeyModel(template=GaussianRating, 1500, 250)
             KeyModel(factory=GaussianRating, mu=1500, sigma=250)
         """
-        self.__ratings = self.__init_ratings(
-            default, template, factory, **kwargs)
+        self.__ratings = self.__init_ratings(default, template, factory, **kwargs)
         self.__rtype = self.__get_rating_type()
         self.__default = self.__get_default_rating()
 
@@ -145,7 +150,7 @@ class KeyModel:
 
         .. warning::
             The type of ratings is infered at instanciation of the KeyModel using the type() built-in functions.
-            However this can be inconsistant with the user's intention. 
+            However this can be inconsistant with the user's intention.
 
         Returns
         -------
@@ -193,7 +198,7 @@ class KeyModel:
 
     def tiebreaker(self, rating: Any) -> List[Any]:
         """
-        .. warning:: 
+        .. warning::
             DO NOT USE.
 
             Boilerplate code for future features.
@@ -206,11 +211,11 @@ class KeyModel:
 
     # --- internal mechanism --- #
     def __init_ratings(self, default, template, factory, **kwargs):
-        ''' rating initialization
+        """rating initialization
 
         return: defaultdict {key: rating}
             where key are the one contained in the standing
-            and rating are object used to compute the associated value. 
+            and rating are object used to compute the associated value.
 
         REQ:
             - each key as its own rating
@@ -222,7 +227,7 @@ class KeyModel:
 
         TODO:
             - check functool.partial to improve code quaity and readabiltiy.
-        '''
+        """
         if default is not None and not template and not factory:
             if kwargs:
                 msg = "Can not pass additional argument when using the 'default' parameter."
@@ -247,14 +252,14 @@ class KeyModel:
         return keydefaultdict(default_factory=lambda x: func(x, **kwargs))
 
     def __get_rating_type(self):
-        dummy = BasicPlayer('dummy', 0.0)
+        dummy = BasicPlayer("dummy", 0.0)
         # !!! This may not always work as intended
         rtype = type(self.__ratings[dummy])
         del self.__ratings[dummy]
         return rtype
 
     def __get_default_rating(self):
-        dummy = BasicPlayer('dummy', 0.0)
+        dummy = BasicPlayer("dummy", 0.0)
         self.__ratings[dummy]
         return self.__ratings.pop(dummy)
 
@@ -271,24 +276,24 @@ class GaussianModel(KeyModel):
     def __init__(self, *arg, **kwargs):
         """Gaussian Rating Systems
 
-        Associated ratings must have a mu and a sigma attributes. 
+        Associated ratings must have a mu and a sigma attributes.
         """
         super().__init__(*arg, **kwargs)
 
-        '''
+        """
         TODO: type check the ratings, something like:
         if not hasattr(self.default(), 'mu') or not hasattr(self.default(), 'sigma'):
             # raise some kind of error
         Or maybe use Protocol with attributes
             
-        '''
+        """
 
     # ??? How to typecheck: must at least support trueskill/openskill ratings and rstt GlickoRating
     def ordinal(self, rating) -> float:
         # TODO: cite a good source for the used policy
         """Ordinal method for gaussian values
 
-        The methods implements the mean - 2 * standard deviation policy 
+        The methods implements the mean - 2 * standard deviation policy
 
         Parameters
         ----------
@@ -300,7 +305,7 @@ class GaussianModel(KeyModel):
         float
             The corresponding value used to compare players in an ordered fashion
         """
-        return rating.mu - 2*rating.sigma
+        return rating.mu - 2 * rating.sigma
 
     def tiebreaker(self, rating):
         return [rating.mu, rating.sigma]

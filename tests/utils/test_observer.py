@@ -1,7 +1,19 @@
 import pytest
 
-from rstt import BasicPlayer, Duel, BTRanking, RoundRobin, BetterWin, SingleEliminationBracket
-from rstt.utils.observer import to_list_of_games, to_list_of_players, duel_data, players_records
+from rstt import (
+    BasicPlayer,
+    Duel,
+    BTRanking,
+    RoundRobin,
+    BetterWin,
+    SingleEliminationBracket,
+)
+from rstt.utils.observer import (
+    to_list_of_games,
+    to_list_of_players,
+    duel_data,
+    players_records,
+)
 
 
 @pytest.fixture
@@ -16,7 +28,7 @@ def p1(pop):
 
 @pytest.fixture
 def gt(pop):
-    return BTRanking('GT', players=pop)
+    return BTRanking("GT", players=pop)
 
 
 @pytest.fixture
@@ -42,7 +54,7 @@ def bunch_of_games(pop):
 
 @pytest.fixture
 def roundrobin(gt):
-    cup = RoundRobin('tournament', gt, BetterWin())
+    cup = RoundRobin("tournament", gt, BetterWin())
     cup.registration(gt.players())
     cup.run()
     return cup
@@ -50,7 +62,7 @@ def roundrobin(gt):
 
 @pytest.fixture
 def seb(gt):
-    cup = SingleEliminationBracket('tournament', gt, BetterWin())
+    cup = SingleEliminationBracket("tournament", gt, BetterWin())
     cup.registration(gt.players())
     cup.run()
     return cup
@@ -78,7 +90,7 @@ def test_to_list_of_games_from_event(roundrobin):
 def test_to_list_of_games_from_events(roundrobin, seb):
     returned_value = to_list_of_games(events=[roundrobin, seb])
     assert len(returned_value) == len(roundrobin.games()) + len(seb.games())
-    assert set(roundrobin.games()+seb.games()) == set(returned_value)
+    assert set(roundrobin.games() + seb.games()) == set(returned_value)
 
 
 def test_to_list_of_player_from_player(p1):
@@ -123,17 +135,16 @@ def test_to_list_of_player_from_event(roundrobin):
 
 def test_to_list_of_player_from_events(roundrobin, seb):
     returned_value = to_list_of_players(events=[roundrobin, seb])
-    assert set(roundrobin.participants() +
-               seb.participants()) == set(returned_value)
+    assert set(roundrobin.participants() + seb.participants()) == set(returned_value)
 
 
-@pytest.mark.parametrize("key", ['teams', 'scores', 'ranks'])
+@pytest.mark.parametrize("key", ["teams", "scores", "ranks"])
 def test_duel_data_keys(duel, key):
     data = duel_data(duel)
     assert key in data.keys()
 
 
-@pytest.mark.parametrize("key", ['teams', 'scores'])
+@pytest.mark.parametrize("key", ["teams", "scores"])
 def test_players_records_keys(duel, key):
     data, *_ = players_records([duel])
     assert key in data.keys()

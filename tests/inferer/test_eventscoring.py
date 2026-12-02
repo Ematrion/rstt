@@ -12,13 +12,13 @@ import itertools
 @pytest.fixture
 def gt():
     population = Player.create(nb=16)
-    groundtruth = BTRanking('GT', players=population)
+    groundtruth = BTRanking("GT", players=population)
     return groundtruth
 
 
 @pytest.fixture
 def seb(gt):
-    cup = SEB('SEB', seeding=gt, solver=BetterWin())
+    cup = SEB("SEB", seeding=gt, solver=BetterWin())
     cup.registration(gt.players())
     cup.run()
     return cup
@@ -26,7 +26,7 @@ def seb(gt):
 
 @pytest.fixture
 def deb(gt):
-    cup = DEB('DEB', seeding=gt, solver=BetterWin())
+    cup = DEB("DEB", seeding=gt, solver=BetterWin())
     cup.registration(gt.players())
     cup.run()
     return cup
@@ -34,7 +34,7 @@ def deb(gt):
 
 @pytest.fixture
 def rr(gt):
-    cup = RoundRobin('RR', seeding=gt, solver=BetterWin())
+    cup = RoundRobin("RR", seeding=gt, solver=BetterWin())
     cup.registration(gt.players())
     cup.run()
     return cup
@@ -42,7 +42,7 @@ def rr(gt):
 
 @pytest.fixture
 def sr(gt):
-    cup = SwissRound('SR', seeding=gt, solver=BetterWin())
+    cup = SwissRound("SR", seeding=gt, solver=BetterWin())
     cup.registration(gt.players())
     cup.run()
     return cup
@@ -50,7 +50,7 @@ def sr(gt):
 
 @pytest.fixture
 def sb(gt):
-    cup = SwissBracket('SB', seeding=gt, solver=BetterWin())
+    cup = SwissBracket("SB", seeding=gt, solver=BetterWin())
     cup.registration(gt.players())
     cup.run()
     return cup
@@ -58,7 +58,7 @@ def sb(gt):
 
 @pytest.fixture
 def snake(gt):
-    cup = Snake('Snake', seeding=gt, solver=BetterWin())
+    cup = Snake("Snake", seeding=gt, solver=BetterWin())
     cup.registration(gt.players())
     cup.run()
     return cup
@@ -66,18 +66,18 @@ def snake(gt):
 
 @pytest.fixture
 def places(gt):
-    return list(range(1, len(gt)+1))
+    return list(range(1, len(gt) + 1))
 
 
 @pytest.fixture
 def minor_event(places):
-    points = [len(places)-place+1 for place in places]
+    points = [len(places) - place + 1 for place in places]
     return {place: point for place, point in zip(places, points)}
 
 
 @pytest.fixture
 def important_event(minor_event):
-    return {place: 2*point for place, point in minor_event.items()}
+    return {place: 2 * point for place, point in minor_event.items()}
 
 
 @pytest.fixture
@@ -130,46 +130,45 @@ def test_rate_event_relevance(rr, minor_event, important_event, major_event):
 
 @pytest.mark.parametrize("nb", [1, 2, 3, 4, 5, 6])
 def test_more_event_more_point(gt, minor_event, nb):
-    for i in range(1, nb+1):
+    for i in range(1, nb + 1):
         inferer = EventScoring(window_range=i, tops=i)
-        for j in range(i+1):
-            cup = RoundRobin(
-                f'More_Event_More_Point {i} - {j}', gt, BetterWin())
+        for j in range(i + 1):
+            cup = RoundRobin(f"More_Event_More_Point {i} - {j}", gt, BetterWin())
             cup.registration(gt.players())
             cup.run()
             inferer.add_event(cup, minor_event)
 
         for p in gt:
-            target_points = sum([minor_event[achive.place]
-                                for achive in p.achievements()][-i:])
+            target_points = sum(
+                [minor_event[achive.place] for achive in p.achievements()][-i:]
+            )
             assert target_points == inferer.rate(p)
 
 
 @pytest.mark.parametrize("nb", [1, 2, 3, 4, 5, 6])
 def test_rate_more_event_than_window(gt, minor_event, nb):
     # Like test_more_event_point with twice the amount of cup but the same window
-    for i in range(1, 2*nb+1):
+    for i in range(1, 2 * nb + 1):
         inferer = EventScoring(window_range=i, tops=i)
-        for j in range(i+1):
-            cup = RoundRobin(
-                f'More_Event_More_Point {i} - {j}', gt, BetterWin())
+        for j in range(i + 1):
+            cup = RoundRobin(f"More_Event_More_Point {i} - {j}", gt, BetterWin())
             cup.registration(gt.players())
             cup.run()
             inferer.add_event(cup, minor_event)
 
         for p in gt:
-            target_points = sum([minor_event[achive.place]
-                                for achive in p.achievements()[-i:]])
+            target_points = sum(
+                [minor_event[achive.place] for achive in p.achievements()[-i:]]
+            )
             assert target_points == inferer.rate(p)
 
 
 @pytest.mark.parametrize("nb, tops", [(1, 1), (2, 1), (3, 2), (4, 2), (5, 2), (6, 5)])
 def test_rate_more_event_than_tops(gt, minor_event, nb, tops):
-    for i in range(1, nb+1):
+    for i in range(1, nb + 1):
         inferer = EventScoring(window_range=i, tops=tops)
-        for j in range(i+1):
-            cup = RoundRobin(
-                f'More_Event_More_Point {i} - {j}', gt, BetterWin())
+        for j in range(i + 1):
+            cup = RoundRobin(f"More_Event_More_Point {i} - {j}", gt, BetterWin())
             cup.registration(gt.players())
             cup.run()
             inferer.add_event(cup, minor_event)

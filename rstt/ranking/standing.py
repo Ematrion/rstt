@@ -12,10 +12,10 @@ from rstt.stypes import SPlayer
 import rstt.utils.utils as uu
 
 
-GET_SORT = 'get'
-SET_SORT = 'set'
-NEVER = 'never'
-ALWAYS = 'always'
+GET_SORT = "get"
+SET_SORT = "set"
+NEVER = "never"
+ALWAYS = "always"
 
 
 def get_sort(func: Callable[..., Any]) -> Callable[..., Any]:
@@ -40,6 +40,7 @@ def get_sort(func: Callable[..., Any]) -> Callable[..., Any]:
         if self._Standing__protocol in [GET_SORT, ALWAYS]:
             self._Standing__sort()
         return func(self, *args, **kwars)
+
     return wrapper_get
 
 
@@ -71,7 +72,9 @@ def set_sort(func: Callable[..., Any]) -> Callable[..., Any]:
         if self._Standing__protocol in [SET_SORT, ALWAYS]:
             self._Standing__sort()
         return set_action
+
     return wrapper_set
+
 
 # TODO: ADD
 # def not_sorted_error(func: Callable[..., Any]) -> Callable[..., Any]:
@@ -84,11 +87,14 @@ def set_sort(func: Callable[..., Any]) -> Callable[..., Any]:
 
 
 class Standing:
-    def __init__(self, default: float = 0.0,
-                 lower: float = np.iinfo(np.int32).min,
-                 upper: float = np.iinfo(np.int32).max,
-                 step: float = 1.0,
-                 protocol: str = SET_SORT):
+    def __init__(
+        self,
+        default: float = 0.0,
+        lower: float = np.iinfo(np.int32).min,
+        upper: float = np.iinfo(np.int32).max,
+        step: float = 1.0,
+        protocol: str = SET_SORT,
+    ):
         """A Standing object emulate a value-based ordered dictionary.
 
         The Standing also act as a <list> and a <dict> and the following relationship exist:
@@ -141,12 +147,12 @@ class Standing:
 
     # --- sorting algorithm --- #
     def __sort(self):
-        ''' Sorting method
+        """Sorting method
 
         Sort self.ranks [(key, value)] based on values
         NOTE: (conceptual)
             - __sort is never called 'as-it', _Standing__sort is called by get/set_sort decorator
-        '''
+        """
         if self.__maintain and not self.__sorted:
             # NOTE: the general idea is: (1) sort on value, (2) on key
             # TODO: use functool lib to define the 'cmp' policy
@@ -164,10 +170,10 @@ class Standing:
         ----------
         standing_name : Optional[str], optional
             A name has standing header, by default "Standing"
-    """
+        """
         print(f"----------- {standing_name} -----------")
         for i, (k, v) in enumerate(self.ranks):
-            print("{:>5} {:>20} {:>10}".format('%d.' % i, '%s' % k, '%d' % v))
+            print("{:>5} {:>20} {:>10}".format("%d." % i, "%s" % k, "%d" % v))
 
     @typechecked
     def fit(self, keys: List[SPlayer]):
@@ -214,19 +220,22 @@ class Standing:
         """
 
         # create new Standing instance
-        new_standing = Standing(
-            self.__default, self.__min, self.__max, self.__step)
+        new_standing = Standing(self.__default, self.__min, self.__max, self.__step)
 
         # compute key-value pairs
         if inverse:
-            keys_values = [(self[p_i], self.value(i))
-                           for i, p_i in enumerate(permutation)]
+            keys_values = [
+                (self[p_i], self.value(i)) for i, p_i in enumerate(permutation)
+            ]
         else:
-            keys_values = [(self[i], self.value(p_i))
-                           for i, p_i in enumerate(permutation)]
+            keys_values = [
+                (self[i], self.value(p_i)) for i, p_i in enumerate(permutation)
+            ]
 
-        keys, values = [item[0] for item in keys_values], [item[1]
-                                                           for item in keys_values]
+        keys, values = (
+            [item[0] for item in keys_values],
+            [item[1] for item in keys_values],
+        )
 
         # add items to the new Standing
         new_standing.add(keys, values)
@@ -250,7 +259,7 @@ class Standing:
         float
             The percentile of the player as his relative position in the ranking
         """
-        return (self[key]+1)/len(self) * 100.00
+        return (self[key] + 1) / len(self) * 100.00
 
     @get_sort
     def ties(self) -> bool:
@@ -303,10 +312,12 @@ class Standing:
     @typechecked
     # TODO: investigate redundancy between sorting=False and protocol='never'
     # TODO: define protocol type (enum ?)
-    def set_sorting(self, sorting: Optional[bool] = None, protocol: Optional[str] = None):
+    def set_sorting(
+        self, sorting: Optional[bool] = None, protocol: Optional[str] = None
+    ):
         """Set the ordering properties of the Standing
 
-        Control the internal mechanism. How/When the Standing handle the data and the sorting calls. 
+        Control the internal mechanism. How/When the Standing handle the data and the sorting calls.
 
         Parameters
         ----------
@@ -351,7 +362,7 @@ class Standing:
         Parameters
         ----------
         index : int
-            Position in the list 'rank' of the given key 
+            Position in the list 'rank' of the given key
         key : Player
             The element to insert in the Standing
         """
@@ -377,7 +388,7 @@ class Standing:
         values : List[float], optional
             Associated values of the keys, by default None.
             If len(values) < len(keys) the method will add as many items (key, value)
-            to the standing before using the Standing default value for the remaining keys, 
+            to the standing before using the Standing default value for the remaining keys,
         """
 
         # FIXME:
@@ -481,13 +492,15 @@ class Standing:
         Returns
         -------
         int
-            The rank of the key in the Standing. 
+            The rank of the key in the Standing.
         """
         return self.keys().index(key)
 
     @get_sort
     @typechecked
-    def pop(self, key: Union[int, List[int], SPlayer, List[SPlayer]]) -> Union[SPlayer, List[SPlayer], int, List[int]]:
+    def pop(
+        self, key: Union[int, List[int], SPlayer, List[SPlayer]]
+    ) -> Union[SPlayer, List[SPlayer], int, List[int]]:
         """Get and remove method for element.
 
         Similar list.pop() and dict.pop() with some notable distinction. It deletes the corresponding items but:
@@ -502,7 +515,7 @@ class Standing:
         Returns
         -------
         Union[Player, List[Player], int, List[int]]
-            The corresping alternative keys. 
+            The corresping alternative keys.
         """
         item = self.__getitem__(key)
         self.__delitem__(key)
@@ -510,7 +523,9 @@ class Standing:
 
     @get_sort
     @typechecked
-    def remove(self, key: Union[int, List[int], SPlayer, List[SPlayer]]) -> Union[SPlayer, List[SPlayer], int, List[int]]:
+    def remove(
+        self, key: Union[int, List[int], SPlayer, List[SPlayer]]
+    ) -> Union[SPlayer, List[SPlayer], int, List[int]]:
         """Remove item method
 
         Works as Standing.pop() but without return values.
@@ -524,7 +539,7 @@ class Standing:
 
     # --- internal mechanism --- #
     def __add(self, key: SPlayer, value: float = None):
-        '''
+        """
         method responsible of the inclusion of new item inside the Standing
 
         REQ:
@@ -532,7 +547,7 @@ class Standing:
             i.e. when type should already been approved
             - this is the only funtion that should use the self.__default
             i.e. self.__add(key, self.__default) should never be called
-        '''
+        """
         if key not in self:
             if value is not None:
                 value = min(max(value, self.__min), self.__max)
@@ -541,11 +556,13 @@ class Standing:
             self.ranks.append((key, value))
             self.__sorted = False
         else:
-            msg = f"Attempt to add a key ({key}) already present in the Standing {self})"
+            msg = (
+                f"Attempt to add a key ({key}) already present in the Standing {self})"
+            )
             raise KeyError(msg)
 
     def __delitem_index(self, index: Union[int, slice, List[int]]):
-        '''
+        """
         Method responsible to delete items based on ranks/index
 
         Implements one of the __delitem__ behaviour, namely a 'list like del'
@@ -556,7 +573,7 @@ class Standing:
 
         FIXME:
             - raise error/warnings based on __sorted, __maintain
-        '''
+        """
         if isinstance(index, int):
             del self.ranks[index]
         elif isinstance(index, slice):
@@ -568,7 +585,7 @@ class Standing:
                 del self.ranks[i]
 
     def __delitem_key(self, key: Union[SPlayer, List[SPlayer]]):
-        '''
+        """
         Method responsible to delete items based on keys
 
         Implements one of the __delitem__ behaviour, namely a 'dict like del'
@@ -577,7 +594,7 @@ class Standing:
             - support Player and List
             - no typechecking because it is called internaly
             - Is not sorting dependant.
-        '''
+        """
         if isinstance(key, SPlayer):
             self.__delitem_index(self.index(key))
         else:
@@ -586,7 +603,7 @@ class Standing:
                 self.__delitem_index(self.index(k))
 
     def __setitem_key_value(self, key: SPlayer, value: float):
-        '''
+        """
         Method responsible to set an item value based on the key
 
         Implements one of the __setitem__ behaviour, namely a 'dict like set'
@@ -596,14 +613,14 @@ class Standing:
             - no typechecking because it is called internaly
             - Is not sorting dependant.
 
-        '''
+        """
         if key not in self:
             self.__add(key, value)
         else:
             self.__change_key_value(key, value)
 
     def __setitem_index_key(self, index: int, key: SPlayer):
-        '''
+        """
         Method responsible to set an item value based on the key
 
         Implements one of the __setitem__ behaviour.
@@ -617,30 +634,30 @@ class Standing:
         FIXME:
             - raise/error for operation when not sorted
 
-        # BUG: 
+        # BUG:
             - does not have the expected behaviour for an-already contained key. check __add()
-        '''
+        """
         if index == 0:
             point = min(self.ranks[0][1] + self.__step, self.__max)
         elif index == len(self):
             point = max(self.ranks[-1][1] - self.__step, self.__min)
         else:
-            point = (self.ranks[index-1][1] + self.ranks[index][1]) / 2
+            point = (self.ranks[index - 1][1] + self.ranks[index][1]) / 2
         self.__add(key, point)
 
     def __change_key_value(self, key: SPlayer, value: float):
-        '''Method responsible to change the value of a key.
+        """Method responsible to change the value of a key.
 
         This Method assign to an already present key a new value in adict-like fashion
 
         NOTE:
         In Standing a key should be present at most once (like in a dictionary, unlike in a list).
-        This challenges some design concept. What does it means to insert an already existing key, 
+        This challenges some design concept. What does it means to insert an already existing key,
         but at a different index, or with a different value?
 
         This method aims to match the syntax 'my_Standing_insnatce[already_existing_key] = different_value'
-        with its intuitive behaviour - the one of dictionaries. 
-        '''
+        with its intuitive behaviour - the one of dictionaries.
+        """
         if key in self:
             self.__delitem_key(key)
             self.__add(key, value)
@@ -651,14 +668,15 @@ class Standing:
     # --- magic methods --- #
     @get_sort
     @typechecked
-    def __getitem__(self, key: Union[int, slice, List[int], SPlayer, List[SPlayer]]
-                    ) -> Union[SPlayer, List[SPlayer], int, List[int]]:
-        '''
+    def __getitem__(
+        self, key: Union[int, slice, List[int], SPlayer, List[SPlayer]]
+    ) -> Union[SPlayer, List[SPlayer], int, List[int]]:
+        """
         Method responsible to get an item
 
         It implements a symetrical like relation between index and key
         for a given pair (key, index) the following line should always be True.
-            Standing[key] == index && Standing[index] == key 
+            Standing[key] == index && Standing[index] == key
 
         REQ:
             - typecheking because it is at the user interface layer.
@@ -666,7 +684,7 @@ class Standing:
             - support int, list and slice for Index
             - support Player and list for Key
 
-        ALERT: This function implements at the user level many different behaviours. 
+        ALERT: This function implements at the user level many different behaviours.
         No Operation should directly be perofrmed in it.
         Rather, calls are filtered and directed to more specific internal methods.
 
@@ -678,7 +696,7 @@ class Standing:
             Coding can look confusing because it uses the [] syntax inside the __getitem__() method.
             The internal mechanism used here, are the one offered by python list and tuple class.
 
-        '''
+        """
         if isinstance(key, slice):
             return [player[0] for player in self.ranks][key]
         elif isinstance(key, SPlayer):
@@ -694,7 +712,7 @@ class Standing:
     @set_sort
     @typechecked
     def __setitem__(self, key: Union[int, SPlayer], value: Union[SPlayer, float]):
-        '''
+        """
         Method responsible set an item in the Standing
 
         It offers the interfaces
@@ -709,18 +727,18 @@ class Standing:
         QUEST: What about Standing[key] = index
         The assignement of an index to a key is ambiguous.
         Is the parameter value to be interpreted as an index or as the value of the key-value pair.
-        This issue can be adressed once The typing problematic is solved. 
+        This issue can be adressed once The typing problematic is solved.
 
-        ALERT: This function implements at the user level many different behaviours. 
+        ALERT: This function implements at the user level many different behaviours.
         No Operation should directly be perofrmed in it.
         Rather, calls are filtered and directed to more specific internal methods.
 
-        BUG: 
+        BUG:
             - There are major concern regarding set for key already present, see the sub method called.
             - The set index for already present key is a challenging concept in itself. It Should
             at least raise a warning
 
-        '''
+        """
         if isinstance(key, int) and isinstance(value, SPlayer):
             self.__setitem_index_key(key, value)
         elif isinstance(key, SPlayer) and isinstance(value, float):
@@ -730,7 +748,7 @@ class Standing:
 
     @typechecked
     def __delitem__(self, elem: Union[slice, int, List[int], SPlayer, List[SPlayer]]):
-        '''
+        """
         Method responsible to delete item
 
         REQ:
@@ -738,16 +756,18 @@ class Standing:
             - support int, list and slice for Index
             - support Player and list for Key
 
-        ALERT: This function implements at the user level many different behaviours. 
+        ALERT: This function implements at the user level many different behaviours.
         No operation should directly be perofrmed in it.
         Rather, calls are filtered and directed to more specific internal methods.
 
         FIXME:
             - deleting by index when the Standing is not sorted should raise error.
             - When keep_sorting is false it should raise a warning at least.
-        '''
+        """
 
-        if isinstance(elem, SPlayer) or (isinstance(elem, list) and isinstance(elem[0], SPlayer)):
+        if isinstance(elem, SPlayer) or (
+            isinstance(elem, list) and isinstance(elem[0], SPlayer)
+        ):
             self.__delitem_key(elem)
         else:
             self.__delitem_index(elem)
@@ -761,20 +781,20 @@ class Standing:
 
     @get_sort
     def __iter__(self):
-        ''' 
+        """
         Iterator magic method
 
         REQ:
             - provide an iterator on the contained keys
             - should iterate in 'order'
 
-        NOTE: 
+        NOTE:
             - Not sure to understand exactly what is going on here.
         It is possible to iterate on Standing without, however Standing
         would not be instance of Iterable/Collection.
         This implementation seems to maintain the proper iteration behaviour
         and it make isinstance(Standing, Iterable/Collection) True - WHICH IS GOOD
-        '''
+        """
         return [entry[0] for entry in self.ranks].__iter__()
 
     def __str__(self):

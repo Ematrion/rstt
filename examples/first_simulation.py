@@ -5,15 +5,15 @@ from rstt import SingleEliminationBracket
 population = Player.create(nb=16)
 
 # a ranking
-elo = BasicElo(name='Elo Ranking', players=population)
+elo = BasicElo(name="Elo Ranking", players=population)
 
 # display the ranking to the standard output
 elo.plot()
 
 # create a competition with elo ranking for seedings.
-tournament = SingleEliminationBracket(name='RSTT World Cup 2024',
-                                      seeding=elo,
-                                      solver=LogSolver())
+tournament = SingleEliminationBracket(
+    name="RSTT World Cup 2024", seeding=elo, solver=LogSolver()
+)
 
 # register player - unranked partcipants get assigned lower seeds
 tournament.registration(population)
@@ -28,5 +28,5 @@ elo.update(games=tournament.games())
 elo.plot()
 
 # Using the LogSolver implies a 'Consensus' Ranking based on 'the real level' of players.
-truth = BTRanking(name='Consensus Ranking', players=population)
+truth = BTRanking(name="Consensus Ranking", players=population)
 truth.plot()

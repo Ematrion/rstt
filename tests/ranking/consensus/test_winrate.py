@@ -10,17 +10,17 @@ def pop():
 
 @pytest.fixture
 def wr(pop):
-    return WinRate('test', players=pop)
+    return WinRate("test", players=pop)
 
 
 @pytest.fixture
 def gt(pop):
-    return BTRanking('gt', players=pop)
+    return BTRanking("gt", players=pop)
 
 
 def test_update(wr, gt, pop):
     cfg.DUEL_HISTORY = True
-    rr = RoundRobin('data test', gt, BetterWin())
+    rr = RoundRobin("data test", gt, BetterWin())
     rr.registration(pop)
     rr.run()
     wr.update()

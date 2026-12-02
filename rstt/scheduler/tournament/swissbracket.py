@@ -13,28 +13,35 @@ class DummyParam(Shuffler, Seeder, Evaluator):
     def rearange(status: List[int]) -> List[int]:
         return status
 
-    def seed(players: List[SPlayer], *args,  **kwargs) -> List[SPlayer]:
+    def seed(players: List[SPlayer], *args, **kwargs) -> List[SPlayer]:
         return players
 
-    def generate(status: Union[List[int], List[SPlayer]]) -> Union[List[int], List[SPlayer]]:
+    def generate(
+        status: Union[List[int], List[SPlayer]],
+    ) -> Union[List[int], List[SPlayer]]:
         return um.ruban(status)
 
-    def eval(options: List[List[SPlayer]], *args,  **kwargs) -> List[List[SPlayer]]:
+    def eval(options: List[List[SPlayer]], *args, **kwargs) -> List[List[SPlayer]]:
         return options
 
 
 class SwissBracket(Competition):
     @typechecked
-    def __init__(self, name: str, seeding: Ranking, solver: Solver = BetterWin(),
-                 matchings: Optional[Dict[Tuple[int, int], Shuffler]] = None,
-                 seeders: Optional[Dict[Tuple[int, int], Seeder]] = None,
-                 generators: Optional[Dict[Tuple[int, int], Generator]] = None,
-                 evaluators: Optional[Dict[Tuple[int, int], Evaluator]] = None,
-                 def_matching: Shuffler = DummyParam,
-                 def_seeder: Seeder = DummyParam,
-                 def_generator: Generator = DummyParam,
-                 def_evaluator: Evaluator = DummyParam,
-                 cashprize: Optional[Dict[int, float]] = None):
+    def __init__(
+        self,
+        name: str,
+        seeding: Ranking,
+        solver: Solver = BetterWin(),
+        matchings: Optional[Dict[Tuple[int, int], Shuffler]] = None,
+        seeders: Optional[Dict[Tuple[int, int], Seeder]] = None,
+        generators: Optional[Dict[Tuple[int, int], Generator]] = None,
+        evaluators: Optional[Dict[Tuple[int, int], Evaluator]] = None,
+        def_matching: Shuffler = DummyParam,
+        def_seeder: Seeder = DummyParam,
+        def_generator: Generator = DummyParam,
+        def_evaluator: Evaluator = DummyParam,
+        cashprize: Optional[Dict[int, float]] = None,
+    ):
         """The Swiss Bracket
 
         The format is mention in the `esports variation <https://en.wikipedia.org/wiki/Swiss-system_tournament#Esports>`_ of the Swiss Round wikipedia page and was originaly introduce for Counter-Strike event in 2016.
@@ -127,7 +134,7 @@ class SwissBracket(Competition):
     def _standing(self) -> Dict[SPlayer, int]:
         standing = {}
         top8 = [(self.max_wins, i) for i in range(self.max_loses)]
-        bottom8 = [(i, self.max_loses) for i in range(self.max_wins-1, -1, -1)]
+        bottom8 = [(i, self.max_loses) for i in range(self.max_wins - 1, -1, -1)]
         final_scores = top8 + bottom8
         top = 0
         for score in final_scores:
@@ -138,9 +145,12 @@ class SwissBracket(Competition):
         return standing
 
     def generate_games(self):
-        games = [uc.find_valid_draw(draws=self.draws(group=self.rounds[score]),
-                                    games=self.games())
-                 for score in self.round_scores()]
+        games = [
+            uc.find_valid_draw(
+                draws=self.draws(group=self.rounds[score]), games=self.games()
+            )
+            for score in self.round_scores()
+        ]
         return uu.flatten(games)
 
     # --- round mechanism --- #
@@ -152,8 +162,11 @@ class SwissBracket(Competition):
 
     def round_scores(self) -> List[Tuple[int, int]]:
         # Round1 [(0, 0)]; Round2 [(1,0), (0,1)]; Round3 [(2,0), (1,1), (0,2)] ...
-        return [(self.current_round-i, i) for i in range(self.current_round+1)
-                if i < self.max_loses and self.current_round-i < self.max_wins]
+        return [
+            (self.current_round - i, i)
+            for i in range(self.current_round + 1)
+            if i < self.max_loses and self.current_round - i < self.max_wins
+        ]
 
     @typechecked
     def draws(self, group: List[SPlayer]) -> List[List[Duel]]:
@@ -172,40 +185,52 @@ class SwissBracket(Competition):
         paired_list = matching(list(range(len(group))))
 
         # who has which seeds - replace 'int' by 'Player'
-        paired_player = seeder(players=[group[i] for i in paired_list],
-                               initial_seeds=self.seeding,
-                               results=self.results())
+        paired_player = seeder(
+            players=[group[i] for i in paired_list],
+            initial_seeds=self.seeding,
+            results=self.results(),
+        )
 
         # what are all the options we want to check
         options = generator(paired_player)
 
         # in which order should we consider them
-        options = evaluator(options,
-                            initial_seeds=self.seeding,
-                            results=self.results())
+        options = evaluator(options, initial_seeds=self.seeding, results=self.results())
 
         return [uc.playersToDuel(option) for option in options]
 
     def results(self):
         # fit data to expected format for tiebreaker function
-        res = {player: {'opponent': [], 'score': [], }
-               for player in self.seeding}
+        res = {
+            player: {
+                "opponent": [],
+                "score": [],
+            }
+            for player in self.seeding
+        }
 
         for game in self.games():
             # update opponent list
-            res[game.player1()]['opponent'].append(game.player2())
-            res[game.player2()]['opponent'].append(game.player1())
+            res[game.player1()]["opponent"].append(game.player2())
+            res[game.player2()]["opponent"].append(game.player1())
 
             # update score list !!! Lacks generalisation
-            res[game.player1()]['score'].append(
-                'win' if game.winner() == game.player1() else 'lose')
-            res[game.player2()]['score'].append(
-                'win' if game.winner() == game.player2() else 'lose')
+            res[game.player1()]["score"].append(
+                "win" if game.winner() == game.player1() else "lose"
+            )
+            res[game.player2()]["score"].append(
+                "win" if game.winner() == game.player2() else "lose"
+            )
         return res
 
     # --- under the hood mechanism --- #
     def __possible_scores(self):
-        return [(i, j) for j in range(self.max_loses+1) for i in range(self.max_wins+1) if i+j <= self.max_round]
+        return [
+            (i, j)
+            for j in range(self.max_loses + 1)
+            for i in range(self.max_wins + 1)
+            if i + j <= self.max_round
+        ]
 
     def __init_settings(self):
         self.max_round = 5
@@ -216,17 +241,35 @@ class SwissBracket(Competition):
         scores = self.__possible_scores()
 
         self.rounds[(0, 0)] = [player for player in self.seeding]
-        self.rounds = {score: self.rounds[score] if score in self.rounds.keys()
-                       else [] for score in scores}
+        self.rounds = {
+            score: self.rounds[score] if score in self.rounds.keys() else []
+            for score in scores
+        }
 
-        self.matchings = {score: self.matchings[score] if score in self.matchings.keys()
-                          else self.def_matching for score in scores}
+        self.matchings = {
+            score: self.matchings[score]
+            if score in self.matchings.keys()
+            else self.def_matching
+            for score in scores
+        }
 
-        self.seeders = {score: self.seeders[score] if score in self.seeders.keys()
-                        else self.def_seeder for score in scores}
+        self.seeders = {
+            score: self.seeders[score]
+            if score in self.seeders.keys()
+            else self.def_seeder
+            for score in scores
+        }
 
-        self.generators = {score: self.generators[score] if score in self.generators.keys()
-                           else self.def_generator for score in scores}
+        self.generators = {
+            score: self.generators[score]
+            if score in self.generators.keys()
+            else self.def_generator
+            for score in scores
+        }
 
-        self.evaluators = {score: self.evaluators[score] if score in self.evaluators.keys()
-                           else self.def_evaluator for score in scores}
+        self.evaluators = {
+            score: self.evaluators[score]
+            if score in self.evaluators.keys()
+            else self.def_evaluator
+            for score in scores
+        }

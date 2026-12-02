@@ -6,15 +6,15 @@ from rstt import BasicPlayer, GaussianPlayer
 from rstt.ranking.inferer import PlayerLevel
 
 
-'''
+"""
 NOT Backward Compatible.
 
-'''
+"""
 
 
 @pytest.mark.parametrize("level", [-500, 0, 500, 1000, 1500, 2000])
 def test_basicplayer_level(level):
-    dummy = BasicPlayer(name='dummy', level=level)
+    dummy = BasicPlayer(name="dummy", level=level)
     assert PlayerLevel().rate(dummy) == dummy.level()
 
 

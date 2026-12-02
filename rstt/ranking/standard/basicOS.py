@@ -2,6 +2,7 @@ from rstt.stypes import SPlayer, SMatch, RatingSystem
 from rstt.ranking import Ranking
 from rstt.ranking.observer import ObsTemplate
 import rstt.utils.observer as rou
+
 # from rstt.ranking.observer.gameObserver import TEAMS, to_list_of_games, push_new_ratings
 from rstt.ranking.datamodel import GaussianModel
 
@@ -78,12 +79,13 @@ class BasicOS(Ranking):
             pl = BasicOS(name='Plackett-Luce', model= PlackettLuce(), players=competitors)
             pl.plot()
         """
-        super().__init__(name=name,
-                         datamodel=GaussianModel(
-                             factory=lambda x: model.rating(name=x.name())),
-                         backend=model,
-                         handler=OSGBG(),
-                         players=players)
+        super().__init__(
+            name=name,
+            datamodel=GaussianModel(factory=lambda x: model.rating(name=x.name())),
+            backend=model,
+            handler=OSGBG(),
+            players=players,
+        )
 
     def quality(self, game: SMatch) -> float:
         # TODO: provide a default implementation at the Ranking class level

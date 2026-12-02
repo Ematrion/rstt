@@ -12,14 +12,14 @@ def riffle_shuffle(half1: list[Any], half2: list[Any]) -> list[Any]:
 # --- Splitting --- #
 # ----------------- #
 def symetric_split(elems: list[Any]) -> tuple[list[Any], list[Any]]:
-    h = len(elems)//2
+    h = len(elems) // 2
     half1 = elems[:h]
     half2 = list(reversed(elems[-h:]))
     return half1, half2
 
 
 def middle_split(elems: list[Any]) -> tuple[list[Any], list[Any]]:
-    h = len(elems)//2
+    h = len(elems) // 2
     half1 = elems[:h]
     half2 = elems[-h:]
     return half1, half2
@@ -35,16 +35,16 @@ def neighboor_split(elems: list[Any]) -> tuple[list[Any], list[Any]]:
 # --- matching --- #
 # ---------------- #
 def symetric_match(elems: list[Any]) -> list[list[Any]]:
-    return [[elems[i], elems[-i]] for i in range(len(elems)//2)]
+    return [[elems[i], elems[-i]] for i in range(len(elems) // 2)]
 
 
 def parallel_match(elems: list[Any]) -> list[list[Any]]:
-    h = len(elems)//2
-    return [[elems[i], elems[h+i]] for i in range(h)]
+    h = len(elems) // 2
+    return [[elems[i], elems[h + i]] for i in range(h)]
 
 
 def neighboor_match(elems: list[Any]) -> list[list[Any]]:
-    return [[elems[2*i], elems[2*i+1]] for i in range(len(elems)//2)]
+    return [[elems[2 * i], elems[2 * i + 1]] for i in range(len(elems) // 2)]
 
 
 # --------------- #
@@ -60,10 +60,10 @@ def ruban(players: list[Any]) -> list[list[Any]]:
 def _ruban_even(players: list[Any]) -> list[list[Any]]:
     # QUEST: does it work with odd length of players input ?
     # QUEST: return List[List[List[Any]]] to match other matching func logic ?
-    '''
+    """
     implement 'clock-like' algorithm, source:
     https://en.wikipedia.org/wiki/File:Round-robin_tournament_10teams_en.png
-    '''
+    """
 
     # prevent side-effect due to .pop() usage
     players = [player for player in players]
@@ -72,16 +72,15 @@ def _ruban_even(players: list[Any]) -> list[list[Any]]:
     rounds = []
 
     # algorithm variable - num10 in the ref .png
-    fix = players.pop(len(players)-1)
+    fix = players.pop(len(players) - 1)
 
     # control variables
     r = 1  # current round
     # expected len(rounds) - total amount of rounds
-    nb = len(players)-1 if len(players) % 2 == 0 else len(players)
+    nb = len(players) - 1 if len(players) % 2 == 0 else len(players)
 
     # build rounds one-by-one
     while r <= nb:
-
         # round[r-1]
         new_round = []
         # num1, 2, 3, ...
@@ -98,7 +97,7 @@ def _ruban_even(players: list[Any]) -> list[list[Any]]:
             new_round.append(flex)
 
         # then with the ruban
-        half = len(players)//2
+        half = len(players) // 2
         half1 = players[:half]
         half2 = players[half:]
         half2.reverse()
@@ -137,17 +136,17 @@ def _ruban_odd(players: list[Any]) -> list[list[Any]]:
 
 
 def chord_diagrams_n6(players: list[Any]) -> list[list[Any]]:
-    '''
+    """
     source:
     https://en.wikipedia.org/wiki/Double_factorial
     https://en.wikipedia.org/wiki/Chord_diagram_(mathematics)
 
     NOTE: I do not know a algorithm to compute it for an abritrary n=2*k (in reseaonable complexity)
     But n=6 is a frequent needs in SwissBracket for 16 players variations so I hard coded the 15 solutions
-    '''
+    """
 
     if len(players) != 6:
-        msg = f'chord_diagrams_n6 function is implemented only for 6 participants, len(players) = {len(players)})'
+        msg = f"chord_diagrams_n6 function is implemented only for 6 participants, len(players) = {len(players)})"
         raise ValueError(msg)
 
     matchings = [
@@ -156,13 +155,11 @@ def chord_diagrams_n6(players: list[Any]) -> list[list[Any]]:
         [players[0], players[4], players[1], players[5], players[2], players[3]],
         [players[0], players[2], players[1], players[4], players[3], players[5]],
         [players[0], players[3], players[1], players[4], players[2], players[5]],
-
         [players[0], players[1], players[2], players[5], players[3], players[4]],
         [players[0], players[2], players[1], players[2], players[4], players[5]],
         [players[0], players[4], players[1], players[2], players[3], players[5]],
         [players[0], players[3], players[1], players[5], players[2], players[4]],
         [players[0], players[5], players[1], players[2], players[3], players[4]],
-
         [players[0], players[3], players[1], players[2], players[4], players[5]],
         [players[0], players[2], players[1], players[5], players[3], players[4]],
         [players[0], players[1], players[2], players[4], players[3], players[5]],
@@ -173,13 +170,13 @@ def chord_diagrams_n6(players: list[Any]) -> list[list[Any]]:
 
 
 def swiss_bracket_n6(players: list[Any]) -> list[list[Any]]:
-    '''
+    """
     Source : https://github.com/ValveSoftware/counter-strike_rules_and_regs/blob/main/major-supplemental-rulebook.md
     Look for the 'Priority' table in section 'Swiss Bracket'
-    '''
+    """
 
     if len(players) != 6:
-        msg = f'swiss_bracket_n6 function is implemented only for 6 participants, len(players) = {len(players)})'
+        msg = f"swiss_bracket_n6 function is implemented only for 6 participants, len(players) = {len(players)})"
         raise ValueError(msg)
 
     matchings = [
@@ -188,13 +185,11 @@ def swiss_bracket_n6(players: list[Any]) -> list[list[Any]]:
         [players[0], players[4], players[1], players[5], players[2], players[3]],
         [players[0], players[4], players[1], players[3], players[2], players[5]],
         [players[0], players[3], players[1], players[5], players[2], players[4]],
-
         [players[0], players[3], players[1], players[4], players[2], players[5]],
         [players[0], players[5], players[1], players[2], players[3], players[4]],
         [players[0], players[4], players[1], players[2], players[3], players[5]],
         [players[0], players[2], players[1], players[5], players[3], players[4]],
         [players[0], players[2], players[1], players[4], players[3], players[5]],
-
         [players[0], players[3], players[1], players[2], players[4], players[5]],
         [players[0], players[2], players[1], players[3], players[4], players[5]],
         [players[0], players[1], players[2], players[5], players[3], players[4]],

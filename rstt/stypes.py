@@ -12,7 +12,6 @@ For example: :class:`rstt.stypes.SPlayer` should only be used for typehint in fu
     Which means that Protocol are defined by the existence of attributes/methods, and not their type signatures.
 """
 
-
 from dataclasses import dataclass
 from typing import Union, Any, Iterable, Protocol, runtime_checkable
 
@@ -46,8 +45,8 @@ A list of float value, each representing the result of a corresponding participa
 class SMatch(Protocol):
     """Match interface
 
-    Runtime_checkable Protocol representing a confrontation between :class:`rstt.stypes.SPlayer`. 
-    Examples of SMatch can be found in the :class:`rstt.game.match` module. 
+    Runtime_checkable Protocol representing a confrontation between :class:`rstt.stypes.SPlayer`.
+    Examples of SMatch can be found in the :class:`rstt.game.match` module.
 
     """
 
@@ -122,7 +121,7 @@ class Event(Protocol):
         Returns
         -------
         list[SPlayer]
-            A list of SPlayer taking part in the compeittion, i.e. playing games. 
+            A list of SPlayer taking part in the compeittion, i.e. playing games.
         """
 
 
@@ -136,6 +135,7 @@ class Achievement:
     .. note::
         Since achievements are automaticaly stored by Player, there is no field indicating the 'who'
     """
+
     event_name: str
     """The name of the event"""
     place: int
@@ -218,7 +218,7 @@ class RatingSystem(Protocol):
     """RatingSystem interface
 
     Runtime_checkable Protocol acting as a sort of Dict[SPlayer, Rating] where Rating can be of Any type. RatingSystem are componnent of :class:`rstt.ranking.ranking.Ranking`
-    and provde an 'ordinal()' method used by the ranking to sort automatically players (assign a rank). 
+    and provde an 'ordinal()' method used by the ranking to sort automatically players (assign a rank).
 
     An example is the :class:`rstt.ranking.datamodel.KeyModel` that acts as a defaultdictionary, ensuring that any SPlayer has at least a default rating such that it can be ranked in a Ranking.
 
@@ -291,7 +291,7 @@ class RatingSystem(Protocol):
 class Observer(Protocol):
     """Obersever Interface
 
-    Runtime_checkable Protocol implementing a workfow triggered by :func:`rstt.ranking.ranking.Ranking.update`. 
+    Runtime_checkable Protocol implementing a workfow triggered by :func:`rstt.ranking.ranking.Ranking.update`.
     The observer component of a ranking is responsible to update ratings of SPlayer based on 'observation' passed to the update() function.
     Examples are :class:`rstt.ranking.observer.GameByGame` and :class:`rstt.ranking.observer.BatchGame`.
 
@@ -306,7 +306,7 @@ class Observer(Protocol):
 
     """
 
-    '''
+    """
         # TODO:
             - work on observer as a pipeline of transformation and operation
             - common components are:
@@ -315,9 +315,11 @@ class Observer(Protocol):
                 * call the Inference
                 * POST updates in the datamodel
                 * ...
-    '''
+    """
 
-    def handle_observations(self, infer: Inference, datamodel: RatingSystem, *args, **kwargs) -> None:
+    def handle_observations(
+        self, infer: Inference, datamodel: RatingSystem, *args, **kwargs
+    ) -> None:
         """method that triggers a rating update routine
 
         The method uses a RatingSystem to get prior rating of Player and store updated ratings.
@@ -354,7 +356,9 @@ class Shuffler(Protocol):
 
 @runtime_checkable
 class Seeder(Protocol):
-    def seed(self, players: list[SPlayer], initial_seeds: Iterable, results: Any, **kwargs) -> list[SPlayer]:
+    def seed(
+        self, players: list[SPlayer], initial_seeds: Iterable, results: Any, **kwargs
+    ) -> list[SPlayer]:
         """Reorder players in a 'meaningfull' fashion
 
         Parameters
@@ -375,7 +379,9 @@ class Seeder(Protocol):
 
 @runtime_checkable
 class Generator(Protocol):
-    def generate(self, status: Union[list[int], list[SPlayer]]) -> Union[list[list[int]], list[list[SPlayer]]]:
+    def generate(
+        self, status: Union[list[int], list[SPlayer]]
+    ) -> Union[list[list[int]], list[list[SPlayer]]]:
         """Generate different ordering version of a given List
 
 
@@ -399,7 +405,13 @@ class Generator(Protocol):
 
 @runtime_checkable
 class Evaluator(Protocol):
-    def eval(self, options: list[list[SPlayer]], initial_seeds: Iterable, results: Any, **kwargs) -> list[list[SPlayer]]:
+    def eval(
+        self,
+        options: list[list[SPlayer]],
+        initial_seeds: Iterable,
+        results: Any,
+        **kwargs,
+    ) -> list[list[SPlayer]]:
         """reorder options based on criteria
 
         The options can be evaluated based on an history of Game(s), or Player(s) appreciation.

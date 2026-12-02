@@ -1,5 +1,4 @@
-"""Game based Observers
-"""
+"""Game based Observers"""
 
 from .obs import ObsTemplate
 import rstt.utils.observer as uo

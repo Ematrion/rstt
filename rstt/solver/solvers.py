@@ -1,8 +1,7 @@
-""" Solver Module
+"""Solver Module
 
 Solver provide a solve(match: SMatch) method to assign a Score to the match. Typicaly a WIN/LOSE/DRAW in case of 'versus' matches
 """
-
 
 from typing import List, Optional, Callable
 from typeguard import typechecked
@@ -16,7 +15,7 @@ import rstt.config as cfg
 import random
 
 
-'''
+"""
 
     TODO:
     - Extend match to Many-Versus-Many match
@@ -26,7 +25,7 @@ import random
     - Work on Score type
     - Add predict() to solvers (and to the stypes.Solver Protocol ?)
 
-'''
+"""
 
 
 WIN = [1.0, 0.0]
@@ -94,10 +93,12 @@ class ScoreProb:
 
     @typechecked
     def solve(self, duel: Duel, *args, **kwars) -> None:
-        score = random.choices(population=self.scores,
-                               # !!! THE F* is going on here, func should return a Score
-                               weights=self.probabilities(duel),
-                               k=1)[0]
+        score = random.choices(
+            population=self.scores,
+            # !!! THE F* is going on here, func should return a Score
+            weights=self.probabilities(duel),
+            k=1,
+        )[0]
         duel._Match__set_result(score)
 
 
@@ -130,7 +131,7 @@ class CoinFlip(WeightedScore):
     def __init__(self):
         """Random Solver
 
-        Behave like a coin flip, a win or a lose is randomly generated with no regards to any Match details.     
+        Behave like a coin flip, a win or a lose is randomly generated with no regards to any Match details.
         """
         super().__init__(scores=[WIN, LOSE], weights=[0.5, 0.5])
 
@@ -150,7 +151,7 @@ class BradleyTerry(ScoreProb):
         level1 = duel.teams()[0][0].level()
         level2 = duel.teams()[1][0].level()
         prob = uf.bradleyterry(level1, level2)
-        return [prob, 1-prob]
+        return [prob, 1 - prob]
 
 
 class LogSolver(ScoreProb):
@@ -181,6 +182,5 @@ class LogSolver(ScoreProb):
     def __probabilities(self, duel: Duel) -> List[float]:
         level1 = duel.teams()[0][0].level()
         level2 = duel.teams()[1][0].level()
-        prob = uf.logistic_elo(
-            base=self.base, diff=level1-level2, constant=self.lc)
-        return [prob, 1-prob]
+        prob = uf.logistic_elo(base=self.base, diff=level1 - level2, constant=self.lc)
+        return [prob, 1 - prob]

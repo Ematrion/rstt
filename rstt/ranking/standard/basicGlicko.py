@@ -14,17 +14,22 @@ import math
 
 def get_ratings_for_glicko(prior: RatingSystem, data: dict[str, Any]) -> None:
     data[uo.RATING] = prior.get(data[uo.TEAMS][0][0])
-    data[uo.RATINGS_OPPONENTS] = [prior.get(opponent)
-                                  for opponent in data[uo.TEAMS][1]]
+    data[uo.RATINGS_OPPONENTS] = [prior.get(opponent) for opponent in data[uo.TEAMS][1]]
 
 
 class BasicGlicko(Ranking):
-    def __init__(self, name: str,
-                 mu: float = 1500.0, sigma: float = 350.0,
-                 minRD: float = 30.0, maxRD: float = 350.0,
-                 c: float = 63.2, q: float = math.log(10, math.e)/400,
-                 lc: int = 400,
-                 players: list[SPlayer] | None = None):
+    def __init__(
+        self,
+        name: str,
+        mu: float = 1500.0,
+        sigma: float = 350.0,
+        minRD: float = 30.0,
+        maxRD: float = 350.0,
+        c: float = 63.2,
+        q: float = math.log(10, math.e) / 400,
+        lc: int = 400,
+        players: list[SPlayer] | None = None,
+    ):
         """Simple Glicko system
 
         Implement A glicko rating system as originaly `proposed <https://www.glicko.net/glicko/glicko.pdf>`_.
@@ -56,15 +61,17 @@ class BasicGlicko(Ranking):
         players : Optional[List[SPlayer]], optional
             Players to register in the ranking, by default None
         """
-        super().__init__(name=name,
-                         datamodel=GaussianModel(
-                             default=GlickoRating(mu, sigma)),
-                         backend=Glicko(minRD, maxRD, c, q, lc),
-                         handler=BatchGame(),
-                         players=players)
+        super().__init__(
+            name=name,
+            datamodel=GaussianModel(default=GlickoRating(mu, sigma)),
+            backend=Glicko(minRD, maxRD, c, q, lc),
+            handler=BatchGame(),
+            players=players,
+        )
         self.handler.query = get_ratings_for_glicko
-        self.handler.output_formater = lambda d, x: uo.new_ratings_groups_to_ratings_dict(d, [
-            [x]])
+        self.handler.output_formater = lambda d, x: (
+            uo.new_ratings_groups_to_ratings_dict(d, [[x]])
+        )
 
     @get_disamb
     def __step1(self):
@@ -76,11 +83,21 @@ class BasicGlicko(Ranking):
     def forward(self, *args, **kwargs):
         self.__step1()
         self.handler.handle_observations(
-            infer=self.backend, datamodel=self.datamodel, *args, **kwargs)
+            infer=self.backend, datamodel=self.datamodel, *args, **kwargs
+        )
 
 
 class BasicGlicko2(Ranking):
-    def __init__(self, name: str, mu: float = 1500, sigma: float = 350, volatility: float = 0.06, tau: float = 0.3, epsilon: float = 0.000000005, players: list[SPlayer] | None = None):
+    def __init__(
+        self,
+        name: str,
+        mu: float = 1500,
+        sigma: float = 350,
+        volatility: float = 0.06,
+        tau: float = 0.3,
+        epsilon: float = 0.000000005,
+        players: list[SPlayer] | None = None,
+    ):
         """Glicko-2 system
 
         Implement the `glicko-2 <https://www.glicko.net/glicko/glicko2.pdf>`_ rating system as descried by Prof. Mark E. Glickman.
@@ -116,13 +133,19 @@ class BasicGlicko2(Ranking):
             Players to register in the ranking, by default None
 
         """
-        super().__init__(name, datamodel=GaussianModel(default=Glicko2Rating(mu=mu, sigma=sigma, volatility=volatility)),
-                         backend=Glicko2(tau=tau, mu=mu, epsilon=epsilon),
-                         handler=BatchGame(),
-                         players=players)
+        super().__init__(
+            name,
+            datamodel=GaussianModel(
+                default=Glicko2Rating(mu=mu, sigma=sigma, volatility=volatility)
+            ),
+            backend=Glicko2(tau=tau, mu=mu, epsilon=epsilon),
+            handler=BatchGame(),
+            players=players,
+        )
         self.handler.query = get_ratings_for_glicko
-        self.handler.output_formater = lambda d, x: uo.new_ratings_groups_to_ratings_dict(d, [
-            [x]])
+        self.handler.output_formater = lambda d, x: (
+            uo.new_ratings_groups_to_ratings_dict(d, [[x]])
+        )
 
     def _estimate_tau(self, tau: float = None, *args, **kwargs) -> float:
         """Estimate System Tau value
@@ -162,10 +185,10 @@ class BasicGlicko2(Ranking):
             rating period
         """
 
-        '''
+        """
         NOTE: author note p.8, after step8, before example calculation
             increase RD for player who does not compete during the rating period
-        '''
+        """
 
         # find unactive players
         players = set(self.datamodel.keys())
@@ -179,12 +202,10 @@ class BasicGlicko2(Ranking):
             scaled_rating = self.backend._step2(rating)
 
             # update phi
-            phi = self.backend._step6(scaled_rating.sigma,
-                                      scaled_rating.volatility)
+            phi = self.backend._step6(scaled_rating.sigma, scaled_rating.volatility)
 
             # scale back
-            _, post_rd = self._step8(mu_prime=scaled_rating.mu,
-                                     phi_prime=phi)
+            _, post_rd = self._step8(mu_prime=scaled_rating.mu, phi_prime=phi)
             rating.sigma = post_rd
 
             # push
@@ -205,6 +226,6 @@ class BasicGlicko2(Ranking):
         self.backend._step1(self._estimate_tau(*args, **kwargs))
 
         # process games
-        self.handler.handle_observations(infer=self.backend,
-                                         datamodel=self.datamodel,
-                                         *args, **kwargs)
+        self.handler.handle_observations(
+            infer=self.backend, datamodel=self.datamodel, *args, **kwargs
+        )

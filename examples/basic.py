@@ -2,11 +2,11 @@ from rstt import Player, Match, Duel, BradleyTerry
 
 
 # create two player
-p1 = Player(name='Achille', level=2000)
-p2 = Player(name='Hector', level=1500)
+p1 = Player(name="Achille", level=2000)
+p2 = Player(name="Hector", level=1500)
 
 # create a match
-match = Match(teams=[[p1],[p2]])
+match = Match(teams=[[p1], [p2]])
 duel = Duel(player1=p1, player2=p2)
 
 # test some getter
@@ -30,4 +30,3 @@ for i in range(10):
     duel = Duel(player1=p3, player2=p4)
     BradleyTerry().solve(duel)
     print(duel)
-    

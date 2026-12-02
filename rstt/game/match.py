@@ -5,9 +5,11 @@ from rstt.stypes import SPlayer, Score
 import rstt.config as cfg
 
 
-class Match():
+class Match:
     @typechecked
-    def __init__(self, teams: list[list[SPlayer]], tracking: Optional[bool] = None) -> None:
+    def __init__(
+        self, teams: list[list[SPlayer]], tracking: Optional[bool] = None
+    ) -> None:
         """Match base Class
 
         General purpose match class. It can be used to create arbitrary game mode such as Many-versus-Many or Free-For-All games.
@@ -39,7 +41,7 @@ class Match():
         Returns
         -------
         List[List[SPlayer]]
-            All the players participating in the match grouped by teams. 
+            All the players participating in the match grouped by teams.
         """
         return self.__teams
 
@@ -106,9 +108,9 @@ class Match():
         return self.__scores
 
     def score(self, player: SPlayer) -> float:
-        """Getter method for the score of a given player. 
+        """Getter method for the score of a given player.
 
-        Unlike the :func:`rstt.game.match.Match.scores`, this function return a single float value representing the success the parameter player had. 
+        Unlike the :func:`rstt.game.match.Match.scores`, this function return a single float value representing the success the parameter player had.
 
         Parameters
         ----------
@@ -142,7 +144,7 @@ class Match():
         Returns
         -------
         List[int]
-            The rank of each team. 
+            The rank of each team.
 
         Raises
         ------
@@ -153,7 +155,10 @@ class Match():
             msg = "Undefined ranks. The match has not yet been assigned a score."
             raise RuntimeError(msg)
             # !!! What is the covention when multiple teams have the same score, are tied ?
-        return [len([other for other in self.__scores if other > value]) + 1 for value in self.__scores]
+        return [
+            len([other for other in self.__scores if other > value]) + 1
+            for value in self.__scores
+        ]
 
     # --- user interface --- #
     def live(self) -> bool:
@@ -172,13 +177,13 @@ class Match():
     def __set_result(self, result: Score):
         # bunch of errors to raise
         if self.__scores is not None:
-            msg = f'Attempt to assign a score to a game that has already one {self}'
+            msg = f"Attempt to assign a score to a game that has already one {self}"
             raise RuntimeError(msg)
         if not isinstance(result, list):
             msg = f"result must be instance of List[float], received {type(result)}"
             raise TypeError(msg)
         if not isinstance(result[0], float):
-            msg = f'result must be instance of List[float], received List[{type(result[0])}]'
+            msg = f"result must be instance of List[float], received List[{type(result[0])}]"
             raise TypeError(msg)
         if len(result) != len(self._Match__teams):
             msg = f"""result lenght does not match number of teams,
@@ -211,7 +216,9 @@ class Match():
 
 
 class Duel(Match):
-    def __init__(self, player1: SPlayer, player2: SPlayer, tracking: Optional[bool] = None) -> None:
+    def __init__(
+        self, player1: SPlayer, player2: SPlayer, tracking: Optional[bool] = None
+    ) -> None:
         """Duel class
 
         Duel is a special type of :class:`rstt.game.match.Match` with only two teams each consisiting of one player.
@@ -322,7 +329,7 @@ class Duel(Match):
     def isdraw(self) -> bool:
         """Getter method indicating a draw
 
-        A draw is a match where both player have the same scores, ranks.   
+        A draw is a match where both player have the same scores, ranks.
 
         Returns
         -------

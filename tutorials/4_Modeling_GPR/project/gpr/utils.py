@@ -11,18 +11,21 @@ import parse
 EVENT_NAMING = "{region} {split} {year} {stage}"
 STAGED_EVENT_NAMING = "{region} {split} {year} "
 
-REGIONAL, INTERNATIONAL = 'Regional', 'International'
+REGIONAL, INTERNATIONAL = "Regional", "International"
 AUDIENCE = [REGIONAL, INTERNATIONAL]
 
-AUDIENCE_MAPPING = {event: audience for audience,
-                    events in zip(AUDIENCE, [Region, Finals])
-                    for event in events}
+AUDIENCE_MAPPING = {
+    event: audience
+    for audience, events in zip(AUDIENCE, [Region, Finals])
+    for event in events
+}
 
-IMPORTANCE = {REGIONAL: {stage: importance for stage,
-                         importance in zip(Stage, [8, 16, 20])},
-              INTERNATIONAL: {stage: importance for stage,
-                              importance in zip(Stage, [12, 20, 36])},
-              }
+IMPORTANCE = {
+    REGIONAL: {stage: importance for stage, importance in zip(Stage, [8, 16, 20])},
+    INTERNATIONAL: {
+        stage: importance for stage, importance in zip(Stage, [12, 20, 36])
+    },
+}
 
 
 # Ranking Specificity
@@ -39,7 +42,9 @@ class EventInfos:
     stage: Stage | str
 
     def __str__(self):
-        return EVENT_NAMING.format(region=self.region, split=self.split, year=self.year, stage=self.stage)
+        return EVENT_NAMING.format(
+            region=self.region, split=self.split, year=self.year, stage=self.stage
+        )
 
 
 class GameHistory:
@@ -48,7 +53,7 @@ class GameHistory:
         self.ranges = mode_range
 
     def window(self, mode: Modes) -> list[Event]:
-        return self.events[-self.ranges[mode]:]
+        return self.events[-self.ranges[mode] :]
 
     def add(self, event: Event):
         self.events.append(event)
@@ -73,8 +78,7 @@ class LeagueSystem:
     def teams(self, region: str | None = None) -> list[SPlayer]:
         all_teams = list(self._teams.keys())
         if region:
-            all_teams = [
-                team for team in all_teams if self.region_of(team) == region]
+            all_teams = [team for team in all_teams if self.region_of(team) == region]
         return all_teams
 
     def leagues(self) -> list[SPlayer]:
@@ -84,7 +88,7 @@ class LeagueSystem:
         if set(self._leagues.keys()) == set(self._teams.values()):
             return list(self._leagues.keys())
         else:
-            raise RuntimeError('Regions of leagues and teams do not match')
+            raise RuntimeError("Regions of leagues and teams do not match")
 
     def region_of(self, team: SPlayer) -> Region:
         return self._teams[team]
@@ -97,11 +101,13 @@ def get_event_infos(event: Event) -> EventInfos:
     try:
         return EventInfos(**parse.parse(EVENT_NAMING, event.name()).named)
     except AttributeError:
-        return EventInfos(**parse.parse(STAGED_EVENT_NAMING, event.name()).named, stage='Staged')
+        return EventInfos(
+            **parse.parse(STAGED_EVENT_NAMING, event.name()).named, stage="Staged"
+        )
 
 
 def set_event_importance(backend: Inference, infos: EventInfos):
-    '''assuming an 'rstt.ranking.Elo' backend '''
+    """assuming an 'rstt.ranking.Elo' backend"""
     # get audience
     audience = AUDIENCE_MAPPING[infos.region]
     # get stage
@@ -113,7 +119,7 @@ def set_event_importance(backend: Inference, infos: EventInfos):
 
 
 def reset_ratings(datamodel: RatingSystem):
-    '''assuming a RegionalRating datamodel'''
+    """assuming a RegionalRating datamodel"""
     keys = list(datamodel.keys())
     for key in keys:
         # remove ratings

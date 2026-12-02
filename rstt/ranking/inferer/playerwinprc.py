@@ -39,7 +39,7 @@ class PlayerWinPRC:
     def _win_rate(self, player: SPlayer):
         games = player.games()
         if games:
-            games = games[-self.scope:]
+            games = games[-self.scope :]
             nb_wins = sum([1 for game in games if player is game.winner()])
             # QUEST: How to support arbitrary game outcomes
             # ??? sum([game.score(player) for game in games])

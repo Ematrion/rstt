@@ -4,11 +4,15 @@ from rstt.stypes import SPlayer, Solver
 
 
 class StagedEvent(Competition):
-    def __init__(self, name: str, seeding: Ranking,
-                 stages: list[type[Competition]],
-                 stage_names: list[str],
-                 solver: Solver = BetterWin(),
-                 cashprize: dict[int, float] | None = None):
+    def __init__(
+        self,
+        name: str,
+        seeding: Ranking,
+        stages: list[type[Competition]],
+        stage_names: list[str],
+        solver: Solver = BetterWin(),
+        cashprize: dict[int, float] | None = None,
+    ):
         super().__init__(name, seeding, solver, cashprize)
 
         # params
@@ -16,8 +20,8 @@ class StagedEvent(Competition):
         self.stage_names = stage_names
 
         # logic
-        self.stages: list[Competition] | None  = None
-        self.current: int | None  = None
+        self.stages: list[Competition] | None = None
+        self.current: int | None = None
         self.round_games: list[Duel] | None = None
         self.live_ranking = seeding
 
@@ -27,7 +31,9 @@ class StagedEvent(Competition):
         return self.round_games
 
     def _end_of_stage(self) -> bool:
-        return len(self.stages) == len(self.tournaments) and all([stage.over() for stage in self.stages])
+        return len(self.stages) == len(self.tournaments) and all(
+            [stage.over() for stage in self.stages]
+        )
 
     def _standing(self) -> dict[SPlayer, int]:
         return self.stages[-1].standing()
@@ -52,9 +58,9 @@ class StagedEvent(Competition):
     def _new_stage(self):
         tournament = self.tournaments[self.current]
         stage_name = f"{self.name()}{self.stage_names[self.current]}"
-        stage = tournament(name=stage_name,
-                           seeding=self.live_ranking,
-                           solver=self.solver)
+        stage = tournament(
+            name=stage_name, seeding=self.live_ranking, solver=self.solver
+        )
         stage.registration(self.qualification())
         stage.start()
         self.stages.append(stage)
@@ -69,19 +75,27 @@ class StagedEvent(Competition):
 
 
 class StagedEventV2(StagedEvent):
-    def __init__(self, name: str, seeding: Ranking, stages: list[Competition], stage_names: list[str], solver: Solver = BetterWin(), cashprize: dict[int, float] | None = None):
+    def __init__(
+        self,
+        name: str,
+        seeding: Ranking,
+        stages: list[Competition],
+        stage_names: list[str],
+        solver: Solver = BetterWin(),
+        cashprize: dict[int, float] | None = None,
+    ):
         super().__init__(name, seeding, stages, stage_names, solver, cashprize)
 
         # qualif/ elimination
         self.invited: list[list[SPlayer]] = None
         self.qualified: list[list[int]] = None
-        self.live_ranking = SuccessRanking(f"{self.name()} - Ranking",
-                                           window_range=len(self.tournaments),
-                                           tops=1)
+        self.live_ranking = SuccessRanking(
+            f"{self.name()} - Ranking", window_range=len(self.tournaments), tops=1
+        )
 
     # override
     def _standing(self) -> dict[SPlayer, int]:
-        return {team: self.live_ranking[team]+1 for team in self.participants()}
+        return {team: self.live_ranking[team] + 1 for team in self.participants()}
 
     def _update(self) -> None:
         stage = self.stages[self.current]
@@ -111,12 +125,15 @@ class StagedEventV2(StagedEvent):
 
     def qualification(self) -> list[SPlayer]:
         if self.qualified[self.current]:
-            return self.invited[self.current] + self.live_ranking[self.qualified[self.current]]
+            return (
+                self.invited[self.current]
+                + self.live_ranking[self.qualified[self.current]]
+            )
         else:
             return self.invited[self.current]
 
     def update_live_ranking(self, stage: Competition) -> None:
-        nb = len(self.participants()) 
-        total = nb**(self.current+1)
-        points = {i: total-i for i in range(1, nb+1)}
+        nb = len(self.participants())
+        total = nb ** (self.current + 1)
+        points = {i: total - i for i in range(1, nb + 1)}
         self.live_ranking.update(event=stage, relevance=points)

@@ -1,5 +1,4 @@
-"""Player based Observers
-"""
+"""Player based Observers"""
 
 from .obs import ObsTemplate
 import rstt.utils.observer as uo
@@ -45,8 +44,7 @@ class PlayerChecker(ObsTemplate):
         """
         super().__init__()
         self.convertor = uo.to_list_of_players
-        self.extractor = lambda players: [
-            {uo.PLAYER: player}for player in players]
+        self.extractor = lambda players: [{uo.PLAYER: player} for player in players]
         self.query = uo.no_query
         self.output_formater = uo.new_player_rating
         self.push = uo.push_new_ratings

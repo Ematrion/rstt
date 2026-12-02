@@ -5,17 +5,17 @@ It offers a simple approach to tune behaviour of simulations once instead of pas
 
 .. warning::
     The module is a work in progress with limited test. Bugs are expected.
-    
-    
+
+
 Example
 -------
 .. code-block:: python
     :linenos:
-    
+
     from rstt import Player
     import rstt.config as cfg
-    
-    
+
+
     cfg.PLAYER_DIST_ARGS['mu'] = 2000
     cfg.PLAYER_DIST_ARGS['sigma'] = 50
 
@@ -40,8 +40,7 @@ PLAYER_GAUSSIAN_SIGMA = 500
 PLAYER_DIST = random.gauss
 """Default level generator used by :func:`rstt.player.basicplayer.BasicPlayer.create` when param 'level_dist' is None"""
 
-PLAYER_DIST_ARGS = {'mu': PLAYER_GAUSSIAN_MU,
-                    'sigma': PLAYER_GAUSSIAN_SIGMA}
+PLAYER_DIST_ARGS = {"mu": PLAYER_GAUSSIAN_MU, "sigma": PLAYER_GAUSSIAN_SIGMA}
 """Default args for level generator used by :func:`rstt.player.basicplayer.BasicPlayer.create` when param 'level_params' is None"""
 
 
@@ -69,12 +68,16 @@ GAUSSIAN_PLAYER_MEAN_DIST = random.gauss
 GAUSSIAN_PLAYER_SIGMA_DIST = random.gauss
 """Default level standard deviation generator used by :class:`rstt.player.gaussian.GaussianPlayer` when param 'sigma' is None"""
 
-GAUSSIAN_PLAYER_MEAN_ARGS = {'mu': GAUSSIAN_PLAYER_MEAN_MEAN,
-                             'sigma': GAUSSIAN_PLAYER_MEAN_SIGMA}
+GAUSSIAN_PLAYER_MEAN_ARGS = {
+    "mu": GAUSSIAN_PLAYER_MEAN_MEAN,
+    "sigma": GAUSSIAN_PLAYER_MEAN_SIGMA,
+}
 """Default args for mean level generator used by :class:`rstt.player.gaussian.GaussianPlayer` when param 'mu' is None"""
 
-GAUSSIAN_PLAYER_SIGMA_ARGS = {'mu': GAUSSIAN_PLAYER_SIGMA_MEAN,
-                              'sigma': GAUSSIAN_PLAYER_SIGMA_SIGMA}
+GAUSSIAN_PLAYER_SIGMA_ARGS = {
+    "mu": GAUSSIAN_PLAYER_SIGMA_MEAN,
+    "sigma": GAUSSIAN_PLAYER_SIGMA_SIGMA,
+}
 """Default args for level deviation generator used by :class:`rstt.player.gaussian.GaussianPlayer` when param 'sigma' is None"""
 
 
@@ -83,14 +86,14 @@ EXPONENTIAL_START_MEAN = 1500
 EXPONENTIAL_START_SIGMA = 500
 EXPONENTIAL_DIFF_MEAN = 0
 EXPONENTIAL_DIFF_SIGMA = 500
-EXPONENTIAL_TAU_MEAN = 5*TIME_SCALE
-EXPONENTIAL_TAU_SIGMA = 2.5*TIME_SCALE
-EXPONENTIAL_START_ARGS = {'mu': EXPONENTIAL_START_MEAN,
-                          'sigma': EXPONENTIAL_START_SIGMA}
-EXPONENTIAL_DIFF_ARGS = {'mu': EXPONENTIAL_DIFF_MEAN,
-                         'sigma': EXPONENTIAL_DIFF_SIGMA}
-EXPONENTIAL_TAU_ARGS = {'mu': EXPONENTIAL_TAU_MEAN,
-                        'sigma': EXPONENTIAL_TAU_SIGMA}
+EXPONENTIAL_TAU_MEAN = 5 * TIME_SCALE
+EXPONENTIAL_TAU_SIGMA = 2.5 * TIME_SCALE
+EXPONENTIAL_START_ARGS = {
+    "mu": EXPONENTIAL_START_MEAN,
+    "sigma": EXPONENTIAL_START_SIGMA,
+}
+EXPONENTIAL_DIFF_ARGS = {"mu": EXPONENTIAL_DIFF_MEAN, "sigma": EXPONENTIAL_DIFF_SIGMA}
+EXPONENTIAL_TAU_ARGS = {"mu": EXPONENTIAL_TAU_MEAN, "sigma": EXPONENTIAL_TAU_SIGMA}
 EXPONENTIAL_START_DIST = random.gauss
 EXPONENTIAL_DIFF_DIST = random.gauss
 EXPONENTIAL_TAU_DIST = random.gauss
@@ -105,14 +108,10 @@ LOGISTIC_CENTER_MEAN = TIME_SCALE / 2
 LOGISTIC_CENTER_SIGMA = TIME_SCALE / 4
 LOGISTIC_R_MEAN = 0.2
 LOGISTIC_R_SIGMA = 0.1
-LOGISTIC_START_ARGS = {'mu': LOGISTIC_START_MEAN,
-                       'sigma': LOGISTIC_START_SIGMA}
-LOGISTIC_DIFF_ARGS = {'mu': LOGISTIC_DIFF_MEAN,
-                      'sigma': LOGISTIC_DIFF_SIGMA}
-LOGISTIC_CENTER_ARGS = {'mu': LOGISTIC_CENTER_MEAN,
-                        'sigma': LOGISTIC_CENTER_SIGMA}
-LOGISTIC_R_ARGS = {'mu': LOGISTIC_R_MEAN,
-                   'sigma': LOGISTIC_R_SIGMA}
+LOGISTIC_START_ARGS = {"mu": LOGISTIC_START_MEAN, "sigma": LOGISTIC_START_SIGMA}
+LOGISTIC_DIFF_ARGS = {"mu": LOGISTIC_DIFF_MEAN, "sigma": LOGISTIC_DIFF_SIGMA}
+LOGISTIC_CENTER_ARGS = {"mu": LOGISTIC_CENTER_MEAN, "sigma": LOGISTIC_CENTER_SIGMA}
+LOGISTIC_R_ARGS = {"mu": LOGISTIC_R_MEAN, "sigma": LOGISTIC_R_SIGMA}
 LOGISTIC_START_DIST = random.gauss
 LOGISTIC_DIFF_DIST = random.gauss
 LOGISTIC_CENTER_DIST = random.gauss
@@ -127,12 +126,9 @@ CYCLE_SIGMA_MEAN = 200
 CYCLE_SIGMA_SIGMA = 400
 CYCLE_TAU_MEAN = TIME_SCALE / CYCLE_APPROX_NB_CYCLE
 CYCLE_TAU_SIGMA = TIME_SCALE / (CYCLE_APPROX_NB_CYCLE * 2)
-CYCLE_LEVEL_ARGS = {'mu': CYCLE_LEVEL_MEAN,
-                    'sigma': CYCLE_LEVEL_SIGMA}
-CYCLE_SIGMA_ARGS = {'mu': CYCLE_SIGMA_MEAN,
-                    'sigma': CYCLE_SIGMA_SIGMA}
-CYCLE_TAU_ARGS = {'mu': CYCLE_TAU_MEAN,
-                  'sigma': CYCLE_TAU_SIGMA}
+CYCLE_LEVEL_ARGS = {"mu": CYCLE_LEVEL_MEAN, "sigma": CYCLE_LEVEL_SIGMA}
+CYCLE_SIGMA_ARGS = {"mu": CYCLE_SIGMA_MEAN, "sigma": CYCLE_SIGMA_SIGMA}
+CYCLE_TAU_ARGS = {"mu": CYCLE_TAU_MEAN, "sigma": CYCLE_TAU_SIGMA}
 CYCLE_LEVEL_DIST = random.gauss
 CYCLE_SIGMA_DIST = random.gauss
 CYCLE_TAU_DIST = random.gauss
@@ -144,12 +140,9 @@ JUMP_SIGMA_MEAN = 100
 JUMP_SIGMA_SIGMA = 50
 JUMP_TAU_MEAN = TIME_SCALE / 10
 JUMP_TAU_SIGMA = TIME_SCALE / 50
-JUMP_LEVEL_ARGS = {'mu': JUMP_LEVEL_MEAN,
-                   'sigma': JUMP_LEVEL_SIGMA}
-JUMP_SIGMA_ARGS = {'mu': JUMP_SIGMA_MEAN,
-                   'sigma': JUMP_SIGMA_SIGMA}
-JUMP_TAU_ARGS = {'mu': JUMP_TAU_MEAN,
-                 'sigma': JUMP_TAU_SIGMA}
+JUMP_LEVEL_ARGS = {"mu": JUMP_LEVEL_MEAN, "sigma": JUMP_LEVEL_SIGMA}
+JUMP_SIGMA_ARGS = {"mu": JUMP_SIGMA_MEAN, "sigma": JUMP_SIGMA_SIGMA}
+JUMP_TAU_ARGS = {"mu": JUMP_TAU_MEAN, "sigma": JUMP_TAU_SIGMA}
 JUMP_LEVEL_DIST = random.gauss
 JUMP_SIGMA_DIST = random.gauss
 JUMP_TAU_DIST = random.gauss

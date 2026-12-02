@@ -21,14 +21,14 @@ def multiples(values: list):
 
 def power_of_two(n):
     # https://stackoverflow.com/questions/57025836/how-to-check-if-a-given-number-is-a-power-of-two
-    return (n != 0) and (n & (n-1) == 0)
+    return (n != 0) and (n & (n - 1) == 0)
 
 
 def nmax(a_list: list, n: int):
     # https://stackoverflow.com/questions/50477976/location-of-n-max-values-in-a-python-list
     b = a_list[:]
     locations = []
-    minimum = min(b)-1
+    minimum = min(b) - 1
     for _ in range(n):
         maxIndex = b.index(max(b))
         locations.append(maxIndex)

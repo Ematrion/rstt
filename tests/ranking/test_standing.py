@@ -19,9 +19,8 @@ standing = Standing()
 standing.add(pop, vals)
 
 # make it to namedtuple
-RankedPlayer = namedtuple('RankedPlayer', ['index', 'player', 'value'])
-rankedpop = [RankedPlayer._make(triplet)
-             for triplet in zip(indices, pop, vals)]
+RankedPlayer = namedtuple("RankedPlayer", ["index", "player", "value"])
+rankedpop = [RankedPlayer._make(triplet) for triplet in zip(indices, pop, vals)]
 p0, p1, p2 = rankedpop
 
 
@@ -75,13 +74,13 @@ def test_default_value(default=10):
 
 def test_upper_value(upper=1500):
     stand = Standing(upper=upper)
-    stand.add([p0.player], [upper+1])
+    stand.add([p0.player], [upper + 1])
     assert stand.value(p0.player) == upper
 
 
 def test_lower_value(lower=1500):
     stand = Standing(lower=lower)
-    stand.add([p0.player], [lower-1])
+    stand.add([p0.player], [lower - 1])
     assert stand.value(p0.player) == lower
 
 
@@ -151,7 +150,7 @@ def test_percentile():
     stand.add(players, [player.level() for player in players])
     gt = BTRanking(players=players)
     for i in range(0, 100):
-        assert stand.percentile(gt[i]) == (i+1)/100 * 100.00
+        assert stand.percentile(gt[i]) == (i + 1) / 100 * 100.00
 
 
 def test_fit_new_standing():
@@ -186,7 +185,7 @@ def test_fit_seed_unseeded():
 def test_fit_some_present():
     ref = standing
     unseeded = Player.create(nb=5)
-    seeding = ref.fit(unseeded+pop)
+    seeding = ref.fit(unseeded + pop)
     for p in unseeded + pop:
         assert p in seeding
 

@@ -10,12 +10,20 @@ import random
 
 class RandomRound(RoundRobin):
     @typechecked
-    def __init__(self, name: str, seeding: Ranking, solver: Solver = BetterWin(), cashprize: dict[int, float] = {}, rounds: int = 1, amount: int = 1):
+    def __init__(
+        self,
+        name: str,
+        seeding: Ranking,
+        solver: Solver = BetterWin(),
+        cashprize: dict[int, float] = {},
+        rounds: int = 1,
+        amount: int = 1,
+    ):
         """Random tournament
 
-        Class to generate a bunch of arbitrary matches. 
+        Class to generate a bunch of arbitrary matches.
 
-        This is not a real 'competition' as it is not intended to determine a winner. 
+        This is not a real 'competition' as it is not intended to determine a winner.
         But the class works as a competition and thus produces a final standing the same way a RoundRobin does - by summing matches scores.
         It is however 'unfair' in the sense that there is no guarantee that participants play the same amount of games.
         It is even possible some registered participant do not play a single match.
@@ -25,7 +33,7 @@ class RandomRound(RoundRobin):
         name : str
             A unique name to identify the Event.
         seeding : Ranking
-            A ranking used for seeding. 
+            A ranking used for seeding.
         solver : Solver, optional
             A Solver to generate match outcomes, by default BetterWin()
         cashprize : Optional[Dict[int, float]], optional
@@ -49,5 +57,5 @@ class RandomRound(RoundRobin):
         participants = [p for p in self.participants()]
         for _ in range(self.nb_rounds):
             random.shuffle(participants)
-            new_round = participants[:self.nb_duel*2]
+            new_round = participants[: self.nb_duel * 2]
             self.future_rounds.append(new_round)

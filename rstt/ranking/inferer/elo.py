@@ -22,7 +22,9 @@ class Elo:
         # QUEST: should the base implementation support distribution function as parameters
 
     @typechecked
-    def rate(self, rating_groups: list[list[float]], scores: list[float], *args, **kwars) -> list[list[float]]:
+    def rate(
+        self, rating_groups: list[list[float]], scores: list[float], *args, **kwars
+    ) -> list[list[float]]:
         """Rate method for elo
 
         Parameters
@@ -38,7 +40,7 @@ class Elo:
             updated ratings in the formats [[new_elo1][new_elo2]]
         """
 
-        '''
+        """
         !!! NOBUG:
             Take great care when reading the code, both calls are valid:
             - updating ratings based on one game score:
@@ -52,7 +54,7 @@ class Elo:
             - support 1 versus 1 games update game by game
             - support 1 versus 1 games update in on computation
             - match input/output sysntax and type of others rating systems.
-        '''
+        """
 
         # Deal with bad function calls
         if len(rating_groups) != 2:
@@ -62,7 +64,7 @@ class Elo:
             msg = f"Expect only one rating in the first ratings group, got {len(rating_groups[0])}"
             raise ValueError(msg)
         if len(rating_groups[1]) == 1 and len(scores) not in [1, 2]:
-            msg = f"For 1-versus-1 update, Elo Expect \'scores\' of len 2, received {len(scores)}"
+            msg = f"For 1-versus-1 update, Elo Expect 'scores' of len 2, received {len(scores)}"
             raise ValueError(msg)
         if len(rating_groups[1]) != 1 and len(rating_groups[1]) != len(scores):
             msg = f"Incompatible args call, 2nd ratings group must be of length equal to the scores, received {len(rating_groups[1])} and {len(scores)}"
@@ -73,14 +75,18 @@ class Elo:
             [[r1], [r2]] = rating_groups
             [s1, s2] = scores
             new_rating1 = self.post_rating(
-                prior_rating=r1, ratings_opponents=[r2], scores=[s1])
+                prior_rating=r1, ratings_opponents=[r2], scores=[s1]
+            )
             new_rating2 = self.post_rating(
-                prior_rating=r2, ratings_opponents=[r1], scores=[s2])
+                prior_rating=r2, ratings_opponents=[r1], scores=[s2]
+            )
             return [[new_rating1], [new_rating2]]
         else:
             # many 1-versus-1 case
             [[r1], rs] = rating_groups
-            return [[self.post_rating(prior_rating=r1, ratings_opponents=rs, scores=scores)]]
+            return [
+                [self.post_rating(prior_rating=r1, ratings_opponents=rs, scores=scores)]
+            ]
 
     @typechecked
     def expectedScore(self, rating1: float, rating2: float) -> float:
@@ -98,9 +104,11 @@ class Elo:
         float
             expected result of the player with rating1 against the player with rating2
         """
-        return uf.logistic_elo(base=self.base, diff=rating1-rating2, constant=self.lc)
+        return uf.logistic_elo(base=self.base, diff=rating1 - rating2, constant=self.lc)
 
-    def post_rating(self, prior_rating: float, ratings_opponents: list[float], scores: list[float]):
+    def post_rating(
+        self, prior_rating: float, ratings_opponents: list[float], scores: list[float]
+    ):
         """post_rating
 
         Update the rating of a player given a list of opponent's ratings and corresponding scores against.
@@ -119,4 +127,12 @@ class Elo:
         float
             post rating
         """
-        return prior_rating + self.K * (sum(scores) - sum([self.expectedScore(prior_rating, rating2) for rating2 in ratings_opponents]))
+        return prior_rating + self.K * (
+            sum(scores)
+            - sum(
+                [
+                    self.expectedScore(prior_rating, rating2)
+                    for rating2 in ratings_opponents
+                ]
+            )
+        )

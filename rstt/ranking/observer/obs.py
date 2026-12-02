@@ -27,7 +27,9 @@ class ObsTemplate(Observer):
         raise NotImplementedError
 
     # --- Observer Main Function --- #
-    def handle_observations(self, infer: Inference, datamodel: RatingSystem, *args, **kwargs) -> None:
+    def handle_observations(
+        self, infer: Inference, datamodel: RatingSystem, *args, **kwargs
+    ) -> None:
         # observer initialization
         self._handling_start(datamodel)
 
@@ -41,7 +43,8 @@ class ObsTemplate(Observer):
 
             # perofrm rating evaluation
             self.output_formater(
-                data_point, uo.call_function_with_args(infer.rate, **data_point))
+                data_point, uo.call_function_with_args(infer.rate, **data_point)
+            )
 
             # store posteriori
             self.push(data_point, self.posteriori)

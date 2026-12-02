@@ -17,9 +17,9 @@ def players(total):
 
 @pytest.fixture
 def elo(players):
-    elo = BasicElo('Consensus', players=players)
+    elo = BasicElo("Consensus", players=players)
     for i, p in enumerate(players):
-        elo.set_rating(p, i*100)
+        elo.set_rating(p, i * 100)
     return elo
 
 
@@ -27,8 +27,8 @@ def elo(players):
 def cycle_perm(total):
     permutation = []
     for i in range(0, total):
-        if i != total-1:
-            permutation.append(i+1)
+        if i != total - 1:
+            permutation.append(i + 1)
         else:
             permutation.append(0)
     return permutation
@@ -57,7 +57,7 @@ def test_rerank_error_permutation_lenght(total, elo):
 
 
 def test_rerank_renaming(total, elo):
-    name = 'test_name'
+    name = "test_name"
     elo.rerank(permutation=list(range(total)), name=name)
     assert elo.name == name
 
@@ -110,6 +110,6 @@ def test_fit_seed_unseeded(elo):
 
 def test_fit_some_present(elo, players):
     unseeded = Player.create(nb=5)
-    seeding = elo.fit(unseeded+players)
+    seeding = elo.fit(unseeded + players)
     for p in unseeded + players:
         assert p in seeding

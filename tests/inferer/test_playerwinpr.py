@@ -9,17 +9,17 @@ from rstt.ranking.inferer import PlayerWinPRC
 
 @pytest.fixture
 def p1():
-    return Player('p1', 1000)
+    return Player("p1", 1000)
 
 
 @pytest.fixture
 def p2():
-    return Player('p2', 2000)
+    return Player("p2", 2000)
 
 
 @pytest.fixture
 def p3():
-    return Player('p3', 3000)
+    return Player("p3", 3000)
 
 
 @pytest.mark.parametrize("_1v2, _2v3", [(5, 10), (10, 5)])

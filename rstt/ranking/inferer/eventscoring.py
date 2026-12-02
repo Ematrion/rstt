@@ -5,7 +5,7 @@ from rstt.utils import utils as uu
 from typing import Optional
 
 
-class EventDataSet():
+class EventDataSet:
     def __init__(self, window_range: int = 1):
         self.events = []
         self.window_range = window_range
@@ -22,8 +22,13 @@ class EventDataSet():
         return self.events[-nb:]
 
 
-class EventScoring():
-    def __init__(self, window_range: int = 1, tops: int = 1, default: dict[int, float] = keydefaultdict(lambda x: 1/x * 100.0)) -> None:
+class EventScoring:
+    def __init__(
+        self,
+        window_range: int = 1,
+        tops: int = 1,
+        default: dict[int, float] = keydefaultdict(lambda x: 1 / x * 100.0),
+    ) -> None:
         self.dataset = EventDataSet(window_range=window_range)
         self.tops = tops
         self.relevance = {}
@@ -34,6 +39,9 @@ class EventScoring():
         self.relevance[event.name()] = relevance if relevance else self.default
 
     def rate(self, player: SPlayer) -> float:
-        points = [self.relevance[event.name()][event.standing()[player]]
-                  for event in self.dataset.window() if player in event.participants()]
-        return sum(sorted(points[-self.tops:]))
+        points = [
+            self.relevance[event.name()][event.standing()[player]]
+            for event in self.dataset.window()
+            if player in event.participants()
+        ]
+        return sum(sorted(points[-self.tops :]))

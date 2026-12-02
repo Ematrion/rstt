@@ -17,17 +17,17 @@ glicko = Glicko()
 
 @pytest.fixture
 def p1():
-    return Player('p1', 1000)
+    return Player("p1", 1000)
 
 
 @pytest.fixture
 def p2():
-    return Player('p2', 1500)
+    return Player("p2", 1500)
 
 
 @pytest.fixture
 def p3():
-    return Player('p3', 2000)
+    return Player("p3", 2000)
 
 
 @pytest.fixture
@@ -49,20 +49,17 @@ def duels(p1, p2):
 
 @pytest.fixture
 def rr(p1, p2, p3):
-    cup = RoundRobin('rr', seeding=BTRanking('dummy'), solver=LogSolver())
+    cup = RoundRobin("rr", seeding=BTRanking("dummy"), solver=LogSolver())
     cup.registration([p1, p2, p3])
     cup.run()
     return cup
 
 
 @pytest.mark.parametrize("infer", [elo, glicko])
-def test_intergration(infer, duel, duels, rr):
-    ...
+def test_intergration(infer, duel, duels, rr): ...
 
 
-def test_elo_1vs1():
-    ...
+def test_elo_1vs1(): ...
 
 
-def test_glicko_1vs1():
-    ...
+def test_glicko_1vs1(): ...

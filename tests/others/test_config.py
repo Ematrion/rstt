@@ -9,12 +9,12 @@ import math
 
 @pytest.fixture
 def p0():
-    return Player('p0', 1500)
+    return Player("p0", 1500)
 
 
 @pytest.fixture
 def p1():
-    return Player('p1', 1500)
+    return Player("p1", 1500)
 
 
 def test_duel_history_default_not_tracking(p0, p1):
@@ -31,7 +31,7 @@ def test_duel_history_default_set_tracking(p0, p1):
     assert duel in p0.games()
 
 
-'''
+"""
 NOTE: Currently rstt solvers are only define for the Duel class
 
 
@@ -46,16 +46,15 @@ def test_match_history_default_set_tracking(p0, p1):
     cfg.MATCH_HISTORY = False
     BetterWin().solve(match)
     assert match in p0.games()
-'''
+"""
 
 
 def test_basicPlayer_default_gaussian_args():
-    players = [BasicPlayer(f'player_{i}') for i in range(1000)]
+    players = [BasicPlayer(f"player_{i}") for i in range(1000)]
     levels = [player.level() for player in players]
 
     assert np.average(levels) == pytest.approx(cfg.PLAYER_GAUSSIAN_MU, 0.1)
-    assert math.sqrt(np.var(levels)) == pytest.approx(
-        cfg.PLAYER_GAUSSIAN_SIGMA, 0.1)
+    assert math.sqrt(np.var(levels)) == pytest.approx(cfg.PLAYER_GAUSSIAN_SIGMA, 0.1)
 
 
 def test_basicPlayer_modify_PLAYER_DIST_ARGS():
@@ -63,13 +62,13 @@ def test_basicPlayer_modify_PLAYER_DIST_ARGS():
     new_sigma = 100
 
     # change the variables
-    cfg.PLAYER_DIST_ARGS['mu'] = new_mu
-    cfg.PLAYER_DIST_ARGS['sigma'] = new_sigma
-    players = [BasicPlayer(f'player_{i}') for i in range(1000)]
+    cfg.PLAYER_DIST_ARGS["mu"] = new_mu
+    cfg.PLAYER_DIST_ARGS["sigma"] = new_sigma
+    players = [BasicPlayer(f"player_{i}") for i in range(1000)]
 
     # undo to avoid side-effect
-    cfg.PLAYER_DIST_ARGS['mu'] = cfg.PLAYER_GAUSSIAN_MU
-    cfg.PLAYER_DIST_ARGS['sigma'] = cfg.PLAYER_GAUSSIAN_SIGMA
+    cfg.PLAYER_DIST_ARGS["mu"] = cfg.PLAYER_GAUSSIAN_MU
+    cfg.PLAYER_DIST_ARGS["sigma"] = cfg.PLAYER_GAUSSIAN_SIGMA
 
     levels = [player.level() for player in players]
 

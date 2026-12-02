@@ -8,11 +8,13 @@ from rstt.stypes import SMatch, Achievement
 
 class Player(BasicPlayer):
     @typechecked
-    def __init__(self, name: Optional[str] = None, level: Optional[float] = None) -> None:
+    def __init__(
+        self, name: Optional[str] = None, level: Optional[float] = None
+    ) -> None:
         """Player with match history.
 
         Player extends :class:`rstt.player.basicPlayer.BasicPlayer` with the possibility to track games it played in and
-        by collecting results achieved in :class:`rstt.stypes.Achievement`. 
+        by collecting results achieved in :class:`rstt.stypes.Achievement`.
 
         Parameters
         ----------
@@ -31,7 +33,7 @@ class Player(BasicPlayer):
     def achievements(self) -> List[Achievement]:
         """Getter method for achievement
 
-        :class:`rstt.stypes.Achievement` represent tournament result of the player. 
+        :class:`rstt.stypes.Achievement` represent tournament result of the player.
 
         Returns
         -------
@@ -75,15 +77,14 @@ class Player(BasicPlayer):
         Raises
         ------
         ValueError
-            Raised when attempting to collect an event with an event_name already present in the player history. 
+            Raised when attempting to collect an event with an event_name already present in the player history.
         """
         if isinstance(achievement, Achievement):
             achievements = [achievement]
         else:
             achievements = achievement
 
-        previous_event = [
-            past_event.event_name for past_event in self.__achievements]
+        previous_event = [past_event.event_name for past_event in self.__achievements]
         for achievement in achievements:
             if achievement.event_name not in previous_event:
                 self.__achievements.append(achievement)
@@ -117,12 +118,12 @@ class Player(BasicPlayer):
     def reset(self, games: bool = True, achievement: bool = True) -> None:
         """Clean the player history
 
-        Removes all matchs and achievements from the players history. 
+        Removes all matchs and achievements from the players history.
 
         Parameters
         ----------
         games : bool, optional
-            Wether matchs should be removed, by default True. 
+            Wether matchs should be removed, by default True.
         achievement : bool, optional
             Wether achievements should be removed, by default True.
         """
