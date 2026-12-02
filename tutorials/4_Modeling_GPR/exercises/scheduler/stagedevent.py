@@ -10,7 +10,7 @@ class StagedEvent(Competition):
         seeding: Ranking,
         stages: list[type[Competition]],
         stage_names: list[str],
-        solver: Solver = BetterWin(),
+        solver: Solver = None,
         cashprize: dict[int, float] | None = None,
     ):
         super().__init__(name, seeding, solver, cashprize)

@@ -44,3 +44,16 @@ sphinx-copybutton = "^0.5.2"
 
 [ruff.tool]
 target-version = "py310"
+
+[tool.ruff]
+extend-exclude = [
+    "examples",
+    "tutorials",
+]
+
+[tool.ruff.lint]
+ignore = [
+    "I001",
+    "RUF022",
+    "N999",
+]

@@ -81,8 +81,7 @@ class BasicGlicko(Ranking):
 
     def forward(self, *args, **kwargs):
         self.__step1()
-        self.handler.handle_observations(
-            infer=self.backend, datamodel=self.datamodel, *args, **kwargs
+        self.handler.handle_observations(*args, infer=self.backend, datamodel=self.datamodel, **kwargs
         )
 
 
@@ -146,7 +145,7 @@ class BasicGlicko2(Ranking):
             uo.new_ratings_groups_to_ratings_dict(d, [[x]])
         )
 
-    def _estimate_tau(self, tau: float = None, *args, **kwargs) -> float:
+    def _estimate_tau(self, tau: float | None = None, *args, **kwargs) -> float:
         """Estimate System Tau value
 
 
@@ -226,5 +225,5 @@ class BasicGlicko2(Ranking):
 
         # process games
         self.handler.handle_observations(
-            infer=self.backend, datamodel=self.datamodel, *args, **kwargs
+            *args, infer=self.backend, datamodel=self.datamodel, **kwargs
         )

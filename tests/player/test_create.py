@@ -21,5 +21,5 @@ def test_create(model):
     pop = model.create(nb=NB)
     # NB players with different names and levels
     assert len(pop) == NB
-    assert len(set([p.name() for p in pop])) == NB
-    assert len(set(p.level() for p in pop)) == NB
+    assert len({p.name() for p in pop}) == NB
+    assert len({p.level() for p in pop}) == NB

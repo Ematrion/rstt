@@ -2,7 +2,6 @@ import random
 
 from typeguard import typechecked
 
-from rstt import BetterWin
 from rstt.ranking.ranking import Ranking
 from rstt.stypes import Solver
 
@@ -15,8 +14,8 @@ class RandomRound(RoundRobin):
         self,
         name: str,
         seeding: Ranking,
-        solver: Solver = BetterWin(),
-        cashprize: dict[int, float] = {},
+        solver: Solver | None = None,
+        cashprize: dict[int, float] | None = None,
         rounds: int = 1,
         amount: int = 1,
     ):

@@ -1,7 +1,7 @@
 
 from typeguard import typechecked
 
-from rstt import BetterWin, Duel
+from rstt import Duel
 from rstt.ranking.ranking import Ranking
 from rstt.stypes import Evaluator, Generator, Seeder, Shuffler, Solver, SPlayer
 from rstt.utils import competition as uc
@@ -33,7 +33,7 @@ class SwissBracket(Competition):
         self,
         name: str,
         seeding: Ranking,
-        solver: Solver = BetterWin(),
+        solver: Solver = None,
         matchings: dict[tuple[int, int], Shuffler] | None = None,
         seeders: dict[tuple[int, int], Seeder] | None = None,
         generators: dict[tuple[int, int], Generator] | None = None,
@@ -244,34 +244,26 @@ class SwissBracket(Competition):
 
         self.rounds[(0, 0)] = [player for player in self.seeding]
         self.rounds = {
-            score: self.rounds[score] if score in self.rounds.keys() else []
+            score: self.rounds.get(score, [])
             for score in scores
         }
 
         self.matchings = {
-            score: self.matchings[score]
-            if score in self.matchings.keys()
-            else self.def_matching
+            score: self.matchings.get(score, self.def_matching)
             for score in scores
         }
 
         self.seeders = {
-            score: self.seeders[score]
-            if score in self.seeders.keys()
-            else self.def_seeder
+            score: self.seeders.get(score, self.def_seeder)
             for score in scores
         }
 
         self.generators = {
-            score: self.generators[score]
-            if score in self.generators.keys()
-            else self.def_generator
+            score: self.generators.get(score, self.def_generator)
             for score in scores
         }
 
         self.evaluators = {
-            score: self.evaluators[score]
-            if score in self.evaluators.keys()
-            else self.def_evaluator
+            score: self.evaluators.get(score, self.def_evaluator)
             for score in scores
         }

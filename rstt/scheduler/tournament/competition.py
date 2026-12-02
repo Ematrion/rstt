@@ -1,5 +1,4 @@
 import abc
-import warnings
 from collections import defaultdict
 
 from typeguard import typechecked
@@ -25,7 +24,7 @@ class Competition(metaclass=abc.ABCMeta):
         self,
         name: str,
         seeding: Ranking,
-        solver: Solver = BetterWin(),
+        solver: Solver | None = None,
         cashprize: dict[int, float] | None = None,
     ):
         """Tournament General Template & Workflow.
@@ -58,7 +57,7 @@ class Competition(metaclass=abc.ABCMeta):
         self.__name = name
         self._participants = []
         self.seeding = seeding
-        self.solver = solver
+        self.solver = solver if solver is not None else BetterWin()
         self.cashprize = defaultdict(lambda: 0)
         if cashprize:
             self.cashprize.update(cashprize)
@@ -72,9 +71,6 @@ class Competition(metaclass=abc.ABCMeta):
         self.__finished = False
         self.__closed = False
 
-        # version 0.6.5 to remove in remove in 0.7
-        msg = "Pseudo-encapsulation of participants: '\n'Competition.participants attribute has been moved to ._participants. Competitors.participants() is now a getter method"
-        warnings.warn(msg, DeprecationWarning)
 
     # --- getter --- #
 

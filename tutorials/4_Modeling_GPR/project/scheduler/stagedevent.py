@@ -10,7 +10,7 @@ class StagedEvent(Competition):
         seeding: Ranking,
         stages: list[type[Competition]],
         stage_names: list[str],
-        solver: Solver = BetterWin(),
+        solver: Solver = None,
         cashprize: dict[int, float] | None = None,
     ):
         super().__init__(name, seeding, solver, cashprize)
@@ -32,7 +32,7 @@ class StagedEvent(Competition):
 
     def _end_of_stage(self) -> bool:
         return len(self.stages) == len(self.tournaments) and all(
-            [stage.over() for stage in self.stages]
+            stage.over() for stage in self.stages
         )
 
     def _standing(self) -> dict[SPlayer, int]:
@@ -81,7 +81,7 @@ class StagedEventV2(StagedEvent):
         seeding: Ranking,
         stages: list[Competition],
         stage_names: list[str],
-        solver: Solver = BetterWin(),
+        solver: Solver = None,
         cashprize: dict[int, float] | None = None,
     ):
         super().__init__(name, seeding, stages, stage_names, solver, cashprize)

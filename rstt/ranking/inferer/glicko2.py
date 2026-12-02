@@ -33,7 +33,7 @@ class Glicko2(Glicko):
 
         """
 
-        super().__init__(q=1, *args, **kwargs)
+        super().__init__(*args, q=1, **kwargs)
         # --- system variable --- #
         self.tau = tau  # reasonable choices are between 0.3 and 1.2
 

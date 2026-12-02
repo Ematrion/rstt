@@ -72,7 +72,7 @@ def seb(gt):
 def test_to_list_of_games_from_game(duel):
     returned_value = to_list_of_games(game=duel)
     assert len(returned_value) == 1
-    assert set([duel]) == set(returned_value)
+    assert {duel} == set(returned_value)
 
 
 def test_to_list_of_games_from_games(bunch_of_games):
@@ -96,7 +96,7 @@ def test_to_list_of_games_from_events(roundrobin, seb):
 def test_to_list_of_player_from_player(p1):
     returned_value = to_list_of_players(player=p1)
     assert len(returned_value) == 1
-    assert set([p1]) == set(returned_value)
+    assert {p1} == set(returned_value)
 
 
 def test_to_list_of_player_from_players(pop):
@@ -108,7 +108,7 @@ def test_to_list_of_player_from_players(pop):
 def test_to_list_of_player_from_team(p1):
     returned_value = to_list_of_players(team=p1)
     assert len(returned_value) == 1
-    assert set([p1]) == set(returned_value)
+    assert {p1} == set(returned_value)
 
 
 def test_to_list_of_player_from_teams(pop):
@@ -141,10 +141,10 @@ def test_to_list_of_player_from_events(roundrobin, seb):
 @pytest.mark.parametrize("key", ["teams", "scores", "ranks"])
 def test_duel_data_keys(duel, key):
     data = duel_data(duel)
-    assert key in data.keys()
+    assert key in data
 
 
 @pytest.mark.parametrize("key", ["teams", "scores"])
 def test_players_records_keys(duel, key):
     data, *_ = players_records([duel])
-    assert key in data.keys()
+    assert key in data

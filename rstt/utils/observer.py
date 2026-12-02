@@ -70,8 +70,8 @@ def to_list_of_players(
     if game:
         observations += game.players()
     if games:
-        for game in games:
-            observations += game.players()
+        for item in games:
+            observations += item.players()
     if event:
         observations += event.participants()
     if events:
@@ -164,13 +164,13 @@ def call_function_with_args(func: Callable, **kwargs):
 # --- Others --- #
 def active_players(games: list[SMatch]) -> list[SPlayer]:
     return list(
-        set(
-            [
+        {
+            
                 player
                 for players in [game.players() for game in games]
                 for player in players
-            ]
-        )
+            
+        }
     )
 
 

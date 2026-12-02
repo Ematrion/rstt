@@ -12,11 +12,11 @@ def uniques(values: list):
     np_val = np.array(values)
     vals, counts = np.unique(np_val, return_counts=True)
     count = dict(zip(vals, counts))
-    return set([key for key, value in count.items() if value == 1])
+    return {key for key, value in count.items() if value == 1}
 
 
 def multiples(values: list):
-    return set([value for value in values if value not in uniques(values)])
+    return {value for value in values if value not in uniques(values)}
 
 
 def power_of_two(n):

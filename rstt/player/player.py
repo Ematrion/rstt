@@ -85,11 +85,11 @@ class Player(BasicPlayer):
             achievements = achievement
 
         previous_event = [past_event.event_name for past_event in self.__achievements]
-        for achievement in achievements:
-            if achievement.event_name not in previous_event:
-                self.__achievements.append(achievement)
+        for item in achievements:
+            if item.event_name not in previous_event:
+                self.__achievements.append(item)
             else:
-                msg = f"Can not collect {achievement}. {self} already participated in an event called {achievement.event_name}"
+                msg = f"Can not collect {item}. {self} already participated in an event called {item.event_name}"
                 raise ValueError(msg)
 
     @typechecked

@@ -8,7 +8,6 @@ import math
 
 import numpy as np
 
-from rstt import BetterWin
 from rstt.ranking.ranking import Ranking
 from rstt.stypes import Solver
 from rstt.utils import competition as uc
@@ -23,8 +22,8 @@ class RoundRobin(Competition):
         self,
         name: str,
         seeding: Ranking,
-        solver: Solver = BetterWin(),
-        cashprize: dict[int, float] = {},
+        solver: Solver = None,
+        cashprize: dict[int, float] | None = None,
     ):
         """Round-Robin Tournament
 
@@ -100,8 +99,8 @@ class SwissRound(RoundRobin):
         self,
         name: str,
         seeding: Ranking,
-        solver: Solver = BetterWin(),
-        cashprize: dict[int, float] = {},
+        solver: Solver | None = None,
+        cashprize: dict[int, float] | None = None,
     ):
         """Swiss Round
 
@@ -123,7 +122,7 @@ class SwissRound(RoundRobin):
 
     # --- Override --- #
     def _end_of_stage(self):
-        return len(self.played_matches) == int(math.log(len(self.participants()), 2))
+        return len(self.played_matches) == int(math.log2(len(self.participants())))
 
     def _update(self):
         super()._update()

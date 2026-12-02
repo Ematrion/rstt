@@ -171,7 +171,7 @@ class Match:
         bool
             True if the match has yet to be played. False if the match has a scores assigned.
         """
-        return True if self.__scores is None else False
+        return self.__scores is None
 
     # --- internal mechanism --- #
     def __set_result(self, result: Score):
@@ -284,7 +284,7 @@ class Duel(Match):
         players = set(self.players())
         # this can raise a KeyError, which is what we want
         players.remove(player)
-        return list(players)[0]
+        return next(iter(players))
 
     def winner(self) -> SPlayer:
         """Getter method for the winner of the duel
@@ -339,4 +339,4 @@ class Duel(Match):
         """
         if not self._Match__scores:
             return False
-        return True if self._Match__scores[0] == self._Match__scores[1] else False
+        return self._Match__scores[0] == self._Match__scores[1]

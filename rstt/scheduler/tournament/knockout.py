@@ -11,7 +11,7 @@ from typing import Protocol
 
 from typeguard import typechecked
 
-from rstt import BetterWin, Duel
+from rstt import Duel
 from rstt.ranking.ranking import Ranking
 from rstt.stypes import Solver, SPlayer
 from rstt.utils import competition as uc
@@ -54,8 +54,8 @@ class SingleEliminationBracket(Competition):
         self,
         name: str,
         seeding: Ranking,
-        solver: Solver = BetterWin(),
-        cashprize: dict[int, float] = {},
+        solver: Solver | None = None,
+        cashprize: dict[int, float] | None = None,
     ):
         super().__init__(name, seeding, solver, cashprize)
 
@@ -69,14 +69,14 @@ class SingleEliminationBracket(Competition):
         )
         assert uu.power_of_two(len(self.participants())), msg
 
-        nb_rounds = int(math.log(len(self.participants()), 2))
+        nb_rounds = int(math.log2(len(self.participants())))
         self.players_left = self.seeding[[i - 1 for i in balanced_tree(nb_rounds)]]
 
     def generate_games(self):
         return uc.playersToDuel(self.players_left)
 
     def _end_of_stage(self) -> bool:
-        return True if len(self.players_left) == 1 else False
+        return len(self.players_left) == 1
 
     def _update(self):
         next = [game.winner() for game in self.played_matches[-1]]
@@ -164,8 +164,8 @@ class DoubleEliminationBracket(Competition):
         self,
         name: str,
         seeding: Ranking,
-        solver: Solver = BetterWin(),
-        cashprize: dict[int, float] = {},
+        solver: Solver | None = None,
+        cashprize: dict[int, float] | None = None,
     ):
         super().__init__(name, seeding, solver, cashprize)
 
@@ -186,7 +186,7 @@ class DoubleEliminationBracket(Competition):
             f", given {len(self.participants())}"
         )
         assert uu.power_of_two(len(self.participants())), msg
-        nb_rounds = int(math.log(len(self.participants()), 2))
+        nb_rounds = int(math.log2(len(self.participants())))
         self._brackets[Bracket.FIRSTUPPER] = self.seeding[
             [i - 1 for i in balanced_tree(nb_rounds)]
         ]  # type: ignore

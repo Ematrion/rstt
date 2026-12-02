@@ -17,9 +17,7 @@ def new_matchup(game: Duel, games: list[Duel], symetric: bool = True) -> bool:
     confrontations = [(duel.player1(), duel.player2()) for duel in games]
     if (p1, p2) in confrontations:
         return False
-    if symetric and (p2, p1) in confrontations:
-        return False
-    return True
+    return not (symetric and (p2, p1) in confrontations)
 
 
 @typechecked

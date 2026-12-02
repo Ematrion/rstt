@@ -3,6 +3,12 @@ from rstt.ranking.datamodel import keydefaultdict
 from rstt.stypes import Event, SPlayer
 
 
+
+def default_scoring() -> keydefaultdict:
+    return keydefaultdict(lambda x: 1 / x * 100.0)
+
+
+
 class EventDataSet:
     def __init__(self, window_range: int = 1):
         self.events = []
@@ -25,12 +31,12 @@ class EventScoring:
         self,
         window_range: int = 1,
         tops: int = 1,
-        default: dict[int, float] = keydefaultdict(lambda x: 1 / x * 100.0),
+        default: dict[int, float] | None = None,
     ) -> None:
         self.dataset = EventDataSet(window_range=window_range)
         self.tops = tops
         self.relevance = {}
-        self.default = default
+        self.default = default if default is not None else default_scoring()
 
     def add_event(self, event: Event, relevance: dict[int, float] | None = None):
         self.dataset.add(event)

@@ -173,7 +173,7 @@ class Standing:
         """
         print(f"----------- {standing_name} -----------")
         for i, (k, v) in enumerate(self.ranks):
-            print("{:>5} {:>20} {:>10}".format("%d." % i, "%s" % k, "%d" % v))
+            print(f"{i:>4}. {k!s:>20} {int(v):>10}")
 
     @typechecked
     def fit(self, keys: list[SPlayer]):
@@ -277,7 +277,7 @@ class Standing:
         bool
             If True, the Standing contains at least a two keys with equal value.
         """
-        points = set([entry[1] for entry in self.ranks])
+        points = {entry[1] for entry in self.ranks}
         return len(points) != len(self)
 
     # TODO: define clearly output format
@@ -538,7 +538,7 @@ class Standing:
         self.__delitem__(key)
 
     # --- internal mechanism --- #
-    def __add(self, key: SPlayer, value: float = None):
+    def __add(self, key: SPlayer, value: float | None = None):
         """
         method responsible of the inclusion of new item inside the Standing
 

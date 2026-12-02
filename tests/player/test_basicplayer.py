@@ -73,5 +73,5 @@ def test_create_level_dist_params_correct_levels(distribution, parameters, level
 def test_seeded_players_correct_nb(start, inc):
     pop = BasicPlayer.seeded_players(NB, start, inc)
     assert len(set(pop)) == NB
-    assert len(set([p.name() for p in pop])) == NB
-    assert len(set([p.level() for p in pop])) == NB
+    assert len({p.name() for p in pop}) == NB
+    assert len({p.level() for p in pop}) == NB

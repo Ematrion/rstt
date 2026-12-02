@@ -73,7 +73,7 @@ def test_nb_rounds(nb):
     
     The upper bracket is a simple Single Elimination Bracket.
     """
-    upper_rounds = int(math.log(nb, 2))
+    upper_rounds = int(math.log2(nb))
     assert len(deb.games(by_rounds=True)) == upper_rounds + 2 * (upper_rounds - 1) + 1
 
 
@@ -108,7 +108,7 @@ def test_nb_upper_rounds(nb):
     deb = DEB(f"test upper nb rounds {nb}", seeding, BetterWin())
     deb.registration(population[:nb])
     deb.run()
-    assert len(deb.games(upper=True, by_rounds=True)) == int(math.log(nb, 2))
+    assert len(deb.games(upper=True, by_rounds=True)) == int(math.log2(nb))
 
 
 @pytest.mark.parametrize("nb", [2**i for i in range(2, power + 1)])
@@ -144,8 +144,8 @@ def test_upper_only_winners(nb):
     deb.run()
     upper_rounds = deb.games(upper=True, by_rounds=True)
     for i in range(len(upper_rounds) - 2):
-        winners = set([game.winner() for game in upper_rounds[i]])
-        players = set([p for game in upper_rounds[i + 1] for p in game.players()])
+        winners = {game.winner() for game in upper_rounds[i]}
+        players = {p for game in upper_rounds[i + 1] for p in game.players()}
         assert players == winners
 
 
@@ -158,9 +158,9 @@ def test_injector_is_upper_plus_lower(nb):
     injector_rounds = deb.games(injector=True, by_rounds=True)
     lower_rounds = deb.games(lower=True, by_rounds=True)
     for upper, injector, lower in zip(upper_rounds, injector_rounds, lower_rounds):
-        injector_players = set([p for game in injector for p in game.players()])
-        upper_losers = set([game.loser() for game in upper])
-        lower_winners = set([game.winner() for game in lower])
+        injector_players = {p for game in injector for p in game.players()}
+        upper_losers = {game.loser() for game in upper}
+        lower_winners = {game.winner() for game in lower}
         assert upper_losers.intersection(injector_players) == upper_losers
         assert lower_winners.intersection(injector_players) == lower_winners
         assert upper_losers.intersection(lower_winners) == set()

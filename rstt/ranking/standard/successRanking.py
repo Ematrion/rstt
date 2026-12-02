@@ -78,8 +78,8 @@ class SuccessRanking(Ranking):
         if event:
             self.backend.add_event(event=event, relevance=relevance)
         if events and relevances:
-            for event in events:
-                self.backend.add_event(event, relevances[event.name()])
+            for item in events:
+                self.backend.add_event(event, relevances[item.name()])
 
         self.handler.handle_observations(
             infer=self.backend, datamodel=self.datamodel, players=self.players()

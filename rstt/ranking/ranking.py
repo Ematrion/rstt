@@ -468,8 +468,7 @@ class Ranking:
             However, sometimes it is relevant to do some ranking preprocessing before any rating updates.
             This would not always be possible to do inside the handle_observations method as the observer do not have access to all ranking attributes.
         """
-        self.handler.handle_observations(
-            infer=self.backend, datamodel=self.datamodel, *args, **kwargs
+        self.handler.handle_observations(*args, infer=self.backend, datamodel=self.datamodel, **kwargs
         )
 
     @set_equi
@@ -477,7 +476,7 @@ class Ranking:
     @get_disamb
     @get_equi
     @typechecked
-    def rerank(self, permutation: list[int], name: str = None, direct: bool = True):
+    def rerank(self, permutation: list[int], name: str | None = None, direct: bool = True):
         """Reorder the ranking.
 
         Inplace modification of the ranking state by reordering the players while maintaining a coherent state.
@@ -503,7 +502,7 @@ class Ranking:
             # NOTE: without this check, the code will raise an IndexError and could be harder for the user to understand what went wrong.
             msg = f"permutation must be a list of len {len(self)}"
             raise ValueError(msg)
-        if not (set(permutation) == set(list(range(len(self))))):
+        if set(permutation) != set(range(len(self))):
             msg = f"permutation must contain each value from 0 to {len(self) - 1} exactly once"
             raise ValueError(msg)
 
