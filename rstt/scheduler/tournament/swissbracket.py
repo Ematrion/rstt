@@ -1,27 +1,29 @@
-from typing import Union, List, Dict, Tuple, Optional
+
 from typeguard import typechecked
 
-from rstt import Duel, BetterWin
+from rstt import BetterWin, Duel
 from rstt.ranking.ranking import Ranking
-from rstt.stypes import SPlayer, Solver, Shuffler, Seeder, Generator, Evaluator
-from . import Competition
+from rstt.stypes import Evaluator, Generator, Seeder, Shuffler, Solver, SPlayer
+from rstt.utils import competition as uc
+from rstt.utils import matching as um
+from rstt.utils import utils as uu
 
-from rstt.utils import utils as uu, matching as um, competition as uc
+from . import Competition
 
 
 class DummyParam(Shuffler, Seeder, Evaluator):
-    def rearange(status: List[int]) -> List[int]:
+    def rearange(status: list[int]) -> list[int]:
         return status
 
-    def seed(players: List[SPlayer], *args, **kwargs) -> List[SPlayer]:
+    def seed(players: list[SPlayer], *args, **kwargs) -> list[SPlayer]:
         return players
 
     def generate(
-        status: Union[List[int], List[SPlayer]],
-    ) -> Union[List[int], List[SPlayer]]:
+        status: list[int] | list[SPlayer],
+    ) -> list[int] | list[SPlayer]:
         return um.ruban(status)
 
-    def eval(options: List[List[SPlayer]], *args, **kwargs) -> List[List[SPlayer]]:
+    def eval(options: list[list[SPlayer]], *args, **kwargs) -> list[list[SPlayer]]:
         return options
 
 
@@ -32,15 +34,15 @@ class SwissBracket(Competition):
         name: str,
         seeding: Ranking,
         solver: Solver = BetterWin(),
-        matchings: Optional[Dict[Tuple[int, int], Shuffler]] = None,
-        seeders: Optional[Dict[Tuple[int, int], Seeder]] = None,
-        generators: Optional[Dict[Tuple[int, int], Generator]] = None,
-        evaluators: Optional[Dict[Tuple[int, int], Evaluator]] = None,
+        matchings: dict[tuple[int, int], Shuffler] | None = None,
+        seeders: dict[tuple[int, int], Seeder] | None = None,
+        generators: dict[tuple[int, int], Generator] | None = None,
+        evaluators: dict[tuple[int, int], Evaluator] | None = None,
         def_matching: Shuffler = DummyParam,
         def_seeder: Seeder = DummyParam,
         def_generator: Generator = DummyParam,
         def_evaluator: Evaluator = DummyParam,
-        cashprize: Optional[Dict[int, float]] = None,
+        cashprize: dict[int, float] | None = None,
     ):
         """The Swiss Bracket
 
@@ -131,7 +133,7 @@ class SwissBracket(Competition):
     def _end_of_stage(self) -> bool:
         return self.current_round == self.max_round
 
-    def _standing(self) -> Dict[SPlayer, int]:
+    def _standing(self) -> dict[SPlayer, int]:
         standing = {}
         top8 = [(self.max_wins, i) for i in range(self.max_loses)]
         bottom8 = [(i, self.max_loses) for i in range(self.max_wins - 1, -1, -1)]
@@ -155,12 +157,12 @@ class SwissBracket(Competition):
 
     # --- round mechanism --- #
     @typechecked
-    def score(self, player: SPlayer) -> Tuple[int, int]:
+    def score(self, player: SPlayer) -> tuple[int, int]:
         wins = len([game for game in self.games() if game.winner() == player])
         loses = len([game for game in self.games() if game.loser() == player])
         return (wins, loses)
 
-    def round_scores(self) -> List[Tuple[int, int]]:
+    def round_scores(self) -> list[tuple[int, int]]:
         # Round1 [(0, 0)]; Round2 [(1,0), (0,1)]; Round3 [(2,0), (1,1), (0,2)] ...
         return [
             (self.current_round - i, i)
@@ -169,7 +171,7 @@ class SwissBracket(Competition):
         ]
 
     @typechecked
-    def draws(self, group: List[SPlayer]) -> List[List[Duel]]:
+    def draws(self, group: list[SPlayer]) -> list[list[Duel]]:
         scores = [self.score(player) for player in group]
         # !!! debugging - SwissBracket will change to support different amount of players
         assert len(set(scores)) == 1

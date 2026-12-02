@@ -1,15 +1,14 @@
+import math
+from typing import Any
+
+import rstt.utils.observer as uo
 from rstt import Duel
-from rstt.stypes import SPlayer, RatingSystem
-from rstt.ranking.rating import GlickoRating, Glicko2Rating
-from rstt.ranking.ranking import Ranking, get_disamb
 from rstt.ranking.datamodel import GaussianModel
 from rstt.ranking.inferer import Glicko, Glicko2
 from rstt.ranking.observer import BatchGame
-import rstt.utils.observer as uo
-
-from typing import Any
-
-import math
+from rstt.ranking.ranking import Ranking, get_disamb
+from rstt.ranking.rating import Glicko2Rating, GlickoRating
+from rstt.stypes import RatingSystem, SPlayer
 
 
 def get_ratings_for_glicko(prior: RatingSystem, data: dict[str, Any]) -> None:
@@ -26,7 +25,7 @@ class BasicGlicko(Ranking):
         minRD: float = 30.0,
         maxRD: float = 350.0,
         c: float = 63.2,
-        q: float = math.log(10, math.e) / 400,
+        q: float = math.log(10) / 400,
         lc: int = 400,
         players: list[SPlayer] | None = None,
     ):

@@ -1,9 +1,9 @@
+from collections import defaultdict
+
 import pytest
 
-from rstt.ranking.datamodel import keydefaultdict
 from rstt import BasicPlayer, Player
-
-from collections import defaultdict
+from rstt.ranking.datamodel import keydefaultdict
 
 
 @pytest.fixture

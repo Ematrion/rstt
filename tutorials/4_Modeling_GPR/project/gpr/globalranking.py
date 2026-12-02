@@ -1,16 +1,13 @@
 from typing import Any
 
-from rstt import Ranking, Standing
-from rstt.ranking import KeyModel, GameByGame, Elo
-from rstt.stypes import Event
-
 # from .ratingsystem import RegionalRatings
 # from .observer import GlobalHandler, LeagueGBG
+from project.gpr import GlobalHandler, LeagueGBG, RegionalRatings
+from rstt import Ranking, Standing
+from rstt.ranking import Elo, GameByGame, KeyModel
+from rstt.stypes import Event
 
-from project.gpr import RegionalRatings, GlobalHandler, LeagueGBG
-
-from .utils import LeagueSystem, GameHistory, reset_ratings, Modes
-
+from .utils import GameHistory, LeagueSystem, Modes, reset_ratings
 
 RANGES = {Modes.Team: 2, Modes.League: 3}
 

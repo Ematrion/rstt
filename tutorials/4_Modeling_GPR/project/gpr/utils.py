@@ -1,12 +1,11 @@
-from rstt.stypes import SPlayer, Event, Inference, RatingSystem
-from rstt import Player
-
-from project.scene import Region, Split, Finals, Stage
-
-from enum import StrEnum
 from dataclasses import dataclass
+from enum import StrEnum
+
 import parse
 
+from project.scene import Finals, Region, Split, Stage
+from rstt import Player
+from rstt.stypes import Event, Inference, RatingSystem, SPlayer
 
 EVENT_NAMING = "{region} {split} {year} {stage}"
 STAGED_EVENT_NAMING = "{region} {split} {year} "

@@ -1,9 +1,8 @@
 import pytest
 
-from rstt.ranking.datamodel import KeyModel
-from rstt.ranking.rating import GlickoRating, Glicko2Rating
 from rstt import BasicPlayer
-
+from rstt.ranking.datamodel import KeyModel
+from rstt.ranking.rating import Glicko2Rating, GlickoRating
 
 # --- Const --- #
 MU, SIGMA = 1500.0, 250.0

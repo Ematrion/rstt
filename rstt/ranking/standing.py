@@ -3,14 +3,14 @@
 Standing is a sorted container class implementing a triplet relationship between player, rank and points.
 """
 
-from typing import Union, List, Tuple, Callable, Any, Optional
+from collections.abc import Callable
+from typing import Any
 
-from typeguard import typechecked
 import numpy as np
+from typeguard import typechecked
 
-from rstt.stypes import SPlayer
 import rstt.utils.utils as uu
-
+from rstt.stypes import SPlayer
 
 GET_SORT = "get"
 SET_SORT = "set"
@@ -161,7 +161,7 @@ class Standing:
 
     # --- general purpose methords --- #
     @get_sort
-    def plot(self, standing_name: Optional[str] = "Standing"):
+    def plot(self, standing_name: str | None = "Standing"):
         """Plot method
 
         Print the Standing in a text form as Index-Key-Value.
@@ -176,7 +176,7 @@ class Standing:
             print("{:>5} {:>20} {:>10}".format("%d." % i, "%s" % k, "%d" % v))
 
     @typechecked
-    def fit(self, keys: List[SPlayer]):
+    def fit(self, keys: list[SPlayer]):
         """Create a new Standing instance containing only the given Keys
 
         The Keys will have the same value as in the current Standing if present
@@ -198,7 +198,7 @@ class Standing:
 
     @set_sort  # ??? does not make any sense. No set operation on the standing instance. get_sort?
     @typechecked
-    def rerank(self, permutation: List[int], inverse: bool = False):
+    def rerank(self, permutation: list[int], inverse: bool = False):
         """Create a new Standing with a different ordering of its keys.
 
         Create a new Standing where key have different value associated.
@@ -313,7 +313,7 @@ class Standing:
     # TODO: investigate redundancy between sorting=False and protocol='never'
     # TODO: define protocol type (enum ?)
     def set_sorting(
-        self, sorting: Optional[bool] = None, protocol: Optional[str] = None
+        self, sorting: bool | None = None, protocol: str | None = None
     ):
         """Set the ordering properties of the Standing
 
@@ -370,7 +370,7 @@ class Standing:
 
     # TODO: support other signature such as list of tuples and dictionaries - typecheck
     @set_sort
-    def add(self, keys: List[SPlayer], values: Optional[List[float]] = None):
+    def add(self, keys: list[SPlayer], values: list[float] | None = None):
         """Add key-value pairs to the Standing
 
         Method to add items to the Standing.
@@ -414,7 +414,7 @@ class Standing:
 
     # --- Containers standard methods --- #
     @get_sort
-    def keys(self) -> List[SPlayer]:
+    def keys(self) -> list[SPlayer]:
         """Get method for keys
 
         Similar to dict.keys() but it returns a list, not a view.
@@ -427,7 +427,7 @@ class Standing:
         return [item[0] for item in self.ranks]
 
     @get_sort
-    def values(self) -> List[float]:
+    def values(self) -> list[float]:
         """Get method for values
 
         Similar to dict.values() but it returns a list, not view.
@@ -442,7 +442,7 @@ class Standing:
     @get_sort
     @typechecked
     # !!! value() is a user level method. yet it is used in many places and triggers a lot of unecessary get_sort
-    def value(self, key: Union[SPlayer, int]) -> float:
+    def value(self, key: SPlayer | int) -> float:
         """Get value for a single key
 
         Return the value associated to the key in the Standing.
@@ -465,7 +465,7 @@ class Standing:
 
     @get_sort
     @typechecked
-    def items(self) -> List[Tuple[SPlayer, float]]:
+    def items(self) -> list[tuple[SPlayer, float]]:
         """Get method for key value pairs
 
         Similar to dict.items(). It returns a list of tuples (key, value).
@@ -499,8 +499,8 @@ class Standing:
     @get_sort
     @typechecked
     def pop(
-        self, key: Union[int, List[int], SPlayer, List[SPlayer]]
-    ) -> Union[SPlayer, List[SPlayer], int, List[int]]:
+        self, key: int | list[int] | SPlayer | list[SPlayer]
+    ) -> SPlayer | list[SPlayer] | int | list[int]:
         """Get and remove method for element.
 
         Similar list.pop() and dict.pop() with some notable distinction. It deletes the corresponding items but:
@@ -524,8 +524,8 @@ class Standing:
     @get_sort
     @typechecked
     def remove(
-        self, key: Union[int, List[int], SPlayer, List[SPlayer]]
-    ) -> Union[SPlayer, List[SPlayer], int, List[int]]:
+        self, key: int | list[int] | SPlayer | list[SPlayer]
+    ) -> SPlayer | list[SPlayer] | int | list[int]:
         """Remove item method
 
         Works as Standing.pop() but without return values.
@@ -561,7 +561,7 @@ class Standing:
             )
             raise KeyError(msg)
 
-    def __delitem_index(self, index: Union[int, slice, List[int]]):
+    def __delitem_index(self, index: int | slice | list[int]):
         """
         Method responsible to delete items based on ranks/index
 
@@ -584,7 +584,7 @@ class Standing:
             for i in sorted(index, reverse=True):
                 del self.ranks[i]
 
-    def __delitem_key(self, key: Union[SPlayer, List[SPlayer]]):
+    def __delitem_key(self, key: SPlayer | list[SPlayer]):
         """
         Method responsible to delete items based on keys
 
@@ -669,8 +669,8 @@ class Standing:
     @get_sort
     @typechecked
     def __getitem__(
-        self, key: Union[int, slice, List[int], SPlayer, List[SPlayer]]
-    ) -> Union[SPlayer, List[SPlayer], int, List[int]]:
+        self, key: int | slice | list[int] | SPlayer | list[SPlayer]
+    ) -> SPlayer | list[SPlayer] | int | list[int]:
         """
         Method responsible to get an item
 
@@ -711,7 +711,7 @@ class Standing:
 
     @set_sort
     @typechecked
-    def __setitem__(self, key: Union[int, SPlayer], value: Union[SPlayer, float]):
+    def __setitem__(self, key: int | SPlayer, value: SPlayer | float):
         """
         Method responsible set an item in the Standing
 
@@ -747,7 +747,7 @@ class Standing:
             self.__setitem_index_key(value, key)
 
     @typechecked
-    def __delitem__(self, elem: Union[slice, int, List[int], SPlayer, List[SPlayer]]):
+    def __delitem__(self, elem: slice | int | list[int] | SPlayer | list[SPlayer]):
         """
         Method responsible to delete item
 

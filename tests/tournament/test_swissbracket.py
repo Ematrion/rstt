@@ -1,6 +1,6 @@
 import pytest
 
-from rstt import Player, BetterWin, BTRanking
+from rstt import BetterWin, BTRanking, Player
 from rstt.scheduler.tournament.swissbracket import SwissBracket
 from rstt.utils import matching as um
 

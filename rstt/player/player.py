@@ -1,15 +1,15 @@
-from typing import List, Union, Optional
+
 from typeguard import typechecked
 
-from rstt.player.basicplayer import BasicPlayer
 from rstt.game import Match
-from rstt.stypes import SMatch, Achievement
+from rstt.player.basicplayer import BasicPlayer
+from rstt.stypes import Achievement, SMatch
 
 
 class Player(BasicPlayer):
     @typechecked
     def __init__(
-        self, name: Optional[str] = None, level: Optional[float] = None
+        self, name: str | None = None, level: float | None = None
     ) -> None:
         """Player with match history.
 
@@ -30,7 +30,7 @@ class Player(BasicPlayer):
         self.__games: list[SMatch] = []
 
     # --- getter --- #
-    def achievements(self) -> List[Achievement]:
+    def achievements(self) -> list[Achievement]:
         """Getter method for achievement
 
         :class:`rstt.stypes.Achievement` represent tournament result of the player.
@@ -54,7 +54,7 @@ class Player(BasicPlayer):
         """
         return sum([achievement.prize for achievement in self.__achievements])
 
-    def games(self) -> List[Match]:
+    def games(self) -> list[Match]:
         """Getter method for match the player participated in
 
         Returns
@@ -66,7 +66,7 @@ class Player(BasicPlayer):
 
     # --- setter --- #
     @typechecked
-    def collect(self, achievement: Union[Achievement, List[Achievement]]):
+    def collect(self, achievement: Achievement | list[Achievement]):
         """Adds achivement(s) to the player history.
 
         Parameters

@@ -1,5 +1,4 @@
-from rstt import Player, Match, Duel, BradleyTerry
-
+from rstt import BradleyTerry, Duel, Match, Player
 
 # create two player
 p1 = Player(name="Achille", level=2000)

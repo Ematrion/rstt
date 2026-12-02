@@ -1,6 +1,6 @@
-from rstt import BetterWin, Competition, Duel, SuccessRanking, DoubleEliminationBracket
+from rstt import BetterWin, Competition, DoubleEliminationBracket, Duel, SuccessRanking
 from rstt.ranking.ranking import Ranking
-from rstt.stypes import SPlayer, Solver
+from rstt.stypes import Solver, SPlayer
 
 
 class StagedEvent(Competition):

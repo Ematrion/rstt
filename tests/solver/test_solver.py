@@ -1,5 +1,5 @@
-from rstt import Player, Duel, BetterWin
-from rstt.solver.solvers import WIN, LOSE, DRAW
+from rstt import BetterWin, Duel, Player
+from rstt.solver.solvers import DRAW, LOSE, WIN
 
 p1 = Player("p1", 2000)
 p2 = Player("p2", 1000)

@@ -1,26 +1,25 @@
+import json
+
+import rstt
 from project.gpr.utils import (
-    LeagueSystem,
+    AUDIENCE_MAPPING,
+    INTERNATIONAL,
+    REGIONAL,
     EventInfos,
     GameHistory,
-    AUDIENCE_MAPPING,
-    REGIONAL,
-    INTERNATIONAL,
+    LeagueSystem,
 )
-from project.scene import Region, Finals, Stage, Split
-from .stagedevent import StagedEventV2
-
-from rstt import Ranking, Competition
+from project.scene import Finals, Region, Split, Stage
 from rstt import (
+    Competition,
+    DoubleEliminationBracket,
+    Ranking,
     RoundRobin,
     SingleEliminationBracket,
-    DoubleEliminationBracket,
-    SwissBracket,
 )
 from rstt.stypes import Solver
 
-
-import json
-import rstt
+from .stagedevent import StagedEventV2
 
 
 class calendar:

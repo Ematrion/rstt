@@ -1,7 +1,7 @@
+from scipy import stats
+
 from rstt import Ranking, Standing
 from rstt.stypes import SPlayer
-
-from scipy import stats
 
 
 def kendall(

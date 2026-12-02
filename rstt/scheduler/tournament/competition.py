@@ -1,16 +1,13 @@
-from typing import Union, List, Set, Dict, Optional
-from typeguard import typechecked
 import abc
-
-from rstt import Duel, BetterWin
-from rstt.stypes import SPlayer, Solver, Achievement
-from rstt.ranking.ranking import Ranking
-import rstt.utils.utils as uu
-
+import warnings
 from collections import defaultdict
 
+from typeguard import typechecked
 
-import warnings
+import rstt.utils.utils as uu
+from rstt import BetterWin, Duel
+from rstt.ranking.ranking import Ranking
+from rstt.stypes import Achievement, Solver, SPlayer
 
 
 class Competition(metaclass=abc.ABCMeta):
@@ -29,7 +26,7 @@ class Competition(metaclass=abc.ABCMeta):
         name: str,
         seeding: Ranking,
         solver: Solver = BetterWin(),
-        cashprize: Optional[dict[int, float]] = None,
+        cashprize: dict[int, float] | None = None,
     ):
         """Tournament General Template & Workflow.
 
@@ -138,7 +135,7 @@ class Competition(metaclass=abc.ABCMeta):
         """
         return self.__closed
 
-    def standing(self) -> Dict[SPlayer, int]:
+    def standing(self) -> dict[SPlayer, int]:
         """Getter for the standing
 
         The standing of a competition indicate where player have finished.
@@ -152,7 +149,7 @@ class Competition(metaclass=abc.ABCMeta):
         return self.__standing
 
     @typechecked
-    def games(self, by_rounds=False) -> Union[List[Duel], List[List[Duel]]]:
+    def games(self, by_rounds=False) -> list[Duel] | list[list[Duel]]:
         """Getter for all matches played during the event.
 
         In many Competition, matches are organized in 'rounds' and follow a chronological order.
@@ -172,8 +169,8 @@ class Competition(metaclass=abc.ABCMeta):
 
     @typechecked
     def top(
-        self, place: Optional[int] = None
-    ) -> Union[Dict[int, List[SPlayer]], List[SPlayer]]:
+        self, place: int | None = None
+    ) -> dict[int, list[SPlayer]] | list[SPlayer]:
         """Getter for players by their final placement
 
         Sugar method to access a player by his placement rather than dealing with a the standing.
@@ -200,7 +197,7 @@ class Competition(metaclass=abc.ABCMeta):
 
     # --- general mechanism --- #
     @typechecked
-    def registration(self, players: Union[SPlayer, List[SPlayer], Set[SPlayer]]):
+    def registration(self, players: SPlayer | list[SPlayer] | set[SPlayer]):
         """Add player to compete
 
         The seedings do not define who participate in the event. You need to call registration to specify who plays.
@@ -269,7 +266,7 @@ class Competition(metaclass=abc.ABCMeta):
             results = self.play_games(current_round)
             self.edit(results)
 
-    def play_games(self, games: List[Duel]) -> List[Duel]:
+    def play_games(self, games: list[Duel]) -> list[Duel]:
         """Assign scores to generated matches
 
         Do not use if you simply want to run the competition.
@@ -290,7 +287,7 @@ class Competition(metaclass=abc.ABCMeta):
             played.append(game)
         return played
 
-    def edit(self, games: List[Duel]):
+    def edit(self, games: list[Duel]):
         """Handles competition state after each round
 
         Do not use if you simply want to run the competition.
@@ -341,9 +338,9 @@ class Competition(metaclass=abc.ABCMeta):
         """Test if the competition should stop."""
 
     @abc.abstractmethod
-    def _standing(self) -> Dict[SPlayer, int]:
+    def _standing(self) -> dict[SPlayer, int]:
         """Function called once after every game is played. Builds the final standing of the event"""
 
     @abc.abstractmethod
-    def generate_games(self) -> List[Duel]:
+    def generate_games(self) -> list[Duel]:
         """Function called every 'round' to generate games. Should return games WITHOUT scores assigned"""

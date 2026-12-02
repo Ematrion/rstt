@@ -1,8 +1,7 @@
 import pytest
 
-from rstt import Player, BetterWin, BTRanking
+from rstt import BetterWin, BTRanking, Player
 from rstt.scheduler.tournament.snake import Snake
-
 
 total = 128
 population = Player.create(nb=total)

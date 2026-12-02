@@ -1,9 +1,8 @@
-from typing import Dict
+
 import pytest
 
-from rstt import Player, BTRanking
+from rstt import BTRanking, Player
 from rstt.scheduler.tournament.competition import Competition
-
 
 """
     FIXME: multiple asserts in single test
@@ -22,7 +21,7 @@ class DummyCup(Competition):
     def _end_of_stage(self) -> bool:
         return True
 
-    def _standing(self) -> Dict[Player, int]:
+    def _standing(self) -> dict[Player, int]:
         return {}
 
 

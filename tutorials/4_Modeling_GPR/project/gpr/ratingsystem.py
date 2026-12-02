@@ -1,5 +1,5 @@
 from rstt.ranking import KeyModel
-from rstt.stypes import SPlayer, RatingSystem
+from rstt.stypes import RatingSystem, SPlayer
 
 from .utils import LeagueSystem, Modes
 

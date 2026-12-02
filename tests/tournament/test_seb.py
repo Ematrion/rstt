@@ -1,8 +1,7 @@
 import pytest
 
-from rstt import Player, BetterWin, BTRanking
+from rstt import BetterWin, BTRanking, Player
 from rstt.scheduler.tournament.knockout import SingleEliminationBracket as SEB
-
 
 power = 8
 total = 2**power

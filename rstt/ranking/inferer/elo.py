@@ -1,6 +1,6 @@
-import rstt.utils.functions as uf
-
 from typeguard import typechecked
+
+import rstt.utils.functions as uf
 
 
 class Elo:

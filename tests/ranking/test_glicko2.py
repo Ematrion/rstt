@@ -1,11 +1,11 @@
-import pytest
 from collections import namedtuple
 
-from rstt import Player, Duel
-from rstt.ranking.standard import BasicGlicko2
-from rstt.ranking.rating import Glicko2Rating
-from rstt.solver import WIN, LOSE
+import pytest
 
+from rstt import Duel, Player
+from rstt.ranking.rating import Glicko2Rating
+from rstt.ranking.standard import BasicGlicko2
+from rstt.solver import LOSE, WIN
 
 GlickoParam = namedtuple("GlickoParam", "player, prior, posteriori")
 

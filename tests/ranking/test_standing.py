@@ -1,10 +1,9 @@
+from collections import namedtuple
+
 import pytest
 
-
 from rstt import Player
-from rstt.ranking import Standing, BTRanking
-
-from collections import namedtuple
+from rstt.ranking import BTRanking, Standing
 
 # TODO: add test for decorator, and decorated methods (sorting done properly)
 # FIXME: use fixture
@@ -149,7 +148,7 @@ def test_percentile():
     stand = Standing()
     stand.add(players, [player.level() for player in players])
     gt = BTRanking(players=players)
-    for i in range(0, 100):
+    for i in range(100):
         assert stand.percentile(gt[i]) == (i + 1) / 100 * 100.00
 
 

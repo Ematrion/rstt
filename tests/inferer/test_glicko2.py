@@ -1,8 +1,7 @@
 import pytest
 
-from rstt.ranking.rating import Glicko2Rating, GlickoRating
 from rstt.ranking.inferer import Glicko2
-
+from rstt.ranking.rating import Glicko2Rating, GlickoRating
 
 # Input
 rating = Glicko2Rating(1500, 200, 0.06)

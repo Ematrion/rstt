@@ -1,7 +1,6 @@
-from rstt import Ranking, RoundRobin, LogSolver
-from rstt.stypes import SPlayer, Solver
 
-from typing import Callable
+from rstt import LogSolver, Ranking, RoundRobin
+from rstt.stypes import Solver, SPlayer
 
 
 def regional_round_robins(

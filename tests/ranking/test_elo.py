@@ -1,9 +1,10 @@
-import pytest
 from collections import namedtuple
 
-from rstt import Player, Duel
+import pytest
+
+from rstt import Duel, Player
 from rstt.ranking.standard import BasicElo
-from rstt.solver import WIN, LOSE
+from rstt.solver import LOSE, WIN
 
 EloParam = namedtuple("EloParam", "player, prior, posteriori")
 

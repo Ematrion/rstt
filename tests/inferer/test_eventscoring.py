@@ -1,12 +1,19 @@
+import itertools
+
 import pytest
 
-from rstt import SingleEliminationBracket as SEB, DoubleEliminationBracket as DEB
-from rstt import RoundRobin, SwissBracket, SwissRound, Snake
-from rstt import Player, BetterWin, BTRanking
-
+from rstt import (
+    BetterWin,
+    BTRanking,
+    Player,
+    RoundRobin,
+    Snake,
+    SwissBracket,
+    SwissRound,
+)
+from rstt import DoubleEliminationBracket as DEB
+from rstt import SingleEliminationBracket as SEB
 from rstt.ranking.inferer import EventScoring
-
-import itertools
 
 
 @pytest.fixture

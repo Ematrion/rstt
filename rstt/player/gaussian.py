@@ -1,19 +1,19 @@
-from typing import Optional
+import random
+
 from typeguard import typechecked
 
 import rstt.config as cfg
-from .playerTVS import PlayerTVS
 
-import random
+from .playerTVS import PlayerTVS
 
 
 class GaussianPlayer(PlayerTVS):
     @typechecked
     def __init__(
         self,
-        name: Optional[str] = None,
-        mu: Optional[float] = None,
-        sigma: Optional[float] = None,
+        name: str | None = None,
+        mu: float | None = None,
+        sigma: float | None = None,
     ) -> None:
         """Player with a level following a gaussian distribution
 

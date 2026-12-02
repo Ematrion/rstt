@@ -1,9 +1,9 @@
+import copy
+
 import pytest
 
-from rstt import Duel, BetterWin
+from rstt import BetterWin, Duel
 from rstt.player.playerTVS import PlayerTVS
-
-import copy
 
 
 class DummyTVS(PlayerTVS):

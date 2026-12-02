@@ -1,5 +1,4 @@
-from rstt import Player, BTRanking, LogSolver, BasicElo
-from rstt import SingleEliminationBracket
+from rstt import BasicElo, BTRanking, LogSolver, Player, SingleEliminationBracket
 
 # some player
 population = Player.create(nb=16)

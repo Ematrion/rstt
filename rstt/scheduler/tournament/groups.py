@@ -4,17 +4,18 @@ Such tournament do not have a direct elimination process, but allows participant
 Groups usually have tables that track points to determine each participant achievements.
 """
 
-from typing import Dict
-
-from rstt import BetterWin
-from . import Competition
-from rstt.ranking.ranking import Ranking
-from rstt.stypes import Solver
-
-from rstt.utils import utils as uu, matching as um, competition as uc
+import math
 
 import numpy as np
-import math
+
+from rstt import BetterWin
+from rstt.ranking.ranking import Ranking
+from rstt.stypes import Solver
+from rstt.utils import competition as uc
+from rstt.utils import matching as um
+from rstt.utils import utils as uu
+
+from . import Competition
 
 
 class RoundRobin(Competition):
@@ -23,7 +24,7 @@ class RoundRobin(Competition):
         name: str,
         seeding: Ranking,
         solver: Solver = BetterWin(),
-        cashprize: Dict[int, float] = {},
+        cashprize: dict[int, float] = {},
     ):
         """Round-Robin Tournament
 
@@ -100,7 +101,7 @@ class SwissRound(RoundRobin):
         name: str,
         seeding: Ranking,
         solver: Solver = BetterWin(),
-        cashprize: Dict[int, float] = {},
+        cashprize: dict[int, float] = {},
     ):
         """Swiss Round
 

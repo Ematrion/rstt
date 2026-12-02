@@ -1,8 +1,6 @@
-from rstt import Player, BTRanking
-from rstt import SingleEliminationBracket as SEB
+from rstt import BTRanking, Player, RoundRobin, Snake, SwissBracket, SwissRound
 from rstt import DoubleEliminationBracket as DEB
-from rstt import Snake, SwissBracket, RoundRobin, SwissRound
-
+from rstt import SingleEliminationBracket as SEB
 
 # competitiors
 players = [Player(name=f"Player_{i}", level=i * 100) for i in range(16)]

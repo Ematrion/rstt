@@ -1,12 +1,12 @@
-from rstt.stypes import SPlayer, SMatch, RatingSystem
-from rstt.ranking import Ranking
-from rstt.ranking.observer import ObsTemplate
+from typing import Any
+
 import rstt.utils.observer as rou
+from rstt.ranking import Ranking
 
 # from rstt.ranking.observer.gameObserver import TEAMS, to_list_of_games, push_new_ratings
 from rstt.ranking.datamodel import GaussianModel
-
-from typing import Any
+from rstt.ranking.observer import ObsTemplate
+from rstt.stypes import RatingSystem, SMatch, SPlayer
 
 
 class OSGBG(ObsTemplate):

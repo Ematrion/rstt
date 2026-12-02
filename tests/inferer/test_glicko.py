@@ -1,7 +1,7 @@
 import pytest
 
-from rstt.ranking.rating import GlickoRating
 from rstt.ranking.inferer import Glicko
+from rstt.ranking.rating import GlickoRating
 
 # test on glicko formula
 glicko = Glicko()

@@ -1,7 +1,8 @@
+import random
+
 import pytest
 
-from rstt import Player, BasicElo
-import random
+from rstt import BasicElo, Player
 
 
 # --- FIXTURE -- #
@@ -26,7 +27,7 @@ def elo(players):
 @pytest.fixture
 def cycle_perm(total):
     permutation = []
-    for i in range(0, total):
+    for i in range(total):
         if i != total - 1:
             permutation.append(i + 1)
         else:
