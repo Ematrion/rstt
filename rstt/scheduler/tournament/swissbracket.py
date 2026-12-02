@@ -34,7 +34,7 @@ class SwissBracket(Competition):
         self,
         name: str,
         seeding: Ranking,
-        solver: Solver = None,
+        solver: Solver | None = None,
         matchings: dict[tuple[int, int], Shuffler] | None = None,
         seeders: dict[tuple[int, int], Seeder] | None = None,
         generators: dict[tuple[int, int], Generator] | None = None,
