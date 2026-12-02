@@ -32,7 +32,7 @@ class RoundRobin(Competition):
         the 'circle' algorithm illustrated `here <https://en.wikipedia.org/wiki/Round-robin_tournament#/media/File:Round-robin_tournament_10teams_en.png>`_.
 
         A simpl specification of the tournament reads like this:
-            - a total of n x (n-1) matche is played in n-1 rounds.
+            - a total of n x (n-1) / 2 matche is played in n-1 rounds.
             - each rounds every participants play exactly one opponent.
             - every players faces each others exactly once
             - standing is based on the player's matches scores.

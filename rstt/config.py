@@ -177,11 +177,11 @@ LOGSOLVER_LC = 400
 # --- Competition ---- #
 # -------------------- #
 
-# EventStanding Inferer
+# EventStanding Estimator
 EVENTSTANDING_DEFAULT_POINTS = {}
-"""Default points dictionary of :class:`rstt.ranking.inferer.EventStanding` when param 'default' is None.
+"""Default points dictionary of :class:`rstt.ranking.estimator.EventStanding` when param 'default' is None.
 
 The empty dictionary means that if you instanciate an EventStanding without providing a value for 'the default' parameter
-and later call the :func:`rstt.ranking.inferer.add_event` without providing a value for the 'points' parameter, you may aswell just not passan 'event' value.
-Or even not call the method at all as the corresponding added event will be ignored by the inferer. 
+and later call the :func:`rstt.ranking.estimator.add_event` without providing a value for the 'points' parameter, you may aswell just not passan 'event' value.
+Or even not call the method at all as the corresponding added event will be ignored by the estimator. 
 """

@@ -5,7 +5,7 @@ import rstt.utils.functions as uf
 
 class Elo:
     def __init__(self, k: float = 20.0, lc: float = 400.0, base: float = 10.0):
-        """Eo Inferer
+        """Eo Estimator
 
         Simple implementation based on `wikipedia <https://en.wikipedia.org/wiki/Elo_rating_system#Theory>`_
 

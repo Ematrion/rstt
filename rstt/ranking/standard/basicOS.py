@@ -53,7 +53,7 @@ class BasicOS(Ranking):
         Attributes
         ----------
         datamodel: :class:`rstt.ranking.datamodel.GaussianModel` (openskill.models.rating as rating type)
-        backend: an openskill model instance
+        estimator: an openskill model instance
         handler: :class:`rstt.ranking.standard.BasicOs.OSGBG`, which behaves as a GameByGame observer
 
 
@@ -82,7 +82,7 @@ class BasicOS(Ranking):
         super().__init__(
             name=name,
             datamodel=GaussianModel(factory=lambda x: model.rating(name=x.name())),
-            backend=model,
+            estimator=model,
             handler=OSGBG(),
             players=players,
         )
@@ -91,4 +91,4 @@ class BasicOS(Ranking):
         # TODO: provide a default implementation at the Ranking class level
         data = self.handler.extractor(game)
         data = self.handler.query(prior=self.datamodel, data=data)
-        return self.backend.predict_draw(teams=data[rou.TEAMS])
+        return self.estimator.predict_draw(teams=data[rou.TEAMS])

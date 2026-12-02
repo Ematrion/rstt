@@ -39,7 +39,7 @@ class GlobalRanking(Ranking):
                     Modes.League: KeyModel(default=league_elo),
                 },
             ),
-            backend=Elo(k=0, lc=lc),
+            estimator=Elo(k=0, lc=lc),
             handler=GlobalHandler(
                 dataset=self.dataset,
                 league_handler=LeagueGBG(ecosystem=self.ecosystem),
@@ -59,5 +59,5 @@ class GlobalRanking(Ranking):
 
         # ratings update
         self.handler.handle_observations(
-            infer=self.backend, datamodel=self.datamodel, *args, **kwargs
+            infer=self.estimator, datamodel=self.datamodel, *args, **kwargs
         )

@@ -1,6 +1,6 @@
 from rstt.ranking import Ranking
 from rstt.ranking.datamodel import KeyModel
-from rstt.ranking.inferer import Elo
+from rstt.ranking.estimator import Elo
 from rstt.ranking.observer import GameByGame
 from rstt.stypes import SPlayer
 
@@ -21,7 +21,7 @@ class BasicElo(Ranking):
         Attributes
         ----------
         datamodel: :class:`rstt.ranking.datamodel.KeyModel` (float as rating type)
-        backend: :class:`rstt.ranking.inferer.elo.Elo`
+        estimator: :class:`rstt.ranking.estimator.elo.Elo`
         handler: :class:`rstt.ranking.observer.GameByGame`
 
 
@@ -41,7 +41,7 @@ class BasicElo(Ranking):
         super().__init__(
             name=name,
             datamodel=KeyModel(default=default),
-            backend=Elo(k=k, lc=lc, base=base),
+            estimator=Elo(k=k, lc=lc, base=base),
             handler=GameByGame(),
             players=players,
         )

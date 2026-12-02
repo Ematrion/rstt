@@ -136,7 +136,7 @@ class Ranking:
         self,
         name: str,
         datamodel: RatingSystem,
-        backend: Inference,
+        estimator: Inference,
         handler: Observer,
         players: list[SPlayer] | None = None,
     ):
@@ -162,7 +162,7 @@ class Ranking:
             A name to identify the ranking
         datamodel : RatingSystem
             A container storing rating of players and providing an orinal() funtion to convert rating into floating values.
-        backend : Inference
+        estimator : Inference
             The 'math' behind the ranking system.
         handler : Observer
             A workflow handling the ranking update procedure
@@ -175,7 +175,7 @@ class Ranking:
 
         # fundamental notions of the Ranking Class
         self.standing = Standing()
-        self.backend = backend
+        self.estimator = estimator
         self.datamodel = datamodel
         self.handler = handler
 
@@ -469,7 +469,7 @@ class Ranking:
             However, sometimes it is relevant to do some ranking preprocessing before any rating updates.
             This would not always be possible to do inside the handle_observations method as the observer do not have access to all ranking attributes.
         """
-        self.handler.handle_observations(*args, infer=self.backend, datamodel=self.datamodel, **kwargs
+        self.handler.handle_observations(*args, infer=self.estimator, datamodel=self.datamodel, **kwargs
         )
 
     @set_equi

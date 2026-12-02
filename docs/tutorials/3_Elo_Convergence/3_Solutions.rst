@@ -36,16 +36,16 @@ entire notebook.
 RSTT provides a
 `BasicElo <https://rstt.readthedocs.io/en/latest/rstt.ranking.standard.html#module-rstt.ranking.standard.basicElo>`__
 ranking, using the
-`Elo <https://rstt.readthedocs.io/en/latest/rstt.ranking.inferer.html#module-rstt.ranking.inferer.elo>`__
+`Elo <https://rstt.readthedocs.io/en/latest/rstt.ranking.estimator.html#module-rstt.ranking.estimator.elo>`__
 rating system. You can verify that the implementation satisfies the
 model in the paper:
 
 -  (Eq. 1) & (Eq. 2) are implemented by the
-   `Elo.update_rating <https://rstt.readthedocs.io/en/latest/rstt.ranking.inferer.html#rstt.ranking.inferer.elo.Elo.update_rating>`__
+   `Elo.update_rating <https://rstt.readthedocs.io/en/latest/rstt.ranking.estimator.html#rstt.ranking.estimator.elo.Elo.update_rating>`__
    method.
 -  (Eq. 3) K=20 is commonly used, thus the default value in the package.
 -  (Eq. 9) is implemented by the
-   `Elo.expectedScore <https://rstt.readthedocs.io/en/latest/rstt.ranking.inferer.html#rstt.ranking.inferer.elo.Elo.expectedScore>`__
+   `Elo.expectedScore <https://rstt.readthedocs.io/en/latest/rstt.ranking.estimator.html#rstt.ranking.estimator.elo.Elo.expectedScore>`__
    method.
 
 .. code:: python
@@ -60,7 +60,7 @@ model in the paper:
     
     # illustrate the b function
     x = list(range(-500, 500))
-    y = [elo.backend.expectedScore(rating1=1000, rating2=1000-diff) for diff in x]
+    y = [elo.estimator.expectedScore(rating1=1000, rating2=1000-diff) for diff in x]
 
 
 .. code:: python
@@ -297,7 +297,7 @@ game results at once, hence (Eq. 35).
 
 The handler attribute of a ranking is responsible to format the
 ranking.update input (referred to ‘observations’) and call the
-ranking.backend.rate method to produce new ratings. The BasicElo ranking
+ranking.estimator.rate method to produce new ratings. The BasicElo ranking
 class uses the GameByGame Observer as default handler, i.e correspond to
 ‘update after each game’. The BatchGame calls the rate method with a
 player and its corresponding results in the input.
@@ -460,7 +460,7 @@ produced and processed. Afterwards, feel free to make adjustement.
 .. image:: 3_Elo_Convergence/output_18_0.png
 
 
-Distinction between data/handler/backend
+Distinction between data/handler/estimator
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Consider the ‘randoms games system’ case.
@@ -477,7 +477,7 @@ amount of data, is to specify 3 games per random rounds. In this
 scenario, using an elo rating system with a GameByGame or a BatchGame
 handler are different.
 
-**And the backend?** Well the math behind rating inference is distinct
+**And the estimator?** Well the math behind rating inference is distinct
 from the data procedure. You could test a GlickoRating system with a
 GameByGame or BatchGame Observer on random games or round-robins aswell.
 Do you want to add it in a comparative study?
@@ -675,7 +675,7 @@ Consensus Ranking Implementation
 The notion of ranking in RSTT has some sort of formal definition, it
 consist of: - A **standing**: an ordered list of (rank, player, points)
 - A **datamodel**: a mapping Player -> Rating. It also providal an
-ordinal(Rating) -> float function - A **backend**: A statistical
+ordinal(Rating) -> float function - A **estimator**: A statistical
 inference system so to speak, a function that produce Rating - A
 **handler**: We have already covered it, it is an input processor.
 
@@ -715,17 +715,17 @@ MatrixSolver.
     
     class MatrixRanking(Ranking):
         def __init__(self, name: str, solver: MatrixSolver):
-            backend = MatrixLevel(solver)
+            estimator = MatrixLevel(solver)
             super().__init__(name=name,
                              datamodel=KeyModel(default=0),
                              handler=PlayerChecker(),
-                             backend=backend,
+                             estimator=estimator,
                              players=list(solver.matrix.keys()))
     
             self.update()
             
         def forward(self, *args, **kwargs):
-            self.handler.handle_observations(players=self.players(), datamodel=self.datamodel, infer=self.backend)
+            self.handler.handle_observations(players=self.players(), datamodel=self.datamodel, infer=self.estimator)
 
 Task
 ^^^^

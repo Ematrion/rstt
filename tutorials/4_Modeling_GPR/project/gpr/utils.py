@@ -105,8 +105,8 @@ def get_event_infos(event: Event) -> EventInfos:
         )
 
 
-def set_event_importance(backend: Inference, infos: EventInfos):
-    """assuming an 'rstt.ranking.Elo' backend"""
+def set_event_importance(estimator: Inference, infos: EventInfos):
+    """assuming an 'rstt.ranking.Elo' estimator"""
     # get audience
     audience = AUDIENCE_MAPPING[infos.region]
     # get stage
@@ -114,7 +114,7 @@ def set_event_importance(backend: Inference, infos: EventInfos):
     # select proper Impact factore
     impact = IMPORTANCE[audience][stage]
     # adjust importance
-    backend.K = impact
+    estimator.K = impact
 
 
 def reset_ratings(datamodel: RatingSystem):

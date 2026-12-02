@@ -9,14 +9,14 @@ class PlayerChecker(ObsTemplate):
     def __init__(self):
         """Update Procedure based on Player's data
 
-        Iterate over a list of SPlayer, each triggering a inferer.rate()
+        Iterate over a list of SPlayer, each triggering a estimator.rate()
         call and the new ratings are instantly pushed in the datamodel.
         The assumption is that the player instance itself contains all
         the necessary informations to compute a rating.
 
         .. caution::
-            Prior ratings, stored in the datamodel, are ignored and not passed to the inferer.
-            The output of the inferer.rate defines the post ratings,
+            Prior ratings, stored in the datamodel, are ignored and not passed to the estimator.
+            The output of the estimator.rate defines the post ratings,
             which can introduce inconsistency in rating type for the datamodel.
 
         Observations
@@ -39,7 +39,7 @@ class PlayerChecker(ObsTemplate):
         Rating: any
             Game based observers make no assumption on ratings type.
 
-        Inferer.rate
+        Estimator.rate
         ------------
         player: SPlayer
         """

@@ -13,7 +13,7 @@ from rstt import (
 )
 from rstt import DoubleEliminationBracket as DEB
 from rstt import SingleEliminationBracket as SEB
-from rstt.ranking.inferer import EventScoring
+from rstt.ranking.estimator import EventScoring
 
 
 @pytest.fixture
@@ -93,20 +93,20 @@ def major_event(important_event):
 
 
 def test_rate_not_tracked_event(seb, deb, rr, sr, sb, snake):
-    inferer = EventScoring()
+    estimator = EventScoring()
     for event in [seb, deb, rr, sr, sb, snake]:
         for p in event.participants():
-            r = inferer.rate(p)
+            r = estimator.rate(p)
             assert r == pytest.approx(0.0, 0.0001)
 
 
 def test_rate_higher_place_higher_rating(seb, deb, rr, sr, snake):
-    inferer = EventScoring()
+    estimator = EventScoring()
     for event in [seb, deb, rr, sr, snake]:
-        inferer.add_event(event)
+        estimator.add_event(event)
         for p1, p2 in itertools.combinations(event.participants(), 2):
-            r1 = inferer.rate(p1)
-            r2 = inferer.rate(p2)
+            r1 = estimator.rate(p1)
+            r2 = estimator.rate(p2)
             s1 = event.standing()[p1]
             s2 = event.standing()[p2]
             if s1 > s2:
@@ -122,10 +122,10 @@ def test_rate_event_relevance(rr, minor_event, important_event, major_event):
     important = EventScoring()
     major = EventScoring()
 
-    inferers = [minor, important, major]
+    estimators = [minor, important, major]
     relevances = [minor_event, important_event, major_event]
-    for inferer, relevance in zip(inferers, relevances):
-        inferer.add_event(rr, relevance)
+    for estimator, relevance in zip(estimators, relevances):
+        estimator.add_event(rr, relevance)
 
     for player in rr.participants():
         rating_minor = minor.rate(player)
@@ -138,57 +138,57 @@ def test_rate_event_relevance(rr, minor_event, important_event, major_event):
 @pytest.mark.parametrize("nb", [1, 2, 3, 4, 5, 6])
 def test_more_event_more_point(gt, minor_event, nb):
     for i in range(1, nb + 1):
-        inferer = EventScoring(window_range=i, tops=i)
+        estimator = EventScoring(window_range=i, tops=i)
         for j in range(i + 1):
             cup = RoundRobin(f"More_Event_More_Point {i} - {j}", gt, BetterWin())
             cup.registration(gt.players())
             cup.run()
-            inferer.add_event(cup, minor_event)
+            estimator.add_event(cup, minor_event)
 
         for p in gt:
             target_points = sum(
                 [minor_event[achive.place] for achive in p.achievements()][-i:]
             )
-            assert target_points == inferer.rate(p)
+            assert target_points == estimator.rate(p)
 
 
 @pytest.mark.parametrize("nb", [1, 2, 3, 4, 5, 6])
 def test_rate_more_event_than_window(gt, minor_event, nb):
     # Like test_more_event_point with twice the amount of cup but the same window
     for i in range(1, 2 * nb + 1):
-        inferer = EventScoring(window_range=i, tops=i)
+        estimator = EventScoring(window_range=i, tops=i)
         for j in range(i + 1):
             cup = RoundRobin(f"More_Event_More_Point {i} - {j}", gt, BetterWin())
             cup.registration(gt.players())
             cup.run()
-            inferer.add_event(cup, minor_event)
+            estimator.add_event(cup, minor_event)
 
         for p in gt:
             target_points = sum(
                 [minor_event[achive.place] for achive in p.achievements()[-i:]]
             )
-            assert target_points == inferer.rate(p)
+            assert target_points == estimator.rate(p)
 
 
 @pytest.mark.parametrize("nb, tops", [(1, 1), (2, 1), (3, 2), (4, 2), (5, 2), (6, 5)])
 def test_rate_more_event_than_tops(gt, minor_event, nb, tops):
     for i in range(1, nb + 1):
-        inferer = EventScoring(window_range=i, tops=tops)
+        estimator = EventScoring(window_range=i, tops=tops)
         for j in range(i + 1):
             cup = RoundRobin(f"More_Event_More_Point {i} - {j}", gt, BetterWin())
             cup.registration(gt.players())
             cup.run()
-            inferer.add_event(cup, minor_event)
+            estimator.add_event(cup, minor_event)
 
         for p in gt:
             target_top = min(tops, j)
             target_points = minor_event[p.achievements()[0].place] * target_top
-            assert target_points == inferer.rate(p)
+            assert target_points == estimator.rate(p)
 
 
 def test_rate_players_not_in_event(seb, minor_event):
     untracked_players = Player.create(nb=10)
-    inferer = EventScoring(window_range=1, tops=1)
-    inferer.add_event(seb, minor_event)
+    estimator = EventScoring(window_range=1, tops=1)
+    estimator.add_event(seb, minor_event)
     for player in untracked_players:
-        assert inferer.rate(player) == 0
+        assert estimator.rate(player) == 0

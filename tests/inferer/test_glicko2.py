@@ -1,6 +1,6 @@
 import pytest
 
-from rstt.ranking.inferer import Glicko2
+from rstt.ranking.estimator import Glicko2
 from rstt.ranking.rating import Glicko2Rating, GlickoRating
 
 # Input

@@ -2,8 +2,8 @@ import pytest
 
 from rstt import BasicPlayer, GaussianPlayer
 
-# from rstt.ranking.inferer import PlayerLevel
-from rstt.ranking.inferer import PlayerLevel
+# from rstt.ranking.estimator import PlayerLevel
+from rstt.ranking.estimator import PlayerLevel
 
 """
 NOT Backward Compatible.

@@ -28,7 +28,7 @@ class GameByGame(ObsTemplate):
         Rating: any
             Game based observers make no assumption on ratings type.
 
-        Inferer.rate
+        Estimator.rate
         ------------
         teams : list[list[SPlayer]]
         scores : list[float]
@@ -73,7 +73,7 @@ class BatchGame(ObsTemplate):
         Rating: any
             Game based observers make no assumption on ratings type.
 
-        Inferer.rate
+        Estimator.rate
         ------------
         teams : list[list[SPlayer]]
         scores : list[float]

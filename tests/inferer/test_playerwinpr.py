@@ -3,8 +3,8 @@ import pytest
 import rstt.config as cfg
 from rstt import BetterWin, Duel, Player
 
-# from rstt.ranking.inferer import PlayerWinPRC
-from rstt.ranking.inferer import PlayerWinPRC
+# from rstt.ranking.estimator import PlayerWinPRC
+from rstt.ranking.estimator import PlayerWinPRC
 
 
 @pytest.fixture

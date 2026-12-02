@@ -1,46 +1,46 @@
-rstt.ranking.inferer package
+rstt.ranking.estimator package
 ============================
 
 
 Submodules
 ----------
 
-rstt.ranking.inferer.elo module
+rstt.ranking.estimator.elo module
 -------------------------------
 
-.. automodule:: rstt.ranking.inferer.elo
+.. automodule:: rstt.ranking.estimator.elo
    :members:
    :undoc-members:
    :show-inheritance:
 
-rstt.ranking.inferer.glicko module
+rstt.ranking.estimator.glicko module
 ----------------------------------
 
-.. automodule:: rstt.ranking.inferer.glicko
+.. automodule:: rstt.ranking.estimator.glicko
    :members:
    :undoc-members:
    :show-inheritance:
 
-rstt.ranking.inferer.playerlevel module
+rstt.ranking.estimator.playerlevel module
 ---------------------------------------
 
-.. automodule:: rstt.ranking.inferer.playerlevel
+.. automodule:: rstt.ranking.estimator.playerlevel
    :members:
    :undoc-members:
    :show-inheritance:
 
-rstt.ranking.inferer.playerwinprc module
+rstt.ranking.estimator.playerwinprc module
 ----------------------------------------
 
-.. automodule:: rstt.ranking.inferer.playerwinprc
+.. automodule:: rstt.ranking.estimator.playerwinprc
    :members:
    :undoc-members:
    :show-inheritance:
 
-rstt.ranking.inferer.eventscoring module
+rstt.ranking.estimator.eventscoring module
 ----------------------------------------
 
-.. automodule:: rstt.ranking.inferer.eventscoring 
+.. automodule:: rstt.ranking.estimator.eventscoring 
    :members:
    :undoc-members:
    :show-inheritance:
@@ -48,7 +48,7 @@ rstt.ranking.inferer.eventscoring module
 Module contents
 ---------------
 
-.. automodule:: rstt.ranking.inferer
+.. automodule:: rstt.ranking.estimator
     :members:
     :undoc-members:
     :show-inheritance:

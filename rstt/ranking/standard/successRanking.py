@@ -2,7 +2,7 @@ import warnings
 
 from rstt.ranking import Ranking
 from rstt.ranking.datamodel import KeyModel
-from rstt.ranking.inferer import EventScoring
+from rstt.ranking.estimator import EventScoring
 from rstt.ranking.observer import PlayerChecker
 from rstt.stypes import Event, SPlayer
 
@@ -10,7 +10,7 @@ from rstt.stypes import Event, SPlayer
     TODO: Redesign the ranking concepts
         - ratings as list of achievements
         - KeyModel.ordinal to compute the points (currently EventStanding.rate)
-        - backend extracting the relevant achievements of players
+        - estimator extracting the relevant achievements of players
         - where goes the  'EventDataSet' component ?
 """
 
@@ -33,7 +33,7 @@ class SuccessRanking(Ranking):
         Attributes
         ----------
         datamodel: :class:`rstt.ranking.datamodel.KeyModel` (int as rating)
-        backend: :class:`rstt.ranking.inferer.EventScoring`
+        estimator: :class:`rstt.ranking.estimator.EventScoring`
         handler: :class:`rstt.ranking.observer.PlayerChecker`
 
         Parameters
@@ -62,7 +62,7 @@ class SuccessRanking(Ranking):
         super().__init__(
             name=name,
             datamodel=KeyModel(template=int),
-            backend=EventScoring(window_range=window_range, tops=tops, default=default),
+            estimator=EventScoring(window_range=window_range, tops=tops, default=default),
             handler=PlayerChecker(),
             players=players,
         )
@@ -76,11 +76,11 @@ class SuccessRanking(Ranking):
     ):
         # TODO: good docstring explaining valid inputs
         if event:
-            self.backend.add_event(event=event, relevance=relevance)
+            self.estimator.add_event(event=event, relevance=relevance)
         if events and relevances:
             for item in events:
-                self.backend.add_event(event, relevances[item.name()])
+                self.estimator.add_event(event, relevances[item.name()])
 
         self.handler.handle_observations(
-            infer=self.backend, datamodel=self.datamodel, players=self.players()
+            infer=self.estimator, datamodel=self.datamodel, players=self.players()
         )

@@ -4,7 +4,7 @@ from typing import Any
 import rstt.utils.observer as uo
 from rstt.game import Duel
 from rstt.ranking.datamodel import GaussianModel
-from rstt.ranking.inferer import Glicko, Glicko2
+from rstt.ranking.estimator import Glicko, Glicko2
 from rstt.ranking.observer import BatchGame
 from rstt.ranking.ranking import Ranking, get_disamb
 from rstt.ranking.rating import Glicko2Rating, GlickoRating
@@ -41,7 +41,7 @@ class BasicGlicko(Ranking):
         Attributes
         ----------
         datamodel: :class:`rstt.ranking.datamodel.GaussianModel` (:class:`rstt.ranking.rating.GlickoRating as rating)
-        backend: :class:`rstt.ranking.inferer.Glicko` as backend
+        estimator: :class:`rstt.ranking.estimator.Glicko` as estimator
         handler :class:`rstt.ranking.observer.BatchGame` as handler
 
 
@@ -63,7 +63,7 @@ class BasicGlicko(Ranking):
         super().__init__(
             name=name,
             datamodel=GaussianModel(default=GlickoRating(mu, sigma)),
-            backend=Glicko(minRD, maxRD, c, q, lc),
+            estimator=Glicko(minRD, maxRD, c, q, lc),
             handler=BatchGame(),
             players=players,
         )
@@ -77,11 +77,11 @@ class BasicGlicko(Ranking):
         # TODO: check which player iterator to use
         for player in self:
             rating = self.datamodel.get(player)
-            rating.sigma = self.backend.prePeriod_RD(rating)
+            rating.sigma = self.estimator.prePeriod_RD(rating)
 
     def forward(self, *args, **kwargs):
         self.__step1()
-        self.handler.handle_observations(*args, infer=self.backend, datamodel=self.datamodel, **kwargs
+        self.handler.handle_observations(*args, infer=self.estimator, datamodel=self.datamodel, **kwargs
         )
 
 
@@ -105,7 +105,7 @@ class BasicGlicko2(Ranking):
         ----------
         rating: :class:`rstt.ranking.rating.Glicko2Rating`
         datamodel: :class:`rstt.ranking.datamodel.GaussianModel`
-        backend: :class:`rstt.ranking.inferer.Glicko2` as Inference
+        estimator: :class:`rstt.ranking.estimator.Glicko2` as Inference
         handler :class:`rstt.ranking.observer.BatchGame` as Observer
 
 
@@ -136,7 +136,7 @@ class BasicGlicko2(Ranking):
             datamodel=GaussianModel(
                 default=Glicko2Rating(mu=mu, sigma=sigma, volatility=volatility)
             ),
-            backend=Glicko2(tau=tau, mu=mu, epsilon=epsilon),
+            estimator=Glicko2(tau=tau, mu=mu, epsilon=epsilon),
             handler=BatchGame(),
             players=players,
         )
@@ -149,7 +149,7 @@ class BasicGlicko2(Ranking):
         """Estimate System Tau value
 
 
-        Placeholder for tau estimator function. The returned value of this method is assigned to the backend Glicko2 tau value during the forward() execution.
+        Placeholder for tau estimator function. The returned value of this method is assigned to the estimator Glicko2 tau value during the forward() execution.
         The provided implementation let a user pass the tau value via the update() call.
 
         .. note::
@@ -167,7 +167,7 @@ class BasicGlicko2(Ranking):
             the system new tau.
         """
         # !!! Specification missing -> No system modification
-        return tau if tau else self.backend.tau
+        return tau if tau else self.estimator.tau
 
     def _adjust_unactive_player_RD(self, games: list[Duel]) -> None:
         """Adjust rating deviation of players
@@ -197,10 +197,10 @@ class BasicGlicko2(Ranking):
         for player in unactives:
             # get rating
             rating = self.datamodel.get(player)
-            scaled_rating = self.backend._step2(rating)
+            scaled_rating = self.estimator._step2(rating)
 
             # update phi
-            phi = self.backend._step6(scaled_rating.sigma, scaled_rating.volatility)
+            phi = self.estimator._step6(scaled_rating.sigma, scaled_rating.volatility)
 
             # scale back
             _, post_rd = self._step8(mu_prime=scaled_rating.mu, phi_prime=phi)
@@ -221,9 +221,9 @@ class BasicGlicko2(Ranking):
         self._adjust_unactive_player_RD(*args, **kwargs)
 
         # adjust tau
-        self.backend._step1(self._estimate_tau(*args, **kwargs))
+        self.estimator._step1(self._estimate_tau(*args, **kwargs))
 
         # process games
         self.handler.handle_observations(
-            *args, infer=self.backend, datamodel=self.datamodel, **kwargs
+            *args, infer=self.estimator, datamodel=self.datamodel, **kwargs
         )

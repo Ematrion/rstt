@@ -6,7 +6,7 @@ from rstt.stypes import SPlayer
 
 class PlayerWinPRC:
     def __init__(self, default: float = -1.0, scope: int = np.iinfo(np.int32).max):
-        """Inferer based on Player win rate
+        """Estimator based on Player win rate
 
 
         Parameters

@@ -185,7 +185,7 @@ class Inference(Protocol):
     """Inference Interface
 
     Runtime_checkable Protocol responsible to estimate the level of SPlayer. Inference is a core component of :class:`rstt.ranking.ranking.Ranking`.
-    Examples are :class:`rstt.ranking.inferer.Elo` or :class:`rstt.ranking.inferer.EventStanding`.
+    Examples are :class:`rstt.ranking.estimator.Elo` or :class:`rstt.ranking.estimator.EventStanding`.
     """
 
     # NOTE: name inspiration: https://en.wikipedia.org/wiki/Statistical_inference
@@ -198,7 +198,7 @@ class Inference(Protocol):
 
         .. note::
             For devellopers: The type-signature of the rate method is a 'contract' with the other components of a Ranking instance, namely a :class:`rstt.stypes.Observer` instance.
-            For example if the ranking uses a :class:`rstt.ranking.observer.GameByGame` Observer, then the inferer.rate() method should accept a List[Rating] and either a Score or a List[int] as parameters.
+            For example if the ranking uses a :class:`rstt.ranking.observer.GameByGame` Observer, then the estimator.rate() method should accept a List[Rating] and either a Score or a List[int] as parameters.
             The GameByGame expect a List[Rating] as return value. The type of Rating has to be compatible with the :class:`rstt.stypes.RatingSystem` of the Ranking.
 
         Parameters:

@@ -170,7 +170,7 @@ class LogSolver(ScoreProb):
             The constant in the logistic function, by default 400
 
         .. note::
-            Default constant in the RSTT package ensure that the LogSolver probabilities matches the expected Score by :class:`rstt.ranking.inferer.Elo`.
+            Default constant in the RSTT package ensure that the LogSolver probabilities matches the expected Score by :class:`rstt.ranking.estimator.Elo`.
             Which means that perfectly accurate predictions are possible when combining both in simulation.
         """
         super().__init__(scores=[WIN, LOSE], func=self.__probabilities)

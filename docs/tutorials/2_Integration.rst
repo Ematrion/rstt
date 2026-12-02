@@ -42,7 +42,7 @@ RECOMMANDED
     from rstt.ranking import KeyModel, Elo, GameByGame
     
     # Ambiguity between core design elements and parameters. Is the handler a tunable parameter of the ranking?
-    Ranking(name='elo', datamodel=KeyModel(default=1000), backend=Elo(k=20), handler=GameByGame())
+    Ranking(name='elo', datamodel=KeyModel(default=1000), estimator=Elo(k=20), handler=GameByGame())
 
 
 
@@ -69,7 +69,7 @@ comparative studies.
             # The standing component provided in the super() init.
             super().__init__(name=name,
                              datamodel=KeyModel(default=default_rating), # RatingSystem
-                             backend=Elo(k=k), # Inference
+                             estimator=Elo(k=k), # Inference
                              handler=GameByGame()) # Observer
 
 1.3 Run illustration
@@ -218,13 +218,13 @@ need to overide it.
     
 
 
-2.2 Ranking.backend: stypes.Inference
+2.2 Ranking.estimator: stypes.Inference
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Inference is defined as a Protocol and typechecked in the RSTT package.
 Anything that provide a .rate() method fits the bill. Openskill.models
 have all a .rate method thus are RSTT.stypes.Inference and can directly
-be passed to a ranking class as backend. Nothing to do. Cool!
+be passed to a ranking class as estimator. Nothing to do. Cool!
 
 This is not always the case. You can however write a simple class with a
 rate method that wrapps the rate process of a system to intergrate.
@@ -246,8 +246,8 @@ In a majority of cases, the handle_observations perform the following
 steps: 1) Format the update inputs. The inputs are referred as
 ‘observations’. They justify a change of ranking state. 2) Extract from
 the observations the relevant information 3) Query the datamodel for the
-corresponding *prior* ratings 4) Call the backend.rate method with
-correct arguments 5) Interpret the backend.rate return values 6) Push
+corresponding *prior* ratings 4) Call the estimator.rate method with
+correct arguments 5) Interpret the estimator.rate return values 6) Push
 the *posteriori* ratings to the datamodel
 
 We want to input a list of RSTT.stypes.SMatch. We already have workedk
@@ -326,7 +326,7 @@ openskill.models object. And then it is ready to be used.
     # Openskill class
     class OpenSkill(Ranking):
         def __init__(self, name: str, model):
-            super().__init__(name=name, datamodel=OSRatings(model), backend=model, handler=OSHandler())
+            super().__init__(name=name, datamodel=OSRatings(model), estimator=model, handler=OSHandler())
     
     # OS Instance
     os = OpenSkill('OpenSkill', model)
@@ -541,7 +541,7 @@ outcome based on a score probability.
     # OpenSkill Solver
     class OSS(ScoreProb):
         def __init__(self, os: OpenSkill):
-            self.model = os.backend
+            self.model = os.estimator
             self.ratings = os.datamodel
             
             # NOTE: WIN is an alias for player1 wins; LOSE if an alias for player1 lose, i.e player2 wins

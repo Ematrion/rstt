@@ -1,7 +1,7 @@
 import pytest
 
 from rstt import BTRanking, Duel, LogSolver, Player, RoundRobin
-from rstt.ranking.inferer import Elo, Glicko
+from rstt.ranking.estimator import Elo, Glicko
 from rstt.ranking.observer import GameByGame
 
 # Observer to test

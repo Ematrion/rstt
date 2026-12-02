@@ -6,7 +6,7 @@ Standing is based on 'how far' the competitors go.
 
 import math
 from collections.abc import Callable
-from enum import StrEnum
+from enum import Enum
 from typing import Protocol
 
 from typeguard import typechecked
@@ -95,7 +95,7 @@ class SingleEliminationBracket(Competition):
         return standing
 
 
-class Bracket(StrEnum):
+class Bracket(Enum):
     UPPER = "Upper"
     INJECTOR = "Injector"
     LOWER = "Lower"

@@ -2,7 +2,7 @@ import numpy as np
 
 from rstt.ranking import Ranking
 from rstt.ranking.datamodel import KeyModel
-from rstt.ranking.inferer import PlayerLevel, PlayerWinPRC
+from rstt.ranking.estimator import PlayerLevel, PlayerWinPRC
 from rstt.ranking.observer import PlayerChecker
 from rstt.stypes import SPlayer
 
@@ -19,7 +19,7 @@ class BTRanking(Ranking):
         Attributes
         ----------
         datamodel: :class:`rstt.ranking.datamodel.KeyModel` (float as rating type)
-        backend: :class:`rstt.ranking.inferer.PlayerLevel`
+        estimator: :class:`rstt.ranking.estimator.PlayerLevel`
         handler: :class:`rstt.ranking.observer.PlayerChecker`
 
 
@@ -36,7 +36,7 @@ class BTRanking(Ranking):
         super().__init__(
             name=name,
             datamodel=KeyModel(factory=lambda x: x.level()),
-            backend=PlayerLevel(),
+            estimator=PlayerLevel(),
             handler=PlayerChecker(),
             players=players,
         )
@@ -59,7 +59,7 @@ class WinRate(Ranking):
         Attributes
         ----------
         datamodel :class:`rstt.ranking.datamodel.KeyModel` (float as rating)
-        backend :class:`rstt.ranking.inferer.PlayerWinPRC`
+        estimator :class:`rstt.ranking.estimator.PlayerWinPRC`
         handler :class:`rstt.ranking.observer.PlayerChecker`
 
 
@@ -75,7 +75,7 @@ class WinRate(Ranking):
         super().__init__(
             name,
             datamodel=KeyModel(default=default),
-            backend=PlayerWinPRC(default=default, scope=scope),
+            estimator=PlayerWinPRC(default=default, scope=scope),
             handler=PlayerChecker(),
             players=players,
         )
@@ -84,5 +84,5 @@ class WinRate(Ranking):
 
     def forward(self, *args, **kwargs):
         self.handler.handle_observations(
-            datamodel=self.datamodel, infer=self.backend, players=self.players()
+            datamodel=self.datamodel, infer=self.estimator, players=self.players()
         )

@@ -1,4 +1,4 @@
-"""Modules for Inferer
+"""Modules for Estimator
 It include impleentation of the Elo and Glicko rating system
 """
 

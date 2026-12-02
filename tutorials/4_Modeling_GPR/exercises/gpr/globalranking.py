@@ -9,7 +9,7 @@ class GlobalRanking(Ranking):
         super().__init__(
             name,
             datamodel=RegionalRatings(...),
-            backend=GPRElo(...),
+            estimator=GPRElo(...),
             handler=GlobalHandler(...),
             players=players,
         )

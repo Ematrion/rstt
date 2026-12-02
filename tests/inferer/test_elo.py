@@ -1,7 +1,7 @@
 import pytest
 
-# from rstt.ranking.inferer import Elo
-from rstt.ranking.inferer import Elo
+# from rstt.ranking.estimator import Elo
+from rstt.ranking.estimator import Elo
 
 """
 Test based on:

@@ -16,15 +16,15 @@ class Glicko:
         q: float = math.log(10) / 400,
         lc: int = 400,
     ):
-        """Glicko Inferer
+        """Glicko Estimator
 
-        The `Glicko <https://en.wikipedia.org/wiki/Glicko_rating_system>`_ rating system is often described as an improvement of :class:`rstt.ranking.inferer.Elo`.
+        The `Glicko <https://en.wikipedia.org/wiki/Glicko_rating_system>`_ rating system is often described as an improvement of :class:`rstt.ranking.estimator.Elo`.
         here, the implementation is based on Dr. Mark E. Glickman `description <https://www.glicko.net/glicko/glicko.pdf>`_.
 
         .. note::
-            The source paper gives more instruction (notion of rating period) than what an Inferer class should do in RSTT.
+            The source paper gives more instruction (notion of rating period) than what an Estimator class should do in RSTT.
             Step1, for example is implemented by the :class:`rstt.ranking.standard.BasicGlicko`
-            because it is related to the usage of the system, rather than what the Inferer does.
+            because it is related to the usage of the system, rather than what the Estimator does.
 
         .. warning::
             There is no type-checker support for 'Glicko ratings'.
@@ -43,7 +43,7 @@ class Glicko:
         q : float, optional
             No idea what it represent, feel free to play arround, by default math.log(10, math.e)/400
         lc : int, optional
-            Logistic constant similar to the one in :class:`rstt.rnaking.inferer.Elo`, by default 400
+            Logistic constant similar to the one in :class:`rstt.rnaking.estimator.Elo`, by default 400
         """
 
         # model constant

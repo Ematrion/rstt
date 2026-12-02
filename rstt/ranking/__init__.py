@@ -2,7 +2,7 @@
 
 from . import rating
 from .datamodel import GaussianModel, KeyModel
-from .inferer import Elo, EventScoring, Glicko, PlayerLevel, PlayerWinPRC
+from .estimator import Elo, EventScoring, Glicko, PlayerLevel, PlayerWinPRC
 from .observer import BatchGame, GameByGame, NoHandling, PlayerChecker
 from .ranking import Ranking
 from .standard import (

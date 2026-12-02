@@ -8,7 +8,7 @@ Subpackages
    :maxdepth: 4
 
    rstt.ranking.observer
-   rstt.ranking.inferer
+   rstt.ranking.estimator
    rstt.ranking.standard
 
 Submodules
