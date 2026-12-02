@@ -2,7 +2,7 @@ import math
 from typing import Any
 
 import rstt.utils.observer as uo
-from rstt import Duel
+from rstt.game import Duel
 from rstt.ranking.datamodel import GaussianModel
 from rstt.ranking.inferer import Glicko, Glicko2
 from rstt.ranking.observer import BatchGame

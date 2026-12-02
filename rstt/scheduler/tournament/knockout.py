@@ -6,14 +6,12 @@ Standing is based on 'how far' the competitors go.
 
 import math
 from collections.abc import Callable
-import math
-from collections.abc import Callable
 from enum import StrEnum
 from typing import Protocol
 
 from typeguard import typechecked
 
-from rstt import Duel
+from rstt.game import Duel
 from rstt.ranking.ranking import Ranking
 from rstt.stypes import Solver, SPlayer
 from rstt.utils import competition as uc

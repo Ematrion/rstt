@@ -2,7 +2,7 @@
 
 from typeguard import typechecked
 
-from rstt import Duel
+from rstt.game import Duel
 from rstt.ranking.ranking import Ranking
 from rstt.stypes import Evaluator, Generator, Seeder, Shuffler, Solver, SPlayer
 from rstt.utils import competition as uc
@@ -14,21 +14,16 @@ from . import Competition
 
 class DummyParam(Shuffler, Seeder, Evaluator):
     def rearange(status: list[int]) -> list[int]:
-    def rearange(status: list[int]) -> list[int]:
         return status
 
-    def seed(players: list[SPlayer], *args, **kwargs) -> list[SPlayer]:
     def seed(players: list[SPlayer], *args, **kwargs) -> list[SPlayer]:
         return players
 
     def generate(
         status: list[int] | list[SPlayer],
     ) -> list[int] | list[SPlayer]:
-        status: list[int] | list[SPlayer],
-    ) -> list[int] | list[SPlayer]:
         return um.ruban(status)
-
-    def eval(options: list[list[SPlayer]], *args, **kwargs) -> list[list[SPlayer]]:
+    
     def eval(options: list[list[SPlayer]], *args, **kwargs) -> list[list[SPlayer]]:
         return options
 
@@ -48,7 +43,6 @@ class SwissBracket(Competition):
         def_seeder: Seeder = DummyParam,
         def_generator: Generator = DummyParam,
         def_evaluator: Evaluator = DummyParam,
-        cashprize: dict[int, float] | None = None,
         cashprize: dict[int, float] | None = None,
     ):
         """The Swiss Bracket

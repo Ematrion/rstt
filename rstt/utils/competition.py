@@ -2,7 +2,7 @@ import warnings
 
 from typeguard import typechecked
 
-from rstt import Duel
+from rstt.game import Duel
 from rstt.stypes import SPlayer
 
 

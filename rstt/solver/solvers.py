@@ -10,7 +10,7 @@ from typeguard import typechecked
 
 import rstt.config as cfg
 import rstt.utils.functions as uf
-from rstt import Duel
+from rstt.game import Duel
 from rstt.stypes import Score
 
 """

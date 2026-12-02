@@ -4,7 +4,7 @@ from typing import Any
 
 from typeguard import typechecked
 
-from rstt import Duel
+from rstt.game import Duel
 from rstt.stypes import Event, RatingSystem, SMatch, SPlayer
 
 # --- Observation's Data --- #

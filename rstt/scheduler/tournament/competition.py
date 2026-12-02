@@ -4,7 +4,7 @@ from collections import defaultdict
 from typeguard import typechecked
 
 import rstt.utils.utils as uu
-from rstt import BetterWin, Duel
+from rstt.solver.solvers import BetterWin, Duel
 from rstt.ranking.ranking import Ranking
 from rstt.stypes import Achievement, Solver, SPlayer
 

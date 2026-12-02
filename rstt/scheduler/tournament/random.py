@@ -1,13 +1,10 @@
 import random
 
-import random
-
 from typeguard import typechecked
 
 from rstt.ranking.ranking import Ranking
 from rstt.stypes import Solver
 
-from .groups import RoundRobin
 from .groups import RoundRobin
 
 

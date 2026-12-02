@@ -11,7 +11,7 @@ from typing import Any
 
 from typeguard import typechecked
 
-from rstt import BasicPlayer
+from rstt.player import BasicPlayer
 from rstt.stypes import SPlayer
 
 

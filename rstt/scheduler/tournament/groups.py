@@ -7,9 +7,7 @@ Groups usually have tables that track points to determine each participant achie
 import math
 
 import numpy as np
-import math
 
-import numpy as np
 
 from rstt.ranking.ranking import Ranking
 from rstt.stypes import Solver

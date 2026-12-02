@@ -6,7 +6,7 @@ from typeguard import typechecked
 
 import rstt.config as cfg
 import rstt.utils.functions as uf
-from rstt.player import Player
+from .player import Player
 from rstt.stypes import SMatch
 
 
