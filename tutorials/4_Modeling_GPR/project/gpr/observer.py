@@ -1,15 +1,15 @@
 from rstt import Duel
 from rstt.ranking import GameByGame
-from rstt.stypes import SMatch, Observer, Inference, RatingSystem
+from rstt.stypes import Inference, Observer, RatingSystem, SMatch
 
+from .ratingsystem import RegionalRatings
 from .utils import (
     GameHistory,
     LeagueSystem,
+    Modes,
     get_event_infos,
     set_event_importance,
-    Modes,
 )
-from .ratingsystem import RegionalRatings
 
 
 class GlobalHandler(Observer):

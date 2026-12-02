@@ -1,4 +1,4 @@
-from .ratingsystem import RegionalRatings
+from .globalranking import GlobalRanking
 from .inference import GPRElo
 from .observer import GlobalHandler
-from .globalranking import GlobalRanking
+from .ratingsystem import RegionalRatings

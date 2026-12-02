@@ -4,19 +4,20 @@ Such tournament do have a strict elimination process and losing participants are
 Standing is based on 'how far' the competitors go.
 """
 
-from typing import Callable, Protocol
+import math
+from collections.abc import Callable
 from enum import StrEnum
+from typing import Protocol
+
 from typeguard import typechecked
 
+from rstt import BetterWin, Duel
+from rstt.ranking.ranking import Ranking
+from rstt.stypes import Solver, SPlayer
+from rstt.utils import competition as uc
+from rstt.utils import utils as uu
 
 from . import Competition
-from rstt.ranking.ranking import Ranking
-from rstt import BetterWin, Duel
-from rstt.stypes import Solver, SPlayer
-
-from rstt.utils import utils as uu, matching as um, competition as uc
-
-import math
 
 
 def balanced_tree(rounds):

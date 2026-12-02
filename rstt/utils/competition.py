@@ -1,19 +1,18 @@
-from typing import List
+import warnings
+
 from typeguard import typechecked
 
 from rstt import Duel
 from rstt.stypes import SPlayer
 
-import warnings
-
 
 @typechecked
-def playersToDuel(players: List[SPlayer]) -> List[Duel]:
+def playersToDuel(players: list[SPlayer]) -> list[Duel]:
     return [Duel(players[2 * i], players[2 * i + 1]) for i in range(len(players) // 2)]
 
 
 @typechecked
-def new_matchup(game: Duel, games: List[Duel], symetric: bool = True) -> bool:
+def new_matchup(game: Duel, games: list[Duel], symetric: bool = True) -> bool:
     p1, p2 = game.player1(), game.player2()
     confrontations = [(duel.player1(), duel.player2()) for duel in games]
     if (p1, p2) in confrontations:
@@ -25,8 +24,8 @@ def new_matchup(game: Duel, games: List[Duel], symetric: bool = True) -> bool:
 
 @typechecked
 def find_valid_draw(
-    draws: List[List[Duel]], games: List[Duel], symetric: bool = True
-) -> List[Duel]:
+    draws: list[list[Duel]], games: list[Duel], symetric: bool = True
+) -> list[Duel]:
     # !!! symetric -> valid_draw(...) -> new_matchup(...)
     # avoid side-effect (usage of .pop)
     draws = [option for option in draws]
@@ -51,7 +50,7 @@ def find_valid_draw(
 
 
 @typechecked
-def valid_draw(draw: List[Duel], games: List[Duel]) -> bool:
+def valid_draw(draw: list[Duel], games: list[Duel]) -> bool:
     for game in draw:
         if not new_matchup(game, games):
             return False

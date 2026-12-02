@@ -1,11 +1,12 @@
+import random
+
 from typeguard import typechecked
 
-from .groups import RoundRobin
-from rstt.ranking.ranking import Ranking
 from rstt import BetterWin
+from rstt.ranking.ranking import Ranking
 from rstt.stypes import Solver
 
-import random
+from .groups import RoundRobin
 
 
 class RandomRound(RoundRobin):

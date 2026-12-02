@@ -1,14 +1,14 @@
-from typing import Optional
+
 from typeguard import typechecked
 
-from rstt.stypes import SPlayer, Score
 import rstt.config as cfg
+from rstt.stypes import Score, SPlayer
 
 
 class Match:
     @typechecked
     def __init__(
-        self, teams: list[list[SPlayer]], tracking: Optional[bool] = None
+        self, teams: list[list[SPlayer]], tracking: bool | None = None
     ) -> None:
         """Match base Class
 
@@ -217,7 +217,7 @@ class Match:
 
 class Duel(Match):
     def __init__(
-        self, player1: SPlayer, player2: SPlayer, tracking: Optional[bool] = None
+        self, player1: SPlayer, player2: SPlayer, tracking: bool | None = None
     ) -> None:
         """Duel class
 

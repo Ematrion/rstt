@@ -1,6 +1,6 @@
-from rstt import Duel, ScoreProb, WIN, LOSE
+from collections.abc import Callable
 
-from typing import Callable
+from rstt import LOSE, WIN, Duel, ScoreProb
 
 
 class LoLSolver(ScoreProb):

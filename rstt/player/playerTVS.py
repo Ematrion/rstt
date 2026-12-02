@@ -1,20 +1,18 @@
-from typing import List, Optional
-from typeguard import typechecked
-
 import abc
-
-import rstt.config as cfg
-from rstt.stypes import SMatch
-from rstt.player import Player
-import rstt.utils.functions as uf
+import random
 
 import numpy as np
-import random
+from typeguard import typechecked
+
+import rstt.config as cfg
+import rstt.utils.functions as uf
+from rstt.player import Player
+from rstt.stypes import SMatch
 
 
 class PlayerTVS(Player, metaclass=abc.ABCMeta):
     def __init__(
-        self, name: Optional[str] = None, level: Optional[float] = None
+        self, name: str | None = None, level: float | None = None
     ) -> None:
         """Player with time varying level.
 
@@ -35,7 +33,7 @@ class PlayerTVS(Player, metaclass=abc.ABCMeta):
         self._Player__games = [None]
 
     # --- getter --- #
-    def level_history(self) -> List[float]:
+    def level_history(self) -> list[float]:
         """Getter for the player's level's evolution.
 
         Returns
@@ -136,10 +134,10 @@ class ExponentialPlayer(PlayerTVS):
     @typechecked
     def __init__(
         self,
-        name: Optional[str] = None,
-        start: Optional[float] = None,
-        final: Optional[float] = None,
-        tau: Optional[float] = None,
+        name: str | None = None,
+        start: float | None = None,
+        final: float | None = None,
+        tau: float | None = None,
     ):
         """Player with a level that tends to a final value.
 
@@ -199,11 +197,11 @@ class LogisticPlayer(PlayerTVS):
     @typechecked
     def __init__(
         self,
-        name: Optional[str] = None,
-        start: Optional[float] = None,
-        final: Optional[float] = None,
-        center_x: Optional[float] = None,
-        r: Optional[float] = None,
+        name: str | None = None,
+        start: float | None = None,
+        final: float | None = None,
+        center_x: float | None = None,
+        r: float | None = None,
     ):
         """Player with a level that tends to a final value.
 
@@ -269,10 +267,10 @@ class CyclePlayer(PlayerTVS):
     @typechecked
     def __init__(
         self,
-        name: Optional[str] = None,
-        level: Optional[float] = None,
-        sigma: Optional[float] = None,
-        tau: Optional[int] = None,
+        name: str | None = None,
+        level: float | None = None,
+        sigma: float | None = None,
+        tau: int | None = None,
     ):
         """Cycle Player
 
@@ -321,10 +319,10 @@ class JumpPlayer(PlayerTVS):
     @typechecked
     def __init__(
         self,
-        name: Optional[str] = None,
-        level: Optional[float] = None,
-        sigma: Optional[float] = None,
-        tau: Optional[int] = None,
+        name: str | None = None,
+        level: float | None = None,
+        sigma: float | None = None,
+        tau: int | None = None,
     ):
         """Jump Player
 

@@ -1,10 +1,10 @@
-import pytest
-
-from rstt import Player, BasicPlayer, Duel, BetterWin
-import rstt.config as cfg
+import math
 
 import numpy as np
-import math
+import pytest
+
+import rstt.config as cfg
+from rstt import BasicPlayer, BetterWin, Duel, Player
 
 
 @pytest.fixture

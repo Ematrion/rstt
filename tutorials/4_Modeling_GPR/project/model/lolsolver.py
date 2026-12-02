@@ -1,10 +1,10 @@
-from rstt import Duel, ScoreProb, WIN, LOSE
-
-from . import MetaData
-
-from typing import Callable
 import functools
 import math
+from collections.abc import Callable
+
+from rstt import LOSE, WIN, Duel, ScoreProb
+
+from . import MetaData
 
 
 def logistic_elo(diff, base, constant):

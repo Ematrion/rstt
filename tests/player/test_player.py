@@ -1,8 +1,7 @@
 import pytest
 
-from rstt import Player, Duel, BetterWin
+from rstt import BetterWin, Duel, Player
 from rstt.stypes import Achievement
-
 
 # players
 p0, p1 = Player("p0", 1500), Player("p1", 1500)

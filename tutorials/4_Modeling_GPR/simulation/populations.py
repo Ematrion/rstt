@@ -1,14 +1,13 @@
-from rstt import Player
+import json
+import random
+from collections import defaultdict
+
+import numpy as np
 from project import LeagueSystem
 from project.scene import Region
+from scipy import stats
 
-
-from collections import defaultdict
-import json
-
-import random
-import numpy as np
-import scipy.stats as stats
+from rstt import Player
 
 region_mapping = {}
 region_mapping["NorthAmerica"] = Region.LTAN
@@ -28,7 +27,7 @@ def from_gpr_level() -> LeagueSystem:
         data = json.load(file)
 
     # create player instance for each teams
-    teams = defaultdict(lambda: [])
+    teams = defaultdict(list)
     for team in data["teams"]:
         if team["level"] == None:
             continue

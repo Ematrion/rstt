@@ -1,10 +1,10 @@
-from rstt.stypes import SPlayer, Event
+import warnings
+
 from rstt.ranking import Ranking
 from rstt.ranking.datamodel import KeyModel
 from rstt.ranking.inferer import EventScoring
 from rstt.ranking.observer import PlayerChecker
-
-import warnings
+from rstt.stypes import Event, SPlayer
 
 """
     TODO: Redesign the ranking concepts

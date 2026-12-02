@@ -1,7 +1,7 @@
-from .glicko import Glicko
-from ..rating import GlickoRating, Glicko2Rating
-
 import math
+
+from ..rating import Glicko2Rating, GlickoRating
+from .glicko import Glicko
 
 
 class Glicko2(Glicko):

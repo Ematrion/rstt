@@ -1,8 +1,9 @@
-from rstt.stypes import Inference, Observer, RatingSystem
-from ..datamodel import KeyModel
-import rstt.utils.observer as uo
-
 from typing import Any
+
+import rstt.utils.observer as uo
+from rstt.stypes import Inference, Observer, RatingSystem
+
+from ..datamodel import KeyModel
 
 
 class ObsTemplate(Observer):

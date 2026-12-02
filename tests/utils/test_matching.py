@@ -1,8 +1,8 @@
 import pytest
-from rstt import BasicPlayer
-from rstt.utils.matching import ruban
-from rstt.utils.competition import playersToDuel
 
+from rstt import BasicPlayer
+from rstt.utils.competition import playersToDuel
+from rstt.utils.matching import ruban
 
 DEPTH = 30
 

@@ -3,17 +3,15 @@
 Solver provide a solve(match: SMatch) method to assign a Score to the match. Typicaly a WIN/LOSE/DRAW in case of 'versus' matches
 """
 
-from typing import List, Optional, Callable
+import random
+from collections.abc import Callable
+
 from typeguard import typechecked
 
+import rstt.config as cfg
+import rstt.utils.functions as uf
 from rstt import Duel
 from rstt.stypes import Score
-import rstt.utils.functions as uf
-
-import rstt.config as cfg
-
-import random
-
 
 """
 
@@ -72,7 +70,7 @@ class BetterWin:
 
 class ScoreProb:
     @typechecked
-    def __init__(self, scores: List[Score], func: Callable[[Duel], Score]):
+    def __init__(self, scores: list[Score], func: Callable[[Duel], Score]):
         """General Purpose Solver
 
         A ScoreProb
@@ -104,7 +102,7 @@ class ScoreProb:
 
 class WeightedScore(ScoreProb):
     @typechecked
-    def __init__(self, scores: List[Score], weights: List[float]):
+    def __init__(self, scores: list[Score], weights: list[float]):
         """Weighted Score assignement
 
         With this Solver, A score is randomly chosed form a list of options based on weighted.
@@ -147,7 +145,7 @@ class BradleyTerry(ScoreProb):
         """
         super().__init__(scores=[WIN, LOSE], func=self.__probabilities)
 
-    def __probabilities(self, duel: Duel) -> List[float]:
+    def __probabilities(self, duel: Duel) -> list[float]:
         level1 = duel.teams()[0][0].level()
         level2 = duel.teams()[1][0].level()
         prob = uf.bradleyterry(level1, level2)
@@ -156,7 +154,7 @@ class BradleyTerry(ScoreProb):
 
 class LogSolver(ScoreProb):
     @typechecked
-    def __init__(self, base: Optional[float] = None, lc: Optional[float] = None):
+    def __init__(self, base: float | None = None, lc: float | None = None):
         """Elo like Solver
 
         The LogSolver implements a standard reparametrization of the Bradley-Terry model that matches Elo rating system.
@@ -179,7 +177,7 @@ class LogSolver(ScoreProb):
         self.base = base if base is not None else cfg.LOGSOLVER_BASE
         self.lc = lc if lc is not None else cfg.LOGSOLVER_LC
 
-    def __probabilities(self, duel: Duel) -> List[float]:
+    def __probabilities(self, duel: Duel) -> list[float]:
         level1 = duel.teams()[0][0].level()
         level2 = duel.teams()[1][0].level()
         prob = uf.logistic_elo(base=self.base, diff=level1 - level2, constant=self.lc)

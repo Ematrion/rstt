@@ -1,7 +1,7 @@
 import pytest
 
-from rstt import Player, Duel, BetterWin
-from rstt.solver.solvers import WIN, LOSE, DRAW
+from rstt import BetterWin, Duel, Player
+from rstt.solver.solvers import DRAW, LOSE, WIN
 
 
 @pytest.fixture

@@ -1,14 +1,16 @@
-from typing import Dict, Any, Callable, Optional
-from typeguard import typechecked
-import rstt.config as cfg
+from collections.abc import Callable
+from typing import Any
 
 import names
+from typeguard import typechecked
+
+import rstt.config as cfg
 
 
 class BasicPlayer:
     @typechecked
     def __init__(
-        self, name: Optional[str] = None, level: Optional[float] = None
+        self, name: str | None = None, level: float | None = None
     ) -> None:
         """Basic Player
 
@@ -62,10 +64,10 @@ class BasicPlayer:
     def create(
         cls,
         nb: int,
-        name_gen: Optional[Callable[..., str]] = None,
-        name_params: Optional[Dict[str, Any]] = None,
-        level_dist: Optional[Callable[..., float]] = None,
-        level_params: Optional[Dict] = None,
+        name_gen: Callable[..., str] | None = None,
+        name_params: dict[str, Any] | None = None,
+        level_dist: Callable[..., float] | None = None,
+        level_params: dict | None = None,
     ):  # -> List[SPlayer]
         """Class method to generate multiple player at once.
 

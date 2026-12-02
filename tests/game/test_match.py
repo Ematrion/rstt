@@ -1,6 +1,6 @@
 import pytest
 
-from rstt import Player, Match
+from rstt import Match, Player
 
 
 @pytest.fixture

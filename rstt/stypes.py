@@ -12,9 +12,9 @@ For example: :class:`rstt.stypes.SPlayer` should only be used for typehint in fu
     Which means that Protocol are defined by the existence of attributes/methods, and not their type signatures.
 """
 
+from collections.abc import Iterable
 from dataclasses import dataclass
-from typing import Union, Any, Iterable, Protocol, runtime_checkable
-
+from typing import Any, Protocol, runtime_checkable
 
 # TODO: work on Scheduler typing and similarities/differences between 'Tournament' & 'MatchMaking'
 
@@ -90,7 +90,7 @@ class Event(Protocol):
             The name of the event
         """
 
-    def games(self, by_rounds: bool) -> Union[list[SMatch], list[list[SMatch]]]:
+    def games(self, by_rounds: bool) -> list[SMatch] | list[list[SMatch]]:
         """getter for SMatch
 
         Parameters
@@ -380,8 +380,8 @@ class Seeder(Protocol):
 @runtime_checkable
 class Generator(Protocol):
     def generate(
-        self, status: Union[list[int], list[SPlayer]]
-    ) -> Union[list[list[int]], list[list[SPlayer]]]:
+        self, status: list[int] | list[SPlayer]
+    ) -> list[list[int]] | list[list[SPlayer]]:
         """Generate different ordering version of a given List
 
 

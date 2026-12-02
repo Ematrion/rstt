@@ -1,7 +1,7 @@
+from gpr import GlobalHandler, GPRElo, RegionalRatings
+
 from rstt import Ranking
 from rstt.stypes import SPlayer
-
-from gpr import RegionalRatings, GlobalHandler, GPRElo
 
 
 class GlobalRanking(Ranking):

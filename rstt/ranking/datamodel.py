@@ -4,14 +4,15 @@ RatingSystem are ranking component acting as defaultdictionary to store rating f
 It provide get(), set() and ordinal() methods.
 """
 
-from typing import List, Any, Callable, Optional
+import copy
 from collections import defaultdict
+from collections.abc import Callable
+from typing import Any
+
 from typeguard import typechecked
 
-from rstt.stypes import SPlayer
 from rstt import BasicPlayer
-
-import copy
+from rstt.stypes import SPlayer
 
 
 class keydefaultdict(defaultdict[SPlayer, Any]):
@@ -42,9 +43,9 @@ class KeyModel:
     @typechecked
     def __init__(
         self,
-        default: Optional[Any] = None,
-        template: Optional[Callable] = None,
-        factory: Optional[Callable] = None,
+        default: Any | None = None,
+        template: Callable | None = None,
+        factory: Callable | None = None,
         **kwargs,
     ):
         r"""Basic Rating system
@@ -196,7 +197,7 @@ class KeyModel:
         # NOTE: name source -> https://fr.wikipedia.org/wiki/Nombre_ordinal
         return float(rating)
 
-    def tiebreaker(self, rating: Any) -> List[Any]:
+    def tiebreaker(self, rating: Any) -> list[Any]:
         """
         .. warning::
             DO NOT USE.

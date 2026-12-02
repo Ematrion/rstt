@@ -1,8 +1,8 @@
-from rstt.stypes import SPlayer
-from rstt.player import BasicPlayer, PlayerTVS
-from project.scene import Role
-
 from statistics import mean
+
+from project.scene import Role
+from rstt.player import BasicPlayer, PlayerTVS
+from rstt.stypes import SPlayer
 
 
 class LoLTeam(PlayerTVS):

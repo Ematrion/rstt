@@ -1,8 +1,9 @@
+import copy
+import random
+
 import pytest
 
 from rstt import BasicPlayer
-import random
-import copy
 
 NB = 20
 

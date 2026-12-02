@@ -4,24 +4,23 @@ SPlayer is the notion of competitors facing each others. They are elemts of :cla
 """
 
 from .basicplayer import BasicPlayer
+from .gaussian import GaussianPlayer
 from .player import Player
 from .playerTVS import (
-    PlayerTVS,
-    ExponentialPlayer,
-    LogisticPlayer,
     CyclePlayer,
+    ExponentialPlayer,
     JumpPlayer,
+    LogisticPlayer,
+    PlayerTVS,
 )
-from .gaussian import GaussianPlayer
-
 
 __all__ = [
     "BasicPlayer",
+    "CyclePlayer",
+    "ExponentialPlayer",
+    "GaussianPlayer",
+    "JumpPlayer",
+    "LogisticPlayer",
     "Player",
     "PlayerTVS",
-    "ExponentialPlayer",
-    "LogisticPlayer",
-    "CyclePlayer",
-    "JumpPlayer",
-    "GaussianPlayer",
 ]

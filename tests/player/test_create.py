@@ -2,7 +2,6 @@ import pytest
 
 import rstt.player as rp
 
-
 NB = 10
 
 

@@ -1,7 +1,8 @@
 """Player based Observers"""
 
-from .obs import ObsTemplate
 import rstt.utils.observer as uo
+
+from .obs import ObsTemplate
 
 
 class PlayerChecker(ObsTemplate):

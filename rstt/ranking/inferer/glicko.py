@@ -1,10 +1,9 @@
 import copy
 import math
-
-from typeguard import typechecked
+import warnings
 from typing import Any
 
-import warnings
+from typeguard import typechecked
 
 
 class Glicko:
@@ -14,7 +13,7 @@ class Glicko:
         minRD: float = 30.0,
         maxRD: float = 350.0,
         c: float = 63.2,
-        q: float = math.log(10, math.e) / 400,
+        q: float = math.log(10) / 400,
         lc: int = 400,
     ):
         """Glicko Inferer

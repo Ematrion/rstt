@@ -18,11 +18,13 @@ Glossary
 
 """
 
+from collections.abc import Callable
+from typing import Any
+
 from typeguard import typechecked
-from typing import Any, Union, List, Dict, Callable, Optional
 
 from rstt.ranking import Standing
-from rstt.stypes import Inference, RatingSystem, Observer, SPlayer
+from rstt.stypes import Inference, Observer, RatingSystem, SPlayer
 
 
 def set_equi(func: Callable[..., Any]) -> Callable[..., Any]:
@@ -135,7 +137,7 @@ class Ranking:
         datamodel: RatingSystem,
         backend: Inference,
         handler: Observer,
-        players: Optional[List[SPlayer]] = None,
+        players: list[SPlayer] | None = None,
     ):
         """Ranking for players
 
@@ -191,7 +193,7 @@ class Ranking:
     @set_disamb
     @set_equi
     @typechecked
-    def add(self, keys: List[SPlayer]):
+    def add(self, keys: list[SPlayer]):
         """Add players to the ranking
 
         Each Player receive a default rating by the datamodel.
@@ -226,7 +228,7 @@ class Ranking:
     # --- magic methods --- #
     def __getitem__(
         self, *args, **kwargs
-    ) -> Union[SPlayer, List[SPlayer], int, List[int]]:
+    ) -> SPlayer | list[SPlayer] | int | list[int]:
         """get item based on a rank or a key
 
         NOBUG:
@@ -288,7 +290,7 @@ class Ranking:
         """
         return self[player]
 
-    def ranks(self, players: List[SPlayer]) -> List[int]:
+    def ranks(self, players: list[SPlayer]) -> list[int]:
         """Getter for players Rank
 
         Equivalent to ranking.standing[players].
@@ -332,7 +334,7 @@ class Ranking:
             msg = f"{player} is not present in {self.standing}"
             raise KeyError(msg)
 
-    def ratings(self) -> List[Any]:
+    def ratings(self) -> list[Any]:
         """Get method for all ratings
 
         Returns
@@ -342,7 +344,7 @@ class Ranking:
         """
         return [self.rating(player) for player in self]
 
-    def players(self) -> List[SPlayer]:
+    def players(self) -> list[SPlayer]:
         """Get method of all keys
 
         Alias for Ranking.standing.keys()
@@ -366,7 +368,7 @@ class Ranking:
         """
         return self.standing.value(player)
 
-    def points(self) -> List[float]:
+    def points(self) -> list[float]:
         """Get method of all values
 
         Alias for Ranking.standing.values()
@@ -378,7 +380,7 @@ class Ranking:
         """
         return self.standing.values()
 
-    def status(self) -> Dict[str, Union[bool, str]]:
+    def status(self) -> dict[str, bool | str]:
         """Get ranking's control variables
 
         This method can be usefull for debugging purposes.
@@ -475,7 +477,7 @@ class Ranking:
     @get_disamb
     @get_equi
     @typechecked
-    def rerank(self, permutation: List[int], name: str = None, direct: bool = True):
+    def rerank(self, permutation: list[int], name: str = None, direct: bool = True):
         """Reorder the ranking.
 
         Inplace modification of the ranking state by reordering the players while maintaining a coherent state.
@@ -521,7 +523,7 @@ class Ranking:
 
     @get_disamb
     @get_equi
-    def fit(self, players: List[SPlayer]) -> Standing:
+    def fit(self, players: list[SPlayer]) -> Standing:
         seeding = Standing(
             default=self.standing._Standing__default,  # ??? lower instead of default
             lower=self.standing._Standing__min,

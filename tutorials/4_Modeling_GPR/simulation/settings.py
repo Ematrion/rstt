@@ -1,12 +1,11 @@
-from rstt import LogSolver, BTRanking
-from rstt.player import BasicPlayer, GaussianPlayer, PlayerTVS
-from rstt.stypes import SPlayer, Solver
+from dataclasses import dataclass
 
-from project import scene
-from project import model
+from project import model, scene
 from project.gpr import utils
 
-from dataclasses import dataclass
+from rstt import BTRanking, LogSolver
+from rstt.player import BasicPlayer
+from rstt.stypes import Solver
 
 
 @dataclass

@@ -1,5 +1,4 @@
-from rstt import Player, LogSolver, BTRanking, SingleEliminationBracket
-
+from rstt import BTRanking, LogSolver, Player, SingleEliminationBracket
 
 pop = Player.create(nb=16)
 pop = Player.seeded_players(16)

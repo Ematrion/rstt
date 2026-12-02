@@ -2,17 +2,17 @@ import pytest
 
 from rstt import (
     BasicPlayer,
-    Duel,
-    BTRanking,
-    RoundRobin,
     BetterWin,
+    BTRanking,
+    Duel,
+    RoundRobin,
     SingleEliminationBracket,
 )
 from rstt.utils.observer import (
-    to_list_of_games,
-    to_list_of_players,
     duel_data,
     players_records,
+    to_list_of_games,
+    to_list_of_players,
 )
 
 

@@ -1,7 +1,8 @@
-import rstt
 import random
+
 import numpy as np
 
+import rstt
 
 tot = 10
 players = rstt.Player.create(nb=tot)
@@ -31,7 +32,7 @@ elo3.plot()
 
 def cycle(total):
     permutation = []
-    for i in range(0, total):
+    for i in range(total):
         if i != total - 1:
             permutation.append(i + 1)
         else:

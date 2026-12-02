@@ -1,6 +1,6 @@
 import pytest
 
-from rstt import Player, SuccessRanking, RoundRobin, BetterWin, BTRanking
+from rstt import BetterWin, BTRanking, Player, RoundRobin, SuccessRanking
 
 
 @pytest.fixture

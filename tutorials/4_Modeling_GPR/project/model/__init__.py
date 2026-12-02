@@ -1,3 +1,3 @@
-from .meta import MetaData
-from .lolteam import LoLTeam
 from .lolsolver import LoLSolver
+from .lolteam import LoLTeam
+from .meta import MetaData

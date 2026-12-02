@@ -1,8 +1,6 @@
-from rstt.stypes import SPlayer, Event
-from rstt.ranking.datamodel import keydefaultdict
-from rstt.utils import utils as uu
 
-from typing import Optional
+from rstt.ranking.datamodel import keydefaultdict
+from rstt.stypes import Event, SPlayer
 
 
 class EventDataSet:
@@ -17,7 +15,7 @@ class EventDataSet:
         else:
             self.events.append(event)
 
-    def window(self, window: Optional[int] = None) -> list[Event]:
+    def window(self, window: int | None = None) -> list[Event]:
         nb = window if window else self.window_range
         return self.events[-nb:]
 
@@ -34,7 +32,7 @@ class EventScoring:
         self.relevance = {}
         self.default = default
 
-    def add_event(self, event: Event, relevance: Optional[dict[int, float]] = None):
+    def add_event(self, event: Event, relevance: dict[int, float] | None = None):
         self.dataset.add(event)
         self.relevance[event.name()] = relevance if relevance else self.default
 

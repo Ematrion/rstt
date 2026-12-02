@@ -3,24 +3,24 @@
 RSTT consider scheduler in competition as a large notion covering both sport tournaments and live-matchmaking.
 """
 
-from .tournament import Competition
 from .tournament import (
-    RoundRobin,
-    SwissRound,
-    RandomRound,
-    SwissBracket,
-    SingleEliminationBracket,
+    Competition,
     DoubleEliminationBracket,
+    RandomRound,
+    RoundRobin,
+    SingleEliminationBracket,
     Snake,
+    SwissBracket,
+    SwissRound,
 )
 
 __all__ = [
     "Competition",
-    "RoundRobin",
-    "SwissRound",
-    "RandomRound",
-    "SwissBracket",
-    "SingleEliminationBracket",
     "DoubleEliminationBracket",
+    "RandomRound",
+    "RoundRobin",
+    "SingleEliminationBracket",
     "Snake",
+    "SwissBracket",
+    "SwissRound",
 ]

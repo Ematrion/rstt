@@ -1,6 +1,7 @@
 import pytest
-from rstt import WinRate, Player, BetterWin, BTRanking, RoundRobin
+
 import rstt.config as cfg
+from rstt import BetterWin, BTRanking, Player, RoundRobin, WinRate
 
 
 @pytest.fixture

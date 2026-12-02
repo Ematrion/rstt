@@ -1,8 +1,7 @@
-from rstt.stypes import SPlayer
-
+import numpy as np
 from typeguard import typechecked
 
-import numpy as np
+from rstt.stypes import SPlayer
 
 
 class PlayerWinPRC:

@@ -11,13 +11,11 @@ The abstract class :class:`rstt.scheduler.tournament.competition.Competition` is
 """
 
 from .competition import Competition
-
 from .groups import RoundRobin, SwissRound
+from .knockout import DoubleEliminationBracket, SingleEliminationBracket
 from .random import RandomRound
-from .swissbracket import SwissBracket
-
-from .knockout import SingleEliminationBracket, DoubleEliminationBracket
 from .snake import Snake
+from .swissbracket import SwissBracket
 
 """
     TODO: BYE-round
@@ -30,11 +28,11 @@ from .snake import Snake
 
 __all__ = [
     "Competition",
-    "RoundRobin",
-    "SwissRound",
-    "RandomRound",
-    "SwissBracket",
-    "SingleEliminationBracket",
     "DoubleEliminationBracket",
+    "RandomRound",
+    "RoundRobin",
+    "SingleEliminationBracket",
     "Snake",
+    "SwissBracket",
+    "SwissRound",
 ]

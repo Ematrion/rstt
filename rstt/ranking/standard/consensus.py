@@ -1,11 +1,10 @@
+import numpy as np
+
 from rstt.ranking import Ranking
 from rstt.ranking.datamodel import KeyModel
 from rstt.ranking.inferer import PlayerLevel, PlayerWinPRC
 from rstt.ranking.observer import PlayerChecker
 from rstt.stypes import SPlayer
-
-
-import numpy as np
 
 
 class BTRanking(Ranking):

@@ -1,11 +1,11 @@
-from rstt.stypes import SPlayer, SMatch, Event, RatingSystem
-from rstt import Duel
-
+import inspect
+from collections.abc import Callable
+from typing import Any
 
 from typeguard import typechecked
-from typing import Optional, Any, Callable
 
-import inspect
+from rstt import Duel
+from rstt.stypes import Event, RatingSystem, SMatch, SPlayer
 
 # --- Observation's Data --- #
 PLAYER = "player"
@@ -26,10 +26,10 @@ NEW_RATINGS = "new_ratings"
 # --- CONVERTOR --- #
 @typechecked
 def to_list_of_games(
-    game: Optional[SMatch] = None,
-    games: Optional[list[SMatch]] = None,
-    event: Optional[Event] = None,
-    events: Optional[list[Event]] = None,
+    game: SMatch | None = None,
+    games: list[SMatch] | None = None,
+    event: Event | None = None,
+    events: list[Event] | None = None,
 ):
     observations = []
     if game:
@@ -47,14 +47,14 @@ def to_list_of_games(
 
 @typechecked
 def to_list_of_players(
-    player: Optional[SPlayer] = None,
-    players: Optional[list[SPlayer]] = None,
-    team: Optional[SPlayer] = None,
-    teams: Optional[list[SPlayer]] = None,
-    game: Optional[SMatch] = None,
-    games: Optional[list[SMatch]] = None,
-    event: Optional[Event] = None,
-    events: Optional[list[Event]] = None,
+    player: SPlayer | None = None,
+    players: list[SPlayer] | None = None,
+    team: SPlayer | None = None,
+    teams: list[SPlayer] | None = None,
+    game: SMatch | None = None,
+    games: list[SMatch] | None = None,
+    event: Event | None = None,
+    events: list[Event] | None = None,
     # standing: Optional[Standing] = None,
     # ranking: Optional[Ranking] = None
 ) -> list[SPlayer]:

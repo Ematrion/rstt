@@ -12,23 +12,23 @@ Solver are responsible to produce a :class:`rstt.stypes.Score` and assign it to 
 """
 
 from .solvers import (
+    DRAW,
+    LOSE,
+    WIN,
     BetterWin,
     BradleyTerry,
-    LogSolver,
     CoinFlip,
+    LogSolver,
     ScoreProb,
-    WIN,
-    LOSE,
-    DRAW,
 )
 
 __all__ = [
+    "DRAW",
+    "LOSE",
+    "WIN",
     "BetterWin",
     "BradleyTerry",
-    "LogSolver",
     "CoinFlip",
+    "LogSolver",
     "ScoreProb",
-    "WIN",
-    "LOSE",
-    "DRAW",
 ]

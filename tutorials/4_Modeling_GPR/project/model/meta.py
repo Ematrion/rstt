@@ -1,12 +1,9 @@
-from typing import Callable
-
 import random
-
-from rstt.player import PlayerTVS, GaussianPlayer
-from rstt.stypes import SPlayer
+from collections.abc import Callable
 
 from project.scene import Role
-
+from rstt.player import GaussianPlayer, PlayerTVS
+from rstt.stypes import SPlayer
 
 DEFAULT_WEIGHTS = {role: 1.0 for role in Role}
 DEFAULT_DIST = {role: lambda: random.uniform(0, 1) for role in Role}

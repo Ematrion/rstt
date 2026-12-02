@@ -5,7 +5,6 @@ from rstt import BasicPlayer, GaussianPlayer
 # from rstt.ranking.inferer import PlayerLevel
 from rstt.ranking.inferer import PlayerLevel
 
-
 """
 NOT Backward Compatible.
 
