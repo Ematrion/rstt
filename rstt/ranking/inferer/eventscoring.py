@@ -1,4 +1,5 @@
 
+
 from rstt.ranking.datamodel import keydefaultdict
 from rstt.stypes import Event, SPlayer
 

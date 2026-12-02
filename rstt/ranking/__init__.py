@@ -1,43 +1,39 @@
 """Modules for ranking purposes"""
 
 from . import rating
-
-from .standing import Standing
+from .datamodel import GaussianModel, KeyModel
+from .inferer import Elo, EventScoring, Glicko, PlayerLevel, PlayerWinPRC
+from .observer import BatchGame, GameByGame, NoHandling, PlayerChecker
 from .ranking import Ranking
-
-from .datamodel import KeyModel, GaussianModel
-
-from .observer import GameByGame, BatchGame, PlayerChecker, NoHandling
-from .inferer import Elo, Glicko, PlayerLevel, PlayerWinPRC, EventScoring
-
 from .standard import (
-    BTRanking,
-    WinRate,
-    SuccessRanking,
     BasicElo,
     BasicGlicko,
     BasicOS,
+    BTRanking,
+    SuccessRanking,
+    WinRate,
 )
+from .standing import Standing
 
 __all__ = [
-    "rating",
-    "Standing",
-    "Ranking",
-    "KeyModel",
-    "GaussianModel",
-    "GameByGame",
-    "BatchGame",
-    "PlayerChecker",
-    "NoHandling",
-    "Elo",
-    "Glicko",
-    "PlayerLevel",
-    "PlayerWinPRC",
-    "EventScoring",
     "BTRanking",
-    "WinRate",
-    "SuccessRanking",
     "BasicElo",
     "BasicGlicko",
     "BasicOS",
+    "BatchGame",
+    "Elo",
+    "EventScoring",
+    "GameByGame",
+    "GaussianModel",
+    "Glicko",
+    "KeyModel",
+    "NoHandling",
+    "PlayerChecker",
+    "PlayerLevel",
+    "PlayerWinPRC",
+    "Ranking",
+    "Standing",
+    "SuccessRanking",
+    "WinRate",
+    "rating",
 ]

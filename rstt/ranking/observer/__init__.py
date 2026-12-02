@@ -14,8 +14,8 @@ This method is responsible:
 
 """
 
-from .obs import ObsTemplate, NoHandling
-from .gameObserver import GameByGame, BatchGame
+from .gameObserver import BatchGame, GameByGame
+from .obs import NoHandling, ObsTemplate
 from .playerObserver import PlayerChecker
 
-__all__ = ["ObsTemplate", "NoHandling", "GameByGame", "BatchGame", "PlayerChecker"]
+__all__ = ["BatchGame", "GameByGame", "NoHandling", "ObsTemplate", "PlayerChecker"]

@@ -4,10 +4,9 @@ SMatch are the notion of game/match, competitive confrontation. It is more of a 
 SMatch have participants, accessed by the method :func:`rstt.game.match.Match.players` and the result - a :class:`rstt.stypes.Score` returned by the method :func:`rstt.game.match.Match.scores`
 """
 
-from .match import Match, Duel
-
+from .match import Duel, Match
 
 __all__ = [
-    "Match",
     "Duel",
+    "Match",
 ]

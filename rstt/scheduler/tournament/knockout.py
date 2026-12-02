@@ -6,6 +6,8 @@ Standing is based on 'how far' the competitors go.
 
 import math
 from collections.abc import Callable
+import math
+from collections.abc import Callable
 from enum import StrEnum
 from typing import Protocol
 

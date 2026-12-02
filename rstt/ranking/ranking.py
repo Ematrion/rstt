@@ -21,6 +21,9 @@ Glossary
 from collections.abc import Callable
 from typing import Any
 
+from collections.abc import Callable
+from typing import Any
+
 from typeguard import typechecked
 
 from rstt.ranking import Standing
