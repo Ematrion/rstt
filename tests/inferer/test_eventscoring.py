@@ -175,5 +175,14 @@ def test_rate_more_event_than_tops(gt, minor_event, nb, tops):
             inferer.add_event(cup, minor_event)
 
         for p in gt:
-            target_points = minor_event[p.achievements()[0].place] * tops
+            target_top = min(tops, j)
+            target_points = minor_event[p.achievements()[0].place] * target_top
             assert target_points == inferer.rate(p)
+
+
+def test_rate_players_not_in_event(seb, minor_event):
+    untracked_players = Player.create(nb=10)
+    inferer = EventScoring(window_range=1, tops=1)
+    inferer.add_event(seb, minor_event)
+    for player in untracked_players:
+        assert inferer.rate(player) == 0
