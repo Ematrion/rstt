@@ -25,7 +25,7 @@ from typing import Any
 from typeguard import typechecked
 
 from .standing import Standing
-from rstt.stypes import Inference, Observer, RatingSystem, SPlayer
+from rstt.stypes import Estimator, Observer, RatingSystem, SPlayer
 
 
 def set_equi(func: Callable[..., Any]) -> Callable[..., Any]:
@@ -136,7 +136,7 @@ class Ranking:
         self,
         name: str,
         datamodel: RatingSystem,
-        estimator: Inference,
+        estimator: Estimator,
         handler: Observer,
         players: list[SPlayer] | None = None,
     ):
@@ -162,7 +162,7 @@ class Ranking:
             A name to identify the ranking
         datamodel : RatingSystem
             A container storing rating of players and providing an orinal() funtion to convert rating into floating values.
-        estimator : Inference
+        estimator : Estimator
             The 'math' behind the ranking system.
         handler : Observer
             A workflow handling the ranking update procedure

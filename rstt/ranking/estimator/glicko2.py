@@ -13,7 +13,7 @@ class Glicko2(Glicko):
         *args,
         **kwargs,
     ):
-        """Glicko2 Inference
+        """Glicko2 Estimator
 
         Implement the `glicko-2 <https://www.glicko.net/glicko/glicko2.pdf>`_ rating system as descried by Prof. Mark E. Glickman.
 
@@ -24,12 +24,12 @@ class Glicko2(Glicko):
         mu : float, optional
             The default mu of the rating, used to scaled down the GlickoRating, by default 1500.0
         tau: float, optional
-            Glicko2 Inference parameter. Tau constrains the change in volatility over time. Reasonable choices are between 0.3 and 1.2, by default 0.3
+            Glicko2 Estimator parameter. Tau constrains the change in volatility over time. Reasonable choices are between 0.3 and 1.2, by default 0.3
         epsilon: float, optional
-            Glicko2 Inference parameter. Convergence tolerance of the Illinois algorithm used in step 5 of rating update, by default 0.000000005
+            Glicko2 Estimator parameter. Convergence tolerance of the Illinois algorithm used in step 5 of rating update, by default 0.000000005
 
         .. note::
-            Glicko2 is implemented using Glicko Inference with q := 1.0
+            Glicko2 is implemented using Glicko Estimator with q := 1.0
 
         """
 
@@ -107,7 +107,7 @@ class Glicko2(Glicko):
         """Ranking Initialisation
 
         Step 1. description of the algorithm describes operation on the ranking status.
-        Not the rating computation process as per RSTT workflow (i.e Inference.rate).
+        Not the rating computation process as per RSTT workflow (i.e Estimator.rate).
         A system constant is either to be tuned by the ranking.handler, or better, in the ranking.forward
 
         (a) rating initialisation is not a rstt.inference setting, but a ranking.datamodel one
@@ -214,7 +214,7 @@ class Glicko2(Glicko):
         sigma = self.scaling * phi_prime
         return mu, sigma
 
-    # --- Inference --- #
+    # --- Estimator --- #
     def rate(
         self,
         rating: Glicko2Rating,

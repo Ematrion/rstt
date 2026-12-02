@@ -1,7 +1,7 @@
 from typing import Any
 
 import rstt.utils.observer as uo
-from rstt.stypes import Inference, Observer, RatingSystem
+from rstt.stypes import Estimator, Observer, RatingSystem
 
 from ..datamodel import KeyModel
 
@@ -29,7 +29,7 @@ class ObsTemplate(Observer):
 
     # --- Observer Main Function --- #
     def handle_observations(
-        self, infer: Inference, datamodel: RatingSystem, *args, **kwargs
+        self, infer: Estimator, datamodel: RatingSystem, *args, **kwargs
     ) -> None:
         # observer initialization
         self._handling_start(datamodel)

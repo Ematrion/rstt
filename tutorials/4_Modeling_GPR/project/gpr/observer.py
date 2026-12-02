@@ -1,6 +1,6 @@
 from rstt import Duel
 from rstt.ranking import GameByGame
-from rstt.stypes import Inference, Observer, RatingSystem, SMatch
+from rstt.stypes import Estimator, Observer, RatingSystem, SMatch
 
 from .ratingsystem import RegionalRatings
 from .utils import (
@@ -20,7 +20,7 @@ class GlobalHandler(Observer):
         self.handlers = {Modes.League: league_handler, Modes.Team: team_handler}
 
     def handle_observations(
-        self, infer: Inference, datamodel: RegionalRatings, *args, **kwargs
+        self, infer: Estimator, datamodel: RegionalRatings, *args, **kwargs
     ) -> None:
         for mode in Modes:
             for event in self.dataset.window(mode):
@@ -46,7 +46,7 @@ class LeagueGBG(GameByGame):
 
     def handle_observations(
         self,
-        infer: Inference,
+        infer: Estimator,
         datamodel: RatingSystem,
         games: list[SMatch],
         *args,

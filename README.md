@@ -118,7 +118,7 @@ The rstt package is build on 5 fundamental abstractions:
 Regarding ranking's component. 
 - Standing: is an hybrid container that implement a triplet relationship between (rank: int, player: Player, point: float) and behave similar to a List[Player ], Dict[Player, rank] and Dict[rank, Player]
 - RatingSystem: store rating computed by ranking for player
-- Inference: in charge of statistical inference.
+- Estimator: in charge of statistical inference.
 - Observer: manage the workflow from the observation that triggers the update of a ranking to the new computed ratings of players.
 
 ## Community

@@ -24,7 +24,7 @@ body:
         - label: SMatch
         - label: Solver
         - label: Ranking
-        - label: Inference
+        - label: Estimator
         - label: Observer
         - label: Rating
         - label: Scheduler

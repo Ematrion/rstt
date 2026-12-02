@@ -114,6 +114,7 @@ class Event(Protocol):
         Dict[SPlayer, int]
             A dictionary indicating the final placement of all SPlayer that participated in the Event.
         """
+        
 
     def participants(self) -> list[SPlayer]:
         """getter for the involved competitiors
@@ -181,10 +182,10 @@ class Solver(Protocol):
 # --- Typing for Ranking --- #
 # -------------------------- #
 @runtime_checkable
-class Inference(Protocol):
-    """Inference Interface
+class Estimator(Protocol):
+    """Estimator Interface
 
-    Runtime_checkable Protocol responsible to estimate the level of SPlayer. Inference is a core component of :class:`rstt.ranking.ranking.Ranking`.
+    Runtime_checkable Protocol responsible to estimate the level of SPlayer. Estimator is a core component of :class:`rstt.ranking.ranking.Ranking`.
     Examples are :class:`rstt.ranking.estimator.Elo` or :class:`rstt.ranking.estimator.EventStanding`.
     """
 
@@ -192,7 +193,7 @@ class Inference(Protocol):
     def rate(self, *args, **kwargs) -> Any:
         """A method to rate Splayer based on 'observation'
 
-        Different Inference can have different parameters and returns values/types. There is no general patterns that can be extracted.
+        Different Estimator can have different parameters and returns values/types. There is no general patterns that can be extracted.
         However, the existence of this method has the benefit to sementicly fit other famous package in the field of ranking system in competition, such as
         `Openskill <https://openskill.me/en/stable/>`_ and `TrueSkill <https://trueskill.org>`_.
 
@@ -312,22 +313,22 @@ class Observer(Protocol):
             - common components are:
                 * transform/format the observation(s)
                 * QUERY the datamodel
-                * call the Inference
+                * call the Estimator
                 * POST updates in the datamodel
                 * ...
     """
 
     def handle_observations(
-        self, infer: Inference, datamodel: RatingSystem, *args, **kwargs
+        self, infer: Estimator, datamodel: RatingSystem, *args, **kwargs
     ) -> None:
         """method that triggers a rating update routine
 
         The method uses a RatingSystem to get prior rating of Player and store updated ratings.
-        It uses an Inference instance to compute the updated ratings, usually from the prior ratings and some additional parameters
+        It uses an Estimator instance to compute the updated ratings, usually from the prior ratings and some additional parameters
 
         Parameters
         ----------
-        infer : Inference
+        infer : Estimator
             An inference object responsible to update ratings
         datamodel : RatingSystem
             A ratingSystem object storing rating compatible with the passed infer.

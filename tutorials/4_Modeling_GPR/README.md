@@ -131,7 +131,7 @@ You should also:
 
 * Understand the 5 core RSTT components: `SPlayer`, `SMatch`, `Solver`, `Ranking`, and `Scheduler`
 * Be comfortable with the user API and top-level abstractions
-* Be familiar with the ranking class design and its components: `Standing`, `RatingSystem`, `Observer`, and `Inference`
+* Be familiar with the ranking class design and its components: `Standing`, `RatingSystem`, `Observer`, and `Estimator`
 
 ---
 
@@ -149,7 +149,7 @@ By the end of this tutorial, you will be able to:
 ### Ranking Design
 - Grasp the *implicit agreements* between Ranking's components
 - Use `SPlayer` directly as a rating object, bypassing `RatingSystem` constraints  
-- Implement flexible versions of `Inference`, `Observer`, and `RatingSystem`  
+- Implement flexible versions of `Estimator`, `Observer`, and `RatingSystem`  
 - Tune ranking state with the ordinal method
 
 ### Modeling

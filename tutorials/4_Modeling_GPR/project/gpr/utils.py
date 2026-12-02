@@ -5,7 +5,7 @@ import parse
 
 from project.scene import Finals, Region, Split, Stage
 from rstt import Player
-from rstt.stypes import Event, Inference, RatingSystem, SPlayer
+from rstt.stypes import Event, Estimator, RatingSystem, SPlayer
 
 EVENT_NAMING = "{region} {split} {year} {stage}"
 STAGED_EVENT_NAMING = "{region} {split} {year} "
@@ -105,7 +105,7 @@ def get_event_infos(event: Event) -> EventInfos:
         )
 
 
-def set_event_importance(estimator: Inference, infos: EventInfos):
+def set_event_importance(estimator: Estimator, infos: EventInfos):
     """assuming an 'rstt.ranking.Elo' estimator"""
     # get audience
     audience = AUDIENCE_MAPPING[infos.region]

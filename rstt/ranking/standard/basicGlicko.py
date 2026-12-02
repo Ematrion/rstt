@@ -105,7 +105,7 @@ class BasicGlicko2(Ranking):
         ----------
         rating: :class:`rstt.ranking.rating.Glicko2Rating`
         datamodel: :class:`rstt.ranking.datamodel.GaussianModel`
-        estimator: :class:`rstt.ranking.estimator.Glicko2` as Inference
+        estimator: :class:`rstt.ranking.estimator.Glicko2` as Estimator
         handler :class:`rstt.ranking.observer.BatchGame` as Observer
 
 
@@ -124,9 +124,9 @@ class BasicGlicko2(Ranking):
         volatility: float, optional
             Glicko2Rating parameter, the default volatility of rating, by default 0.06
         tau: float, optional
-            Glicko2 Inference parameter. Tau constrains the change in volatility over time. Reasonable choices are between 0.3 and 1.2, by default 0.3
+            Glicko2 Estimator parameter. Tau constrains the change in volatility over time. Reasonable choices are between 0.3 and 1.2, by default 0.3
         epsilon: float, optional
-            Glicko2 Inference parameter. Convergence tolerance of the Illinois algorithm used in step 5 of rating update, by default 0.000000005
+            Glicko2 Estimator parameter. Convergence tolerance of the Illinois algorithm used in step 5 of rating update, by default 0.000000005
         players : Optional[List[SPlayer]], optional
             Players to register in the ranking, by default None
 

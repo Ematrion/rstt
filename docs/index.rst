@@ -96,7 +96,7 @@ Regarding ranking's component:
 * **RatingSystem**: store rating computed by ranking for player
 
 
-* **Inference**: in charge of statistical inference.
+* **Estimator**: in charge of statistical inference.
 
 
 * **Observer**: manage the workflow from the observation that triggers the update of a ranking to the new computed ratings of players.

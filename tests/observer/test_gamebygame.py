@@ -7,7 +7,7 @@ from rstt.ranking.observer import GameByGame
 # Observer to test
 gbg = GameByGame()
 
-# Inference system to support
+# Estimator system to support
 elo = Elo()
 glicko = Glicko()
 

@@ -18,7 +18,7 @@ dict/list hybrid container. **Automaticaly sorts player** based on their
 *ranking point*. - A
 `RatingSystem <https://rstt.readthedocs.io/en/latest/rstt.html#rstt.stypes.RatingSystem>`__:
 dict like container that **maps player with ratings** - An
-`Inference <https://rstt.readthedocs.io/en/latest/rstt.html#rstt.stypes.Inference>`__:
+`Estimator <https://rstt.readthedocs.io/en/latest/rstt.html#rstt.stypes.Estimator>`__:
 provides a **.rate method()** to compute ratings - An
 `Observer <https://rstt.readthedocs.io/en/latest/rstt.html#rstt.stypes.Observer>`__:
 provides a **.handle_observations()** method that process ranking.update
@@ -69,7 +69,7 @@ comparative studies.
             # The standing component provided in the super() init.
             super().__init__(name=name,
                              datamodel=KeyModel(default=default_rating), # RatingSystem
-                             estimator=Elo(k=k), # Inference
+                             estimator=Elo(k=k), # Estimator
                              handler=GameByGame()) # Observer
 
 1.3 Run illustration
@@ -142,7 +142,7 @@ work as intended.
 ------------------------
 
 `Openskill <https://github.com/vivekjoshy/openskill.py>`__ is an
-Inference system according to RSTT terminology. On Github, it encourages
+Estimator system according to RSTT terminology. On Github, it encourages
 to drop TrueSkill and Elo. So … lets test it!
 
 2.1 Ranking.datamodel: stypes.RatingSystem
@@ -218,12 +218,12 @@ need to overide it.
     
 
 
-2.2 Ranking.estimator: stypes.Inference
+2.2 Ranking.estimator: stypes.Estimator
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Inference is defined as a Protocol and typechecked in the RSTT package.
+Estimator is defined as a Protocol and typechecked in the RSTT package.
 Anything that provide a .rate() method fits the bill. Openskill.models
-have all a .rate method thus are RSTT.stypes.Inference and can directly
+have all a .rate method thus are RSTT.stypes.Estimator and can directly
 be passed to a ranking class as estimator. Nothing to do. Cool!
 
 This is not always the case. You can however write a simple class with a
@@ -279,10 +279,10 @@ look at its signature.
 
 .. code:: python
 
-    from rstt.stypes import RatingSystem, Inference, SMatch
+    from rstt.stypes import RatingSystem, Estimator, SMatch
     
     class OSHandler:
-        def handle_observations(self, datamodel: RatingSystem, infer: Inference, games: list[SMatch]):
+        def handle_observations(self, datamodel: RatingSystem, infer: Estimator, games: list[SMatch]):
             for game in games:
                 # extract game info
                 teams_of_players = game.teams()
@@ -646,7 +646,7 @@ prediction.
 ------------------------
 
 `Trueskill <https://trueskill.org>`__ also fits the
-RSTT.stypes.Inference interface with a rate method. You know how to use
+RSTT.stypes.Estimator interface with a rate method. You know how to use
 it now!
 
 6. Your Turn - Real Data
